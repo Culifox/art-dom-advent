@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Арт-дом · Адвент Арт-факультета</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #9C1F24;
+    --red-deep: #85181D;
+    --red-facade: #921B21;
+    --green: #265947;
+    --green-dark: #1B4234;
+    --cream: #FCF8F0;
+    --cream-card: #FFFDF9;
+    --gold: #ECC676;
+    --ink: #2C181A;
+    --white: #FFFFFF;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--red);
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    max-width: 430px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: var(--red);
+    position: relative;
+    overflow: hidden;
+    padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .snow-layer {
+    position: fixed;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 100%; max-width: 430px;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 6;
+    overflow: hidden;
+  }
+  .flake {
+    position: absolute; top: -14px;
+    background: rgba(255, 255, 255, 0.88);
+    border-radius: 50%;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-10px) translateX(0); opacity: 0; }
+    12% { opacity: 0.92; }
+    88% { opacity: 0.72; }
+    100% { transform: translateY(102vh) translateX(16px); opacity: 0; }
+  }
+
+  /* Header */
+  .header {
+    padding: 18px 18px 18px;
+    position: relative;
+    z-index: 10;
+    text-align: center;
+  }
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .top-left-btns { display: flex; gap: 8px; flex: 1; }
+  .hand-btn {
+    background: rgba(156, 31, 36, 0.35);
+    border: 1.6px solid rgba(255, 255, 255, 0.82);
+    color: var(--white);
+    padding: 9px 13px;
+    font-size: 13.5px;
+    font-weight: 700;
+    border-radius: 3px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: inherit;
+    transition: background .15s, transform .12s;
+  }
+  .hand-btn:hover { background: rgba(255, 255, 255, 0.12); }
+  .hand-btn:active { transform: scale(0.97); }
+  .hand-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  .round-help-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1.8px solid rgba(255, 255, 255, 0.85);
+    background: rgba(156, 31, 36, 0.45);
+    color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0;
+  }
+
+  .sky-sparkle { position: absolute; pointer-events: none; opacity: 0.9; }
+
+  .user-hello {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2px;
+    min-height: 16px;
+  }
+
+  .title-script {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 62px;
+    line-height: 0.92;
+    margin: 2px 0 12px;
+    color: var(--white);
+    text-shadow: 0 2px 14px rgba(60, 8, 12, 0.22);
+  }
+
+  .subtitle {
+    font-size: 15px;
+    line-height: 1.46;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.95);
+    max-width: 345px;
+    margin: 0 auto 18px;
+  }
+
+  .counter-frame {
+    display: inline-block;
+    border: 1.6px solid rgba(255, 255, 255, 0.84);
+    padding: 10px 28px;
+    font-size: 17px;
+    font-weight: 700;
+    border-radius: 3px;
+    margin-bottom: 12px;
+  }
+
+  .skips-row {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.94);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+  }
+  .skips-row svg { width: 17px; height: 17px; }
+
+  .sky-decor { position: relative; height: 60px; z-index: 7; }
+
+  /* House Stage */
+  .house-stage { position: relative; z-index: 8; }
+  .snow-top-band { position: absolute; left: 0; right: 0; top: 84px; height: 220px; background: var(--cream); z-index: 0; }
+  .red-mid-band { position: absolute; left: 0; right: 0; top: 304px; height: 330px; background: var(--red); z-index: 0; }
+  .snow-bottom-band { position: absolute; left: 0; right: 0; top: 634px; bottom: 0; background: var(--cream); z-index: 0; }
+
+  .house-wrap { position: relative; z-index: 2; padding: 0 8px; }
+  .roof-container { position: relative; width: 100%; margin-bottom: -3px; }
+  .roof-svg { display: block; width: 100%; height: auto; }
+
+  .attic-btn {
+    position: absolute; left: 50%; top: 57%;
+    transform: translate(-50%, -50%);
+    width: 96px; height: 96px;
+    border-radius: 50%;
+    border: 3px solid var(--white);
+    background: var(--green);
+    cursor: pointer; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+    transition: transform .18s, box-shadow .18s;
+    padding: 0;
+  }
+  .attic-btn:hover { transform: translate(-50%, -50%) scale(1.05); }
+  .attic-btn.current { box-shadow: 0 0 0 3px var(--gold), 0 0 24px rgba(236, 198, 118, 0.8); }
+  .attic-btn.opened { background: radial-gradient(circle at 50% 45%, #FFF8D8 0%, #F1C974 72%, #D49C42 100%); border-color: #FFF3CC; }
+  .attic-waves { position: absolute; inset: 0; opacity: 0.72; pointer-events: none; }
+  .attic-btn.opened .attic-waves { display: none; }
+  .attic-split { position: absolute; top: 0; bottom: 0; left: 50%; width: 2.5px; background: var(--white); transform: translateX(-50%); }
+  .attic-btn.opened .attic-split { display: none; }
+  .attic-label { position: relative; z-index: 2; display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 21px; color: var(--white); }
+  .attic-btn.opened .attic-label { font-size: 32px; color: var(--ink); }
+  .gold-marker {
+    width: 21px; height: 17px; border-radius: 3px;
+    background: var(--gold); border: 1.5px solid #FFF7DD;
+    color: var(--red-deep); display: inline-flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 800;
+  }
+
+  .facade {
+    background: var(--red-facade);
+    margin: 0 12px;
+    padding: 16px 12px 0;
+    position: relative;
+  }
+  .facade::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 100% 34px; pointer-events: none;
+  }
+
+  .floor { position: relative; padding: 8px 2px 18px; }
+  .ledge { width: calc(100% + 12px); margin-left: -6px; margin-top: 10px; display: block; }
+  .windows-row { display: grid; gap: 9px; }
+  .windows-row.cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .windows-row.cols-5 { grid-template-columns: repeat(5, 1fr); }
+
+  .win {
+    aspect-ratio: 0.64 / 1;
+    background: var(--green);
+    border: 2.6px solid var(--white);
+    border-radius: 2px;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    padding: 0;
+    transition: transform .15s, box-shadow .18s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .win::before {
+    content: ''; position: absolute; top: 0; bottom: 0; left: 50%;
+    width: 2.2px; background: var(--white); transform: translateX(-50%); z-index: 2;
+  }
+  .win:active { transform: scale(0.95); }
+  .win.current {
+    box-shadow: 0 0 0 3px var(--gold), 0 0 0 6px rgba(236, 198, 118, 0.35), 0 0 22px rgba(236, 198, 118, 0.72);
+    z-index: 4;
+  }
+  .win.opened {
+    background: radial-gradient(circle at 50% 42%, #FFF9DC 0%, #F1CA75 66%, #CE923A 100%);
+    border-color: #FFF4D2;
+  }
+  .win.opened::before { display: none; }
+  .win.opened::after {
+    content: ''; position: absolute; inset: 0;
+    border-left: 5px solid var(--green-dark); border-right: 5px solid var(--green-dark);
+    opacity: 0.75; pointer-events: none;
+  }
+  .win-pattern { position: absolute; inset: 0; pointer-events: none; }
+  .win.opened .win-pattern { display: none; }
+  .win-num {
+    position: absolute; top: 4px; left: 5px;
+    font-size: 13.5px; font-weight: 800; color: var(--white); z-index: 4; line-height: 1;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+  }
+  .win.opened .win-num { color: var(--ink); text-shadow: none; font-size: 10.5px; opacity: 0.55; left: 8px; }
+  .win-badge {
+    position: absolute; top: 4px; right: 4px; z-index: 4;
+    width: 17px; height: 14px; border-radius: 2.5px;
+    background: var(--gold); border: 1.2px solid #FFF7DF;
+    color: var(--red-deep); font-size: 9px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .win.opened .win-badge { display: none; }
+  .win-clue { display: none; position: relative; z-index: 4; font-size: 25px; margin-top: 6px; filter: drop-shadow(0 2px 5px rgba(80,42,10,0.25)); }
+  .win.opened .win-clue { display: block; }
+
+  .entrance { padding: 32px 0 0; display: flex; align-items: flex-end; justify-content: center; gap: 32px; position: relative; }
+  .lantern-wrap { margin-bottom: 58px; display: flex; flex-direction: column; align-items: center; }
+  .lantern-stem { width: 2.5px; height: 8px; background: var(--white); }
+  .lantern { width: 24px; height: 30px; border: 2.4px solid var(--white); border-radius: 2px; display: flex; align-items: center; justify-content: center; }
+  .lantern-glow { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px 3px rgba(236,198,118,0.8); }
+  .door {
+    width: 112px; height: 146px; background: var(--green);
+    border: 3px solid var(--white); border-bottom: none;
+    border-radius: 56px 56px 0 0; position: relative;
+    display: flex; flex-direction: column; align-items: center; padding-top: 22px;
+  }
+  .door-plank { position: absolute; top: 6px; bottom: 0; width: 1.2px; background: rgba(255,255,255,0.16); }
+  .door-knob { position: absolute; right: 15px; top: 58%; width: 8px; height: 8px; border-radius: 50%; background: var(--white); }
+  .house-snow-base { display: block; width: calc(100% + 2px); margin-left: -1px; margin-top: -2px; }
+
+  .bottom-section { background: var(--cream); padding: 26px 20px 26px; position: relative; z-index: 9; }
+  .gift-frame {
+    border: 1.5px solid rgba(156, 31, 36, 0.34);
+    border-radius: 2px; padding: 22px 18px;
+    text-align: center; color: var(--red); background: var(--cream-card);
+  }
+  .gift-frame-icon { width: 44px; height: 34px; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; }
+  .gift-frame p { margin: 0; font-size: 14.5px; line-height: 1.5; font-weight: 700; color: #9E2429; }
+
+  .demo-footer-tools { margin-top: 18px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+  .demo-chip {
+    background: transparent; border: 1px dashed rgba(156, 31, 36, 0.35);
+    color: #8E3034; border-radius: 999px; padding: 6px 12px;
+    font-size: 11.5px; font-weight: 700; font-family: inherit; cursor: pointer;
+  }
+
+  .sticky-cta-wrap {
+    position: fixed;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    left: 50%; transform: translateX(-50%);
+    width: calc(100% - 40px); max-width: 390px; z-index: 30;
+  }
+  .sticky-cta {
+    width: 100%; background: var(--cream); color: var(--red); border: none;
+    border-radius: 999px; padding: 16px 22px; font-size: 17px; font-weight: 800;
+    font-family: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
+    box-shadow: 0 10px 28px rgba(45, 8, 10, 0.34);
+  }
+  .sticky-cta svg { width: 20px; height: 20px; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(34, 6, 8, 0.74);
+    backdrop-filter: blur(5px); z-index: 50; display: none;
+    align-items: flex-end; justify-content: center; padding: 12px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: 100%; max-width: 410px; max-height: 89vh; overflow-y: auto;
+    background: var(--cream); color: var(--ink); border-radius: 20px;
+    padding: 22px 18px calc(22px + env(safe-area-inset-bottom, 0px)); position: relative;
+    border: 2px solid rgba(156, 31, 36, 0.16);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    animation: slideUp .22s ease-out;
+  }
+  @keyframes slideUp { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .modal-close {
+    position: absolute; top: 14px; right: 14px; width: 34px; height: 34px;
+    border-radius: 50%; border: 1.6px solid rgba(156, 31, 36, 0.25);
+    background: #fff; color: var(--red); font-size: 16px; font-weight: 800;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .modal-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.11em; text-transform: uppercase; color: var(--red); margin-bottom: 4px; }
+  .modal h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 700; font-size: 34px; line-height: 1.02; margin: 0 0 10px; color: var(--ink); }
+  .modal p { font-size: 14px; line-height: 1.52; margin: 0 0 12px; color: #462D30; }
+
+  .btn-primary { width: 100%; background: var(--red); color: #fff; border: none; border-radius: 12px; padding: 14px 16px; font-size: 15px; font-weight: 800; font-family: inherit; cursor: pointer; margin-top: 8px; }
+  .btn-green { width: 100%; background: var(--green); color: #fff; border: none; border-radius: 12px; padding: 14px 16px; font-size: 15px; font-weight: 800; font-family: inherit; cursor: pointer; margin-top: 8px; }
+  .btn-gold { width: 100%; background: var(--gold); color: var(--ink); border: none; border-radius: 12px; padding: 13px 16px; font-size: 14.5px; font-weight: 800; font-family: inherit; cursor: pointer; margin-top: 8px; }
+
+  .opt-btn {
+    width: 100%; text-align: left; background: #fff;
+    border: 1.6px solid #E5D7C3; border-radius: 12px; padding: 12px 14px; margin-bottom: 8px;
+    font-size: 14px; font-weight: 700; color: var(--ink); font-family: inherit; cursor: pointer;
+  }
+  .opt-btn.selected { border-color: var(--green); background: #E9F4EE; color: var(--green-dark); }
+  .opt-btn.correct { border-color: var(--green); background: #DEF0E6; }
+  .opt-btn.wrong { border-color: var(--red); background: #FCE6E7; }
+
+  .dual-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 10px 0; }
+  .dual-btn {
+    background: #fff; border: 1.8px solid #E5D7C3; border-radius: 12px;
+    padding: 13px 10px; font-size: 14px; font-weight: 800; font-family: inherit;
+    color: var(--ink); cursor: pointer; text-align: center;
+  }
+
+  .poll-bar-wrap { background: #EFE5D6; border-radius: 10px; overflow: hidden; height: 28px; display: flex; margin: 10px 0; font-size: 12px; font-weight: 800; color: #fff; }
+  .poll-a { background: var(--green); display: flex; align-items: center; justify-content: center; }
+  .poll-b { background: var(--red); display: flex; align-items: center; justify-content: center; }
+
+  .clue-reward {
+    background: linear-gradient(135deg, #265947 0%, #1A4032 100%);
+    color: #fff; border-radius: 14px; padding: 14px; margin-top: 12px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .clue-reward-icon {
+    font-size: 28px; background: rgba(255,255,255,0.14);
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .clue-reward h4 { margin: 0 0 3px; font-size: 14px; color: var(--gold); }
+  .clue-reward p { margin: 0; font-size: 12.5px; color: rgba(255,255,255,0.92); line-height: 1.4; }
+
+  .chat-box { background: #1C1A1F; border-radius: 14px; padding: 12px; margin: 10px 0; color: #fff; }
+  .chat-head { font-size: 11px; color: rgba(255,255,255,0.55); text-align: center; margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 7px; }
+  .msg { background: #2C2932; border-radius: 12px 12px 12px 4px; padding: 9px 11px; margin-bottom: 8px; max-width: 90%; font-size: 13px; line-height: 1.42; }
+  .msg.me { background: var(--red); margin-left: auto; border-radius: 12px 12px 4px 12px; }
+  .msg-name { font-size: 11px; font-weight: 800; color: var(--gold); margin-bottom: 2px; }
+  .msg-time { font-size: 10px; opacity: 0.55; text-align: right; margin-top: 2px; }
+
+  .suspect-card {
+    background: #fff; border: 1.8px solid #E5D7C3; border-radius: 12px;
+    padding: 12px; margin-bottom: 8px; display: flex; align-items: center; gap: 11px;
+    cursor: pointer; text-align: left; width: 100%; font-family: inherit;
+  }
+  .suspect-ava { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .suspect-info strong { display: block; font-size: 14px; color: var(--ink); }
+  .suspect-info span { font-size: 12px; color: #6B5255; }
+
+  .career-card { background: #fff; border: 1.5px solid #E5D7C3; border-radius: 12px; padding: 11px 13px; margin-bottom: 8px; }
+  .career-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
+  .career-top strong { font-size: 13.5px; color: var(--ink); }
+  .career-pay { font-size: 11.5px; font-weight: 800; color: var(--green); background: #E9F4EE; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+  .career-card p { margin: 0; font-size: 12.5px; color: #5C4346; line-height: 1.4; }
+
+  .scene-box { border-radius: 14px; overflow: hidden; border: 2px solid #E3D2BB; background: #2C1A1C; margin: 10px 0; }
+  .scene-status { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 800; color: var(--red); margin-bottom: 6px; }
+  .hotspot { cursor: pointer; }
+  .hotspot.found { filter: drop-shadow(0 0 9px #FFE082); }
+
+  .xray-wrap { position: relative; width: 100%; height: 220px; border-radius: 14px; overflow: hidden; border: 2px solid #E3D2BB; margin: 10px 0; user-select: none; touch-action: none; background: #0D222B; }
+  .xray-under { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 50%, #1C4F60 0%, #0A1C24 100%); color: #A4F3FF; text-align: center; padding: 16px; }
+  .xray-code { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 700; letter-spacing: 0.08em; color: #D8FBFF; text-shadow: 0 0 14px rgba(130,238,255,0.8); }
+  .xray-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+
+  .vibe-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0; }
+  .vibe-tile { border: 1.8px solid #E5D7C3; border-radius: 12px; padding: 11px; background: #fff; cursor: pointer; text-align: left; font-family: inherit; }
+  .vibe-tile.picked { border-color: var(--green); background: #E9F4EE; }
+  .vibe-tile strong { display: block; font-size: 13px; color: var(--ink); }
+  .vibe-tile span { font-size: 11px; color: #755C5E; }
+
+  .text-input { width: 100%; padding: 12px 13px; border-radius: 10px; border: 1.6px solid #D9C8B2; font-family: inherit; font-size: 14px; font-weight: 600; margin: 6px 0 8px; background: #fff; }
+
+  .story-card {
+    background: linear-gradient(155deg, #9C1F24 0%, #74141A 55%, #204F3E 100%);
+    color: #fff; border-radius: 16px; padding: 20px 18px; border: 2px solid var(--gold);
+    text-align: center; margin: 12px 0;
+  }
+  .sc-tag { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 800; }
+  .story-card h3 { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 32px; margin: 6px 0 10px; line-height: 1.05; }
+  .story-meta { background: rgba(255,255,255,0.11); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 1.65; text-align: left; margin-bottom: 10px; }
+
+  .clues-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+  .clue-item { background: #fff; border: 1.5px solid #E8DBC9; border-radius: 10px; padding: 10px; display: flex; align-items: center; gap: 8px; font-size: 12px; }
+  .clue-item.locked { opacity: 0.45; }
+  .ci-ic { font-size: 20px; }
+</style>
+</head>
+<body>
+
+<div class="snow-layer" id="snowLayer"></div>
+
+<div class="app">
+  <div class="header">
+    <svg class="sky-sparkle" style="top:96px;left:36px;width:24px" viewBox="0 0 24 24" fill="none">
+      <path d="M12 2V22M2 12H22M5 5L19 19M19 5L5 19" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    <svg class="sky-sparkle" style="top:218px;right:28px;width:20px" viewBox="0 0 24 24" fill="none">
+      <path d="M12 2V22M2 12H22M5 5L19 19M19 5L5 19" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+
+    <div class="top-bar">
+      <div class="top-left-btns">
+        <button class="hand-btn" onclick="openRulesModal()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          Правила
+        </button>
+        <button class="hand-btn" onclick="openCluesModal()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2"/>
+            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+          </svg>
+          Улики: <span id="cluesCountTop">0</span>/14
+        </button>
+      </div>
+      <button class="round-help-btn" onclick="openSuspectsBio()" title="Подозреваемые">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="user-hello" id="userHello">Арт-факультет · 17–30 декабря</div>
+    <h1 class="title-script">Арт-дом</h1>
+
+    <p class="subtitle">
+      Каждый день открывай одно окошко: за ставнями — улика и инсайд. Вычисли, кто подменил шедевр — 14-е окно на чердаке.
+    </p>
+
+    <div class="counter-frame">Открыто окошек: <span id="openedCount">0</span> из 14</div>
+
+    <div class="skips-row" onclick="openFriendModal()">
+      <svg viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="9" stroke="#FFFFFF" stroke-width="2.2"/>
+        <circle cx="12" cy="12" r="4" stroke="#FFFFFF" stroke-width="2"/>
+        <path d="M12 3V8M12 16V21M3 12H8M16 12H21" stroke="#ECC676" stroke-width="2.6"/>
+      </svg>
+      <span>Пропусков: <span id="skipsCount">0</span> из 2</span>
+    </div>
+  </div>
+
+  <div class="sky-decor">
+    <svg style="position:absolute;left:34px;top:6px;width:38px;height:38px" viewBox="0 0 42 42" fill="none">
+      <path d="M29 27C22 31.5 12.5 29 8.5 21.5C14 23 20 20.5 23 15C25 11.4 25.3 7.5 24 4C31.2 6.8 35 15 32 22.5C31.2 24.4 30.2 25.8 29 27Z" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <div class="house-stage">
+    <div class="snow-top-band"></div>
+    <div class="red-mid-band"></div>
+    <div class="snow-bottom-band"></div>
+
+    <div class="house-wrap">
+      <div class="roof-container">
+        <svg class="roof-svg" viewBox="0 0 414 210" fill="none">
+          <circle cx="323" cy="54" r="5.5" stroke="#FFFFFF" stroke-width="1.8"/>
+          <circle cx="330" cy="39" r="7" stroke="#FFFFFF" stroke-width="1.8" opacity="0.9"/>
+          <circle cx="341" cy="24" r="8.5" stroke="#FFFFFF" stroke-width="1.8" opacity="0.78"/>
+          <circle cx="354" cy="10" r="9.5" stroke="#FFFFFF" stroke-width="1.6" opacity="0.58"/>
+          <path d="M298 118 V66 H334 V142" fill="#921B21" stroke="#FFFFFF" stroke-width="2.8" stroke-linejoin="round"/>
+          <rect x="293" y="59" width="46" height="9" rx="2" fill="#921B21" stroke="#FFFFFF" stroke-width="2.6"/>
+          <defs>
+            <pattern id="roofTiles" width="36" height="22" patternUnits="userSpaceOnUse">
+              <path d="M0 11 Q9 22 18 11 Q27 22 36 11" stroke="rgba(255,255,255,0.34)" stroke-width="1.8" fill="none"/>
+              <path d="M-18 0 Q-9 11 0 0 M18 0 Q27 11 36 0" stroke="rgba(255,255,255,0.22)" stroke-width="1.6" fill="none"/>
+            </pattern>
+            <clipPath id="roofTriangle"><polygon points="207,26 12,202 402,202"/></clipPath>
+          </defs>
+          <polygon points="207,26 12,202 402,202" fill="#265947"/>
+          <rect x="0" y="0" width="414" height="210" fill="url(#roofTiles)" clip-path="url(#roofTriangle)"/>
+          <path d="M10 202 Q108 112 207 24 Q306 112 404 202" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10 203 Q207 201 404 203" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+
+        <button class="attic-btn" id="win-14" onclick="openDay(14)" aria-label="Окошко 14 — Чердак">
+          <svg class="attic-waves" viewBox="0 0 100 100" fill="none">
+            <path d="M10 26 Q26 20 44 26 M56 26 Q74 20 90 26" stroke="#fff" stroke-width="2"/>
+            <path d="M6 42 Q26 36 44 42 M56 42 Q74 36 94 42" stroke="#fff" stroke-width="2"/>
+            <path d="M6 58 Q26 52 44 58 M56 58 Q74 52 94 58" stroke="#fff" stroke-width="2"/>
+            <path d="M12 74 Q26 68 44 74 M56 74 Q74 68 88 74" stroke="#fff" stroke-width="2"/>
+          </svg>
+          <div class="attic-split"></div>
+          <span class="attic-label" id="attic-content">14 <span class="gold-marker">★</span></span>
+        </button>
+      </div>
+
+      <div class="facade">
+        <div class="floor">
+          <div class="windows-row cols-4" id="floor-3"></div>
+          <svg class="ledge" viewBox="0 0 380 12" fill="none">
+            <path d="M2 5 Q190 3 378 5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+            <path d="M12 10 Q190 9 368 10" stroke="rgba(255,255,255,0.4)" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="floor">
+          <div class="windows-row cols-5" id="floor-2"></div>
+          <svg class="ledge" viewBox="0 0 380 12" fill="none">
+            <path d="M2 5 Q190 7 378 5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+            <path d="M12 10 Q190 11 368 10" stroke="rgba(255,255,255,0.4)" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="floor">
+          <div class="windows-row cols-4" id="floor-1"></div>
+          <svg class="ledge" viewBox="0 0 380 12" fill="none">
+            <path d="M2 5 Q190 4 378 5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+            <path d="M12 10 Q190 9 368 10" stroke="rgba(255,255,255,0.4)" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="entrance">
+          <div class="lantern-wrap">
+            <div class="lantern-stem"></div>
+            <div class="lantern"><div class="lantern-glow"></div></div>
+          </div>
+          <div class="door">
+            <div class="door-plank" style="left:28%"></div>
+            <div class="door-plank" style="left:50%"></div>
+            <div class="door-plank" style="left:72%"></div>
+            <svg width="68" height="68" viewBox="0 0 70 70" fill="none" style="position:relative;z-index:2">
+              <circle cx="35" cy="30" r="20" stroke="#FFFFFF" stroke-width="4.5" stroke-dasharray="6 3"/>
+              <circle cx="35" cy="30" r="15" stroke="rgba(255,255,255,0.65)" stroke-width="1.8" stroke-dasharray="3 4"/>
+              <path d="M25 48 L35 42 L45 48 L41 58 L35 50 L29 58 Z" fill="#C9332B" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+            <div class="door-knob"></div>
+          </div>
+          <div class="lantern-wrap">
+            <div class="lantern-stem"></div>
+            <div class="lantern"><div class="lantern-glow"></div></div>
+          </div>
+        </div>
+
+        <svg class="house-snow-base" viewBox="0 0 390 22" fill="none">
+          <path d="M0 10 Q48 2 98 11 Q148 18 195 10 Q245 2 295 11 Q342 18 390 10 L390 22 L0 22 Z" fill="#FCF8F0"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-section">
+    <div class="gift-frame">
+      <div class="gift-frame-icon">
+        <svg width="42" height="34" viewBox="0 0 42 34" fill="none">
+          <rect x="2" y="2" width="38" height="30" rx="3" fill="#B52B2E" stroke="#9C1F24" stroke-width="2"/>
+          <rect x="7" y="7" width="28" height="20" rx="1.5" stroke="#FCF8F0" stroke-width="1.8"/>
+          <circle cx="16" cy="14" r="2.6" fill="#ECC676"/>
+          <path d="M9 24 L17 17 L23 22 L28 16 L33 24 Z" fill="#FCF8F0" opacity="0.92"/>
+        </svg>
+      </div>
+      <p>
+        Дойди до чердака 30 декабря (не больше двух пропусков) и забери бесплатный курс «Как понимать искусство» от Арт-факультета. Пропустил(а) больше? Позови друга в бота — и восстановишь 1 пропуск.
+      </p>
+    </div>
+
+    <div class="demo-footer-tools">
+      <button class="demo-chip" onclick="openSuspectsBio()">3 подозреваемых</button>
+      <button class="demo-chip" onclick="openSubModal()">Экран подписки</button>
+      <button class="demo-chip" onclick="openFriendModal()">Спасательный круг</button>
+      <button class="demo-chip" onclick="resetDemo()">Сбросить</button>
+    </div>
+  </div>
+</div>
+
+<div class="sticky-cta-wrap">
+  <button class="sticky-cta" id="nextDayBtn" onclick="openNextDay()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="8" width="18" height="4" rx="1"/>
+      <path d="M12 8v13"/>
+      <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/>
+      <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>
+    </svg>
+    <span id="nextDayText">Открыть окошко 1</span>
+  </button>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+  <div class="modal" id="modalBody"></div>
+</div>
+
+<script>
+// Telegram Mini App init
+const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+let tgUserName = '';
+if (tg) {
+  try {
+    tg.ready();
+    tg.expand();
+    tg.setHeaderColor('#9C1F24');
+    tg.setBackgroundColor('#9C1F24');
+    if (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) {
+      tgUserName = tg.initDataUnsafe.user.first_name;
+      document.getElementById('userHello').textContent = `Привет, ${tgUserName} · 17–30 декабря`;
+    }
+  } catch (e) {}
+}
+
+function haptic(type = 'light') {
+  try {
+    if (tg && tg.HapticFeedback) {
+      if (type === 'success') tg.HapticFeedback.notificationOccurred('success');
+      else tg.HapticFeedback.impactOccurred(type);
+    }
+  } catch (e) {}
+}
+
+function openExternal(url) {
+  try {
+    if (tg && url.startsWith('https://t.me/')) { tg.openTelegramLink(url); return; }
+    if (tg) { tg.openLink(url); return; }
+  } catch (e) {}
+  window.open(url, '_blank');
+}
+
+// Snow
+(function makeSnow(){
+  const layer = document.getElementById('snowLayer');
+  for(let i=0;i<24;i++){
+    const f = document.createElement('div');
+    f.className = 'flake';
+    const sz = 2 + Math.random()*3;
+    f.style.width = sz+'px'; f.style.height = sz+'px';
+    f.style.left = Math.random()*100+'%';
+    f.style.animationDuration = (8 + Math.random()*10)+'s';
+    f.style.animationDelay = (-Math.random()*14)+'s';
+    layer.appendChild(f);
+  }
+})();
+
+// Persistent state via localStorage
+const STORAGE_KEY = 'art_dom_v2_state';
+const defaultState = {
+  opened: [],
+  skips: 0,
+  role: 'Арт-продюсер',
+  vibe: 'Неоновый диджитал',
+  exhibitionName: 'Не спи, смотри',
+  foundItemsDay1: [],
+  xrayDone: false,
+  chatAsked: false,
+  votedSuspect: null
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { ...defaultState, opened: new Set(), foundItemsDay1: new Set() };
+    const parsed = JSON.parse(raw);
+    return {
+      ...defaultState,
+      ...parsed,
+      opened: new Set(parsed.opened || []),
+      foundItemsDay1: new Set(parsed.foundItemsDay1 || [])
+    };
+  } catch (e) {
+    return { ...defaultState, opened: new Set(), foundItemsDay1: new Set() };
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      ...state,
+      opened: Array.from(state.opened),
+      foundItemsDay1: Array.from(state.foundItemsDay1)
+    }));
+  } catch (e) {}
+}
+
+const state = loadState();
+
+const DAYS = [
+  { id:1, date:'17 дек · чт', floor:1, title:'Место пропажи', clueIcon:'🧤', clueName:'Перчатка с краской', clueNote:'Найдена у пустой рамы + след от стаканчика с матчей.', badge:true, pattern:'lines' },
+  { id:2, date:'18 дек · пт', floor:1, title:'Гениально или кринж?', clueIcon:'🔥', clueName:'Архивная бирка', clueNote:'Бирка #14-А — её явно сняли аккуратно, не на бегу.', badge:true, pattern:'waves' },
+  { id:3, date:'19 дек · сб', floor:1, title:'Куда сходить на каникулах', clueIcon:'🎫', clueName:'Обрывок билета', clueNote:'Дата: 16 декабря, вечерний вход в Арт-дом.', pattern:'curtain' },
+  { id:4, date:'20 дек · вс', floor:1, title:'Нейросеть или человек?', clueIcon:'🤖', clueName:'Лупа эксперта', clueNote:'Ты умеешь отличать живой арт от генерации.', badge:true, pattern:'pins' },
+  { id:5, date:'21 дек · пн', floor:2, title:'Сколько это стоит?', clueIcon:'🔨', clueName:'Молоток аукциона', clueNote:'Марк не выставлял работу на торги — мотив не деньги.', badge:true, pattern:'zigzag' },
+  { id:6, date:'22 дек · вт', floor:2, title:'Кто ты в арт-тусовке?', clueIcon:'🪪', clueName:'Пропуск в фонд', clueNote:'По электронному ключу кто-то зашёл на чердак в 21:15.', pattern:'dots' },
+  { id:7, date:'23 дек · ср', floor:2, title:'Рентген картины', clueIcon:'🩻', clueName:'Рентген-снимок', clueNote:'Под краской скрытая метка: «21:15 · ЧЕРДАК · Д.»', badge:true, pattern:'stars' },
+  { id:8, date:'24 дек · чт', floor:2, title:'Твой арт-вайб 2027', clueIcon:'✨', clueName:'Постер выставки', clueNote:'Твой стиль сохранён для финальной карточки 9:16.', pattern:'hearts' },
+  { id:9, date:'25 дек · пт', floor:2, title:'Инсайд от препода', clueIcon:'🎙', clueName:'Голосовое с факультета', clueNote:'«Шедевр не украли — его спрятал кто-то из своих».', pattern:'check' },
+  { id:10, date:'26 дек · сб', floor:3, title:'Арт без рисования', clueIcon:'💼', clueName:'Карта профессий', clueNote:'4 профессии в арте, где не нужно уметь рисовать.', badge:true, pattern:'vertical' },
+  { id:11, date:'27 дек · вс', floor:3, title:'Самый громкий пранк', clueIcon:'🗞', clueName:'Скрин новости', clueNote:'Как Бэнкси порезал свою картину прямо на аукционе.', pattern:'snow' },
+  { id:12, date:'28 дек · пн', floor:3, title:'Слитый чат Арт-дома', clueIcon:'💬', clueName:'Скрин переписки', clueNote:'Диана проговорилась про чердак и 21:15!', badge:true, pattern:'waves' },
+  { id:13, date:'29 дек · вт', floor:3, title:'Код от чердака', clueIcon:'🗝', clueName:'Ключ от чердака', clueNote:'Дверь на чердак открыта — завтра голосование!', pattern:'lines' },
+  { id:14, date:'30 дек · ср', floor:4, title:'Кто это сделал?', clueIcon:'🖼', clueName:'Шедевр найден', clueNote:'Курс «Как понимать искусство» открыт!', badge:true, pattern:'attic' }
+];
+
+function patternSVG(type) {
+  if (type === 'lines') return `<svg class="win-pattern" viewBox="0 0 64 96"><g stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity="0.72"><line x1="8" y1="24" x2="25" y2="24"/><line x1="39" y1="24" x2="56" y2="24"/><line x1="8" y1="36" x2="25" y2="36"/><line x1="39" y1="36" x2="56" y2="36"/><line x1="8" y1="48" x2="25" y2="48"/><line x1="39" y1="48" x2="56" y2="48"/><line x1="8" y1="60" x2="25" y2="60"/><line x1="39" y1="60" x2="56" y2="60"/><line x1="8" y1="72" x2="25" y2="72"/><line x1="39" y1="72" x2="56" y2="72"/><line x1="8" y1="84" x2="25" y2="84"/><line x1="39" y1="84" x2="56" y2="84"/></g></svg>`;
+  if (type === 'waves') return `<svg class="win-pattern" viewBox="0 0 64 96"><g stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.72"><path d="M7 26 Q16 20 25 26 M39 26 Q48 20 57 26"/><path d="M7 40 Q16 34 25 40 M39 40 Q48 34 57 40"/><path d="M7 54 Q16 48 25 54 M39 54 Q48 48 57 54"/><path d="M7 68 Q16 62 25 68 M39 68 Q48 62 57 68"/><path d="M7 82 Q16 76 25 82 M39 82 Q48 76 57 82"/></g></svg>`;
+  if (type === 'curtain') return `<svg class="win-pattern" viewBox="0 0 64 96"><path d="M36 4 H58 V24 Q52 19 47 24 Q42 19 36 24 Z" fill="#fff" opacity="0.85"/><g fill="#fff" opacity="0.8"><circle cx="16" cy="40" r="2"/><circle cx="47" cy="40" r="2"/><circle cx="16" cy="54" r="2"/><circle cx="47" cy="54" r="2"/><circle cx="16" cy="68" r="2"/><circle cx="47" cy="68" r="2"/><circle cx="16" cy="82" r="2"/><circle cx="47" cy="82" r="2"/></g></svg>`;
+  if (type === 'pins') return `<svg class="win-pattern" viewBox="0 0 64 96"><g stroke="#fff" stroke-width="1.5" fill="none" opacity="0.78"><line x1="16" y1="24" x2="16" y2="86"/><line x1="48" y1="24" x2="48" y2="86"/><circle cx="16" cy="40" r="3.5" fill="#265947"/><circle cx="48" cy="56" r="3.5" fill="#265947"/><circle cx="16" cy="68" r="3.5" fill="#265947"/></g></svg>`;
+  if (type === 'zigzag') return `<svg class="win-pattern" viewBox="0 0 64 96"><g stroke="#fff" stroke-width="1.5" fill="none" stroke-linejoin="round" opacity="0.72"><polyline points="7,24 12,30 17,24 22,30 26,24"/><polyline points="38,24 43,30 48,24 53,30 57,24"/><polyline points="7,42 12,48 17,42 22,48 26,42"/><polyline points="38,42 43,48 48,42 53,48 57,42"/><polyline points="7,60 12,66 17,60 22,66 26,60"/><polyline points="38,60 43,66 48,60 53,66 57,60"/><polyline points="7,78 12,84 17,78 22,84 26,78"/><polyline points="38,78 43,84 48,78 53,84 57,78"/></g></svg>`;
+  if (type === 'dots') return `<svg class="win-pattern" viewBox="0 0 64 96"><g fill="#fff" opacity="0.78"><circle cx="11" cy="28" r="1.8"/><circle cx="21" cy="34" r="1.8"/><circle cx="11" cy="42" r="1.8"/><circle cx="21" cy="48" r="1.8"/><circle cx="11" cy="56" r="1.8"/><circle cx="21" cy="62" r="1.8"/><circle cx="11" cy="70" r="1.8"/><circle cx="21" cy="76" r="1.8"/><circle cx="43" cy="28" r="1.8"/><circle cx="53" cy="34" r="1.8"/><circle cx="43" cy="42" r="1.8"/><circle cx="53" cy="48" r="1.8"/><circle cx="43" cy="56" r="1.8"/><circle cx="53" cy="62" r="1.8"/><circle cx="43" cy="70" r="1.8"/><circle cx="53" cy="76" r="1.8"/></g></svg>`;
+  if (type === 'stars') return `<svg class="win-pattern" viewBox="0 0 64 96"><g fill="#fff" opacity="0.82" font-size="9"><text x="9" y="34">★</text><text x="41" y="34">★</text><text x="16" y="52">✦</text><text x="46" y="52">✦</text><text x="9" y="70">★</text><text x="41" y="70">★</text><text x="16" y="86">✦</text><text x="46" y="86">✦</text></g></svg>`;
+  if (type === 'hearts') return `<svg class="win-pattern" viewBox="0 0 64 96"><g fill="#fff" opacity="0.78" font-size="9"><text x="10" y="34">♥</text><text x="42" y="34">♥</text><text x="15" y="52">♥</text><text x="47" y="52">♥</text><text x="10" y="70">♥</text><text x="42" y="70">♥</text><text x="15" y="86">♥</text><text x="47" y="86">♥</text></g></svg>`;
+  if (type === 'check') return `<svg class="win-pattern" viewBox="0 0 64 96"><g fill="#fff" opacity="0.22"><rect x="6" y="20" width="12" height="12"/><rect x="18" y="32" width="12" height="12"/><rect x="6" y="44" width="12" height="12"/><rect x="18" y="56" width="12" height="12"/><rect x="6" y="68" width="12" height="12"/><rect x="34" y="20" width="12" height="12"/><rect x="46" y="32" width="12" height="12"/><rect x="34" y="44" width="12" height="12"/><rect x="46" y="56" width="12" height="12"/><rect x="34" y="68" width="12" height="12"/></g></svg>`;
+  if (type === 'vertical') return `<svg class="win-pattern" viewBox="0 0 64 96"><g stroke="#fff" stroke-width="1.5" opacity="0.68"><line x1="11" y1="22" x2="11" y2="88"/><line x1="18" y1="22" x2="18" y2="88"/><line x1="25" y1="22" x2="25" y2="88"/><line x1="39" y1="22" x2="39" y2="88"/><line x1="46" y1="22" x2="46" y2="88"/><line x1="53" y1="22" x2="53" y2="88"/></g></svg>`;
+  return `<svg class="win-pattern" viewBox="0 0 64 96"><g fill="#fff" opacity="0.8" font-size="10"><text x="10" y="36">❄</text><text x="42" y="36">❄</text><text x="15" y="58">❄</text><text x="46" y="58">❄</text><text x="10" y="80">❄</text><text x="42" y="80">❄</text></g></svg>`;
+}
+
+function renderHouse() {
+  const floors = { 1: document.getElementById('floor-1'), 2: document.getElementById('floor-2'), 3: document.getElementById('floor-3') };
+  Object.values(floors).forEach(el => el.innerHTML = '');
+
+  const nextUnopened = DAYS.find(d => !state.opened.has(d.id))?.id || 14;
+
+  DAYS.filter(d => d.floor <= 3).forEach(day => {
+    const btn = document.createElement('button');
+    const isOpened = state.opened.has(day.id);
+    btn.className = 'win' + (isOpened ? ' opened' : '') + (day.id === nextUnopened ? ' current' : '');
+    btn.onclick = () => { haptic('light'); openDay(day.id); };
+    btn.innerHTML = `
+      ${patternSVG(day.pattern)}
+      <span class="win-num">${day.id}</span>
+      ${day.badge ? '<span class="win-badge">★</span>' : ''}
+      <span class="win-clue">${day.clueIcon}</span>
+    `;
+    floors[day.floor].appendChild(btn);
+  });
+
+  const attic = document.getElementById('win-14');
+  const atticOpened = state.opened.has(14);
+  attic.className = 'attic-btn' + (atticOpened ? ' opened' : '') + (nextUnopened === 14 ? ' current' : '');
+  document.getElementById('attic-content').innerHTML = atticOpened ? '🖼' : '14 <span class="gold-marker">★</span>';
+
+  document.getElementById('openedCount').textContent = state.opened.size;
+  document.getElementById('cluesCountTop').textContent = state.opened.size;
+  document.getElementById('skipsCount').textContent = state.skips;
+  document.getElementById('nextDayText').textContent =
+    state.opened.size === 14 ? 'Открыть чердак и забрать курс' : `Открыть окошко ${nextUnopened}`;
+}
+
+function resetDemo() {
+  haptic('medium');
+  state.opened.clear();
+  state.foundItemsDay1.clear();
+  state.xrayDone = false;
+  state.chatAsked = false;
+  state.votedSuspect = null;
+  saveState();
+  renderHouse();
+}
+
+function openNextDay() {
+  haptic('light');
+  const next = DAYS.find(d => !state.opened.has(d.id))?.id || 14;
+  openDay(next);
+}
+
+function showModal(html) {
+  document.getElementById('modalBody').innerHTML = `<button class="modal-close" onclick="closeModal()">✕</button>` + html;
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
+function markDayDone(dayId) {
+  state.opened.add(dayId);
+  saveState();
+  haptic('success');
+  renderHouse();
+}
+function clueBoxHTML(day) {
+  return `
+    <div class="clue-reward">
+      <div class="clue-reward-icon">${day.clueIcon}</div>
+      <div>
+        <h4>Улика в чемодане: ${day.clueName}</h4>
+        <p>${day.clueNote}</p>
+      </div>
+    </div>
+  `;
+}
+
+function openDay(id) {
+  const day = DAYS.find(d => d.id === id);
+
+  if (id === 1) {
+    const count = state.foundItemsDay1.size;
+    showModal(`
+      <div class="modal-kicker">Окно 1 · ${day.date} · Поиск улик</div>
+      <h2>Место пропажи</h2>
+      <p>Ночью с чердака Арт-дома пропал главный арт-объект года. Осмотри пустую мастерскую и <strong>нажми на 3 спрятанные детали</strong>: перчатку, обрывок билета и записку за рамой.</p>
+      <div class="scene-status"><span>Тапни по предметам</span><span id="d1-counter">Найдено: ${count} из 3</span></div>
+      <div class="scene-box">
+        <svg viewBox="0 0 360 220" width="100%" style="display:block">
+          <rect width="360" height="162" fill="#3B2124"/>
+          <rect y="162" width="360" height="58" fill="#251416"/>
+          <polygon points="20,0 110,0 155,162 45,162" fill="rgba(255,236,184,0.08)"/>
+          <rect x="128" y="28" width="104" height="84" fill="#291517" stroke="#ECC676" stroke-width="6" rx="2"/>
+          <rect x="136" y="36" width="88" height="68" fill="none" stroke="#B68E45" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="180" y="74" fill="#ECC676" font-size="11" text-anchor="middle" opacity="0.55" font-family="Nunito" font-weight="700">ПУСТО</text>
+          <line x1="278" y1="68" x2="255" y2="188" stroke="#6E4A36" stroke-width="5"/>
+          <line x1="282" y1="68" x2="308" y2="188" stroke="#6E4A36" stroke-width="5"/>
+          <line x1="258" y1="142" x2="306" y2="142" stroke="#8C6248" stroke-width="5"/>
+          <rect x="28" y="138" width="84" height="10" rx="2" fill="#5A392C"/>
+          <rect x="38" y="148" width="7" height="28" fill="#462B21"/>
+          <rect x="96" y="148" width="7" height="28" fill="#462B21"/>
+          <g class="hotspot ${state.foundItemsDay1.has('note')?'found':''}" id="hs-note" onclick="findDay1('note')">
+            <rect x="215" y="96" width="24" height="18" rx="2" fill="#FCF8F0" stroke="#ECC676" stroke-width="1.2" transform="rotate(14 227 105)"/>
+            <line x1="219" y1="103" x2="233" y2="105" stroke="#9C1F24" stroke-width="1.3"/>
+            <line x1="218" y1="108" x2="231" y2="110" stroke="#9C1F24" stroke-width="1.3"/>
+          </g>
+          <g class="hotspot ${state.foundItemsDay1.has('glove')?'found':''}" id="hs-glove" onclick="findDay1('glove')">
+            <ellipse cx="78" cy="184" rx="18" ry="9" fill="#F4EDE2" transform="rotate(-12 78 184)"/>
+            <circle cx="91" cy="179" r="4" fill="#F4EDE2"/>
+            <circle cx="84" cy="184" r="3" fill="#4C9A63"/>
+          </g>
+          <g class="hotspot ${state.foundItemsDay1.has('ticket')?'found':''}" id="hs-ticket" onclick="findDay1('ticket')">
+            <rect x="270" y="182" width="24" height="14" rx="2" fill="#C9332B" stroke="#FCF8F0" stroke-width="1.2" transform="rotate(-8 282 189)"/>
+            <text x="282" y="192" fill="#FFF" font-size="7" text-anchor="middle" font-weight="800">16.12</text>
+          </g>
+        </svg>
+      </div>
+      <div id="d1-result">${count === 3 ? clueBoxHTML(day) + '<button class="btn-green" onclick="closeModal()">Идём дальше</button>' : '<p style="font-size:12.5px;opacity:.72;text-align:center">Подсказка: проверь край рамы, пол у скамейки (там след от зелёной матчи!) и место под мольбертом.</p>'}</div>
+    `);
+    return;
+  }
+
+  if (id === 2) {
+    showModal(`
+      <div class="modal-kicker">Окно 2 · ${day.date} · Баттл</div>
+      <h2>Гениально или кринж?</h2>
+      <p>Художник Сальваторе Гарау продал на аукционе <strong>«Невидимую скульптуру»</strong> — буквально пустой квадрат на полу 1,5×1,5 метра — за <strong>$18 300</strong>. В комплекте шёл только сертификат подлинности.</p>
+      <p style="font-weight:800">Твой вердикт?</p>
+      <div class="dual-btns">
+        <button class="dual-btn" onclick="voteCringe('genius')">🔥 Гениально</button>
+        <button class="dual-btn" onclick="voteCringe('cringe')">💀 Ну это кринж</button>
+      </div>
+      <div id="d2-result">${state.opened.has(2) ? clueBoxHTML(day) : ''}</div>
+    `);
+    return;
+  }
+
+  if (id === 4) {
+    showModal(`
+      <div class="modal-kicker">Окно 4 · ${day.date} · Баттл</div>
+      <h2>Нейросеть или человек?</h2>
+      <p>В 2022 году работа <strong>«Театр пространственной оперы»</strong> заняла 1-е место на крупном арт-конкурсе в США и вызвала мировой скандал в соцсетях.</p>
+      <p style="font-weight:800">Как думаешь, кто её сделал?</p>
+      <div class="dual-btns">
+        <button class="dual-btn" onclick="answerAI(true)">🤖 Midjourney (ИИ)</button>
+        <button class="dual-btn" onclick="answerAI(false)">🎨 Художник руками</button>
+      </div>
+      <div id="d4-result">${state.opened.has(4) ? clueBoxHTML(day) : ''}</div>
+    `);
+    return;
+  }
+
+  if (id === 5) {
+    showModal(`
+      <div class="modal-kicker">Окно 5 · ${day.date} · Аукцион</div>
+      <h2>Сколько это стоит?</h2>
+      <p>Легендарный <strong>банан на скотче</strong> Маурицио Каттелана («Комик») снова выставили на Sotheby's. Угадай, за сколько его забрали?</p>
+      <button class="opt-btn" onclick="answerAuction(this, false)">А) $180 000</button>
+      <button class="opt-btn" onclick="answerAuction(this, false)">Б) $1 400 000</button>
+      <button class="opt-btn" onclick="answerAuction(this, true)">В) $6 200 000</button>
+      <div id="d5-result">${state.opened.has(5) ? clueBoxHTML(day) : ''}</div>
+    `);
+    return;
+  }
+
+  if (id === 6) {
+    showModal(`
+      <div class="modal-kicker">Окно 6 · ${day.date} · Тест</div>
+      <h2>Кто ты в арт-тусовке?</h2>
+      <p>Выбери свой стиль — роль попадёт на твою финальную карточку 9:16:</p>
+      <button class="opt-btn" onclick="pickRole('Арт-продюсер')">⚡ Собирать команды, фесты и громкие запуски</button>
+      <button class="opt-btn" onclick="pickRole('Куратор выставок')">🎨 Придумывать концепции и задавать тренды</button>
+      <button class="opt-btn" onclick="pickRole('Арт-дилер')">💎 Находить таланты и продавать за миллионы</button>
+      <button class="opt-btn" onclick="pickRole('Серый кардинал')">🕶 Знать все инсайды и рулить за кулисами</button>
+      <div id="d6-result">${state.opened.has(6) ? `<p><strong>Твоя роль:</strong> ${state.role}</p>` + clueBoxHTML(day) : ''}</div>
+    `);
+    return;
+  }
+
+  if (id === 7) {
+    showModal(`
+      <div class="modal-kicker">Окно 7 · ${day.date} · Рентген</div>
+      <h2>Рентген картины</h2>
+      <p><strong>Потри пальцем по холсту</strong>, чтобы просветить краску — там осталась подсказка, кто был на чердаке!</p>
+      <div class="xray-wrap">
+        <div class="xray-under">
+          <div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-bottom:6px">Скрытый слой · Рентген</div>
+          <div class="xray-code">21:15 · ЧЕРДАК · Д.</div>
+          <div style="font-size:12.5px;margin-top:6px;opacity:.92">«Не паникуйте, всё под контролем»</div>
+        </div>
+        <canvas class="xray-canvas" id="xrayCanvas"></canvas>
+      </div>
+      <div id="d7-result">${state.xrayDone ? clueBoxHTML(day) + '<button class="btn-green" onclick="closeModal()">Забрать снимок</button>' : '<p style="font-size:12.5px;opacity:.72;text-align:center">Проведи по тёмному холсту выше 👆</p>'}</div>
+    `);
+    setTimeout(() => initXray(day), 40);
+    return;
+  }
+
+  if (id === 8) {
+    const vibes = [
+      { name:'Неоновый диджитал', sub:'ИИ, свет, саунд-арт' },
+      { name:'Сюрреализм и сны', sub:'Дали, странные образы' },
+      { name:'Уличный арт', sub:'Бэнкси, граффити, дерзость' },
+      { name:'Тихая классика', sub:'музеи, свет, эстетика' }
+    ];
+    showModal(`
+      <div class="modal-kicker">Окно 8 · ${day.date} · Мудборд</div>
+      <h2>Твой арт-вайб 2027</h2>
+      <p>Выбери эстетику и название для своей выставки — из этого соберётся твоя финальная карточка для сторис:</p>
+      <div class="vibe-grid">
+        ${vibes.map(v => `
+          <button class="vibe-tile ${state.vibe===v.name?'picked':''}" onclick="pickVibe('${v.name}', this)">
+            <strong>${v.name}</strong>
+            <span>${v.sub}</span>
+          </button>
+        `).join('')}
+      </div>
+      <input class="text-input" id="exhInput" placeholder="Название твоей выставки…" value="${state.exhibitionName}">
+      <button class="btn-primary" onclick="saveVibe()">Сохранить для постера</button>
+      <div id="d8-result">${state.opened.has(8) ? clueBoxHTML(day) : ''}</div>
+    `);
+    return;
+  }
+
+  if (id === 10) {
+    markDayDone(10);
+    showModal(`
+      <div class="modal-kicker">Окно 10 · ${day.date} · Инсайд</div>
+      <h2>Кем работать в арте, если ты НЕ умеешь рисовать?</h2>
+      <p>На арт-менеджменте не учат рисовать натюрморты — здесь учат управлять проектами и деньгами в культуре:</p>
+      <div class="career-card">
+        <div class="career-top"><strong>🎬 Арт-директор клипов и съёмок</strong><span class="career-pay">150–300 тыс. ₽</span></div>
+        <p>Придумывает визуал, локации и стиль для артистов, брендов и рекламы.</p>
+      </div>
+      <div class="career-card">
+        <div class="career-top"><strong>⚡ Продюсер фестивалей и выставок</strong><span class="career-pay">140–250 тыс. ₽</span></div>
+        <p>Собирает команду, площадку, спонсоров и делает события, про которые говорят все.</p>
+      </div>
+      <div class="career-card">
+        <div class="career-top"><strong>🤝 Менеджер художников / агент</strong><span class="career-pay">от 120 тыс. + %</span></div>
+        <p>Продвигает молодых авторов, договаривается с галереями и брендами.</p>
+      </div>
+      <div class="career-card">
+        <div class="career-top"><strong>🎨 Куратор пространств</strong><span class="career-pay">110–190 тыс. ₽</span></div>
+        <p>Отбирает работы и собирает концепции выставок в модных галереях.</p>
+      </div>
+      ${clueBoxHTML(day)}
+      <button class="btn-green" onclick="closeModal()">Забрать в чемодан</button>
+    `);
+    return;
+  }
+
+  if (id === 12) {
+    showModal(`
+      <div class="modal-kicker">Окно 12 · ${day.date} · Слитый чат</div>
+      <h2>Переписка в Арт-доме</h2>
+      <p>Мы достали скрин закрытого чата дома за 16 декабря. Задай каверзный вопрос и смотри, кто начнёт нервничать:</p>
+      <div class="chat-box" id="chatBox">
+        <div class="chat-head">🔒 Закрытый чат · Арт-дом (3 участника)</div>
+        <div class="msg">
+          <div class="msg-name">🕶 Марк (коллекционер)</div>
+          Ребят, я уже в Сапсане, но если шедевр найдётся — я первый в очереди.
+          <div class="msg-time">20:42</div>
+        </div>
+        <div class="msg">
+          <div class="msg-name">🖌 Лев (реставратор)</div>
+          Я сдал ключи охране в 20:00, мастерская была заперта.
+          <div class="msg-time">20:51</div>
+        </div>
+        <div class="msg">
+          <div class="msg-name">🍵 Диана (кураторка)</div>
+          Всё норм, я просто подписывала приглашения внизу, на чердак даже не заходила!
+          <div class="msg-time">21:20</div>
+        </div>
+        ${state.chatAsked ? `
+          <div class="msg me">
+            А чей тогда след от зелёной матчи у рамы и подпись «21:15 · Д.» на рентгене? 👀
+            <div class="msg-time">только что</div>
+          </div>
+          <div class="msg">
+            <div class="msg-name">🍵 Диана (кураторка)</div>
+            …ладно, не пали меня до 30 декабря!! Поднимайся на чердак, всё объясню 😅
+            <div class="msg-time">только что</div>
+          </div>
+        ` : ''}
+      </div>
+      ${!state.chatAsked ? `<button class="btn-primary" onclick="askChat()">💬 Спросить про 21:15 и след от матчи</button>` : clueBoxHTML(day) + '<button class="btn-green" onclick="closeModal()">Попалась! Идём дальше</button>'}
+    `);
+    return;
+  }
+
+  if (id === 14) {
+    if (!state.votedSuspect) {
+      showModal(`
+        <div class="modal-kicker">Чердак · Окно 14 · 30 декабря</div>
+        <h2>Кто спрятал шедевр?</h2>
+        <p>Время финального голосования! Выбери, кто из троих устроил пропажу на чердаке:</p>
+        <button class="suspect-card" onclick="castVote('Диана')">
+          <div class="suspect-ava" style="background:#E6F2EC">🍵</div>
+          <div class="suspect-info"><strong>Диана · Кураторка</strong><span>Вечно с матчей, знает все ходы в доме</span></div>
+        </button>
+        <button class="suspect-card" onclick="castVote('Марк')">
+          <div class="suspect-ava" style="background:#ECE8F3">🕶</div>
+          <div class="suspect-info"><strong>Марк · Коллекционер</strong><span>Охотится за самыми громкими лотами</span></div>
+        </button>
+        <button class="suspect-card" onclick="castVote('Лев')">
+          <div class="suspect-ava" style="background:#F7EFE2">🖌</div>
+          <div class="suspect-info"><strong>Лев · Реставратор</strong><span>Чинит картины по ночам и всё слышит</span></div>
+        </button>
+      `);
+      return;
+    }
+
+    markDayDone(14);
+    showModal(`
+      <div class="modal-kicker">Чердак · Дело раскрыто!</div>
+      <h2>Это была Диана!</h2>
+      <p>${state.votedSuspect === 'Диана' ? 'В яблочко — настоящий детектив!' : 'Почти! На самом деле это была Диана.'} Она спрятала картину за перегородкой на чердаке, чтобы к Новому году собрать тех, кто реально умеет <strong>видеть детали</strong>.</p>
+
+      <div class="story-card">
+        <div class="sc-tag">Арт-факультет · Адвент 2026</div>
+        <h3>Дело Арт-дома раскрыто</h3>
+        <div class="story-meta">
+          ${tgUserName ? `<div>👤 <strong>Детектив:</strong> ${tgUserName}</div>` : ''}
+          <div>🪪 <strong>Роль:</strong> ${state.role}</div>
+          <div>✨ <strong>Арт-вайб 2027:</strong> ${state.vibe}</div>
+          <div>📖 <strong>Выставка:</strong> «${state.exhibitionName}»</div>
+          <div>💼 <strong>Улик собрано:</strong> ${state.opened.size} из 14</div>
+        </div>
+        <div style="font-size:11.5px;opacity:.85">@synergyartfaculty</div>
+      </div>
+
+      <button class="btn-gold" onclick="downloadStoryCard()">⬇️ Скачать карточку 9:16 для сторис</button>
+
+      <div class="clue-reward" style="background:linear-gradient(135deg,#9C1F24,#6F1218);border:1.5px solid #ECC676">
+        <div class="clue-reward-icon">🎓</div>
+        <div>
+          <h4>Твой подарок открыт!</h4>
+          <p>Бесплатный курс <strong>«Как понимать искусство»</strong> в закрытом Telegram-канале факультета.</p>
+        </div>
+      </div>
+
+      <button class="btn-green" onclick="openExternal('https://t.me/synergyartfaculty')">
+        🎁 Перейти в канал курса
+      </button>
+    `);
+    return;
+  }
+
+  const previews = {
+    3: { text:'Подборка классных зимних выставок и арт-пространств, куда реально не скучно сходить на каникулах с друзьями. В одном из описаний спрятан шифр.', q:'Нажми на спрятанную метку:', opts:['«Вечерний вход · 16.12»','«Касса закрыта»'], ok:0 },
+    9: { text:'Короткий живой кружочек (40 сек) от преподавателя Арт-факультета: «Как я попал(а) в арт-мир и почему это не скучно» + подсказка для твоего расследования.', q:'Забирай улику после кружочка:', opts:['Послушал(а) — забрать подсказку 🎙'], ok:0 },
+    11: { text:'На аукционе Sotheby\'s в 2018-м картину Бэнкси «Девочка с шаром» продали за $1,4 млн — и в секунду после удара молотка встроенный в раму шредер порезал её прямо на глазах у зала. Через 3 года порезанную версию продали уже за $25,4 млн!', q:'Это гениальный маркетинг или перебор?', opts:['Гениально — цена выросла в 18 раз 🔥','Я бы испугался(лась) за свой миллион 😅'], ok:0 },
+    13: { text:'Завтра, 30 декабря, открываем чердак и голосуем, кто спрятал шедевр! Выбери главную улику, которая открывает замок:', q:'Что указало на время и инициал?', opts:['🩻 Рентген «21:15 · ЧЕРДАК · Д.»','🎫 Просто билет'], ok:0 }
+  };
+  const p = previews[id];
+  showModal(`
+    <div class="modal-kicker">Окно ${id} · ${day.date}</div>
+    <h2>${day.title}</h2>
+    <p>${p.text}</p>
+    <p style="font-weight:700;margin-bottom:8px">${p.q}</p>
+    ${p.opts.map((o, idx) => `<button class="opt-btn" onclick="answerSimple(${id}, this, ${idx === p.ok})">${o}</button>`).join('')}
+    <div id="simple-res-${id}">${state.opened.has(id) ? clueBoxHTML(day) : ''}</div>
+  `);
+}
+
+function findDay1(item) {
+  haptic('light');
+  state.foundItemsDay1.add(item);
+  saveState();
+  const el = document.getElementById('hs-'+item);
+  if (el) el.classList.add('found');
+  const count = state.foundItemsDay1.size;
+  const counter = document.getElementById('d1-counter');
+  if (counter) counter.textContent = `Найдено: ${count} из 3`;
+  if (count === 3) {
+    markDayDone(1);
+    document.getElementById('d1-result').innerHTML = clueBoxHTML(DAYS[0]) + '<button class="btn-green" onclick="closeModal()">Круто, идём дальше</button>';
+  }
+}
+
+function voteCringe(choice) {
+  markDayDone(2);
+  document.getElementById('d2-result').innerHTML = `
+    <p style="margin-top:8px">Вот как проголосовали другие участники:</p>
+    <div class="poll-bar-wrap">
+      <div class="poll-a" style="width:64%">🔥 64%</div>
+      <div class="poll-b" style="width:36%">💀 36%</div>
+    </div>
+    <p style="font-size:12.5px">Спойлер: в современном искусстве часто покупают не вещь, а историю, которую потом обсуждает весь интернет.</p>
+    ${clueBoxHTML(DAYS[1])}
+    <button class="btn-green" onclick="closeModal()">Забрать улику</button>
+  `;
+}
+
+function answerAI(isRight) {
+  markDayDone(4);
+  document.getElementById('d4-result').innerHTML = `
+    <p style="margin-top:10px">${isRight ? '<strong>Точно!</strong>' : '<strong>Неожиданно, но это был ИИ!</strong>'} Джейсон Аллен сгенерил её в Midjourney, потратил ~80 часов на промпты и доработку в Photoshop — и выиграл приз, пока судьи не знали про нейросеть.</p>
+    ${clueBoxHTML(DAYS[3])}
+    <button class="btn-green" onclick="closeModal()">Дальше</button>
+  `;
+}
+
+function answerAuction(btn, isRight) {
+  btn.classList.add(isRight ? 'correct' : 'wrong');
+  markDayDone(5);
+  document.getElementById('d5-result').innerHTML = `
+    <p style="margin-top:10px"><strong>Правильный ответ: $6 200 000!</strong> Его купил Джастин Сан и съел банан прямо на пресс-конференции. В арт-рынке покупают идею и сертификат.</p>
+    ${clueBoxHTML(DAYS[4])}
+    <button class="btn-green" onclick="closeModal()">Дальше</button>
+  `;
+}
+
+function pickRole(role) {
+  state.role = role;
+  markDayDone(6);
+  document.getElementById('d6-result').innerHTML = `
+    <p style="margin-top:10px">Записали: твоя роль — <strong>${role}</strong>. Она появится на твоей карточке 9:16!</p>
+    ${clueBoxHTML(DAYS[5])}
+    <button class="btn-green" onclick="closeModal()">Класс, идём дальше</button>
+  `;
+}
+
+function pickVibe(name, btn) {
+  haptic('light');
+  state.vibe = name;
+  document.querySelectorAll('.vibe-tile').forEach(b => b.classList.remove('picked'));
+  btn.classList.add('picked');
+}
+
+function saveVibe() {
+  const val = document.getElementById('exhInput').value.trim();
+  if (val) state.exhibitionName = val;
+  markDayDone(8);
+  document.getElementById('d8-result').innerHTML = `
+    <p style="margin-top:8px">Готово! Вайб <strong>«${state.vibe}»</strong> и выставка <strong>«${state.exhibitionName}»</strong> сохранены для финала.</p>
+    ${clueBoxHTML(DAYS[7])}
+    <button class="btn-green" onclick="closeModal()">Супер</button>
+  `;
+}
+
+function askChat() {
+  state.chatAsked = true;
+  markDayDone(12);
+  openDay(12);
+}
+
+function castVote(name) {
+  haptic('medium');
+  state.votedSuspect = name;
+  saveState();
+  openDay(14);
+}
+
+function answerSimple(dayId, btn, isOk) {
+  btn.classList.add(isOk ? 'correct' : 'selected');
+  markDayDone(dayId);
+  const day = DAYS.find(d => d.id === dayId);
+  document.getElementById('simple-res-'+dayId).innerHTML = clueBoxHTML(day) + '<button class="btn-green" onclick="closeModal()">Забрать улику</button>';
+}
+
+function shareWithFriend() {
+  haptic('light');
+  const shareText = encodeURIComponent('Помоги мне восстановить пропуск в Арт-доме! Расследуем пропажу шедевра за 14 дней, в финале — бесплатный курс «Как понимать искусство» 🎄');
+  const shareUrl = encodeURIComponent('https://t.me/synergyartfaculty');
+  openExternal(`https://t.me/share/url?url=${shareUrl}&text=${shareText}`);
+}
+
+function downloadStoryCard() {
+  haptic('medium');
+  const c = document.createElement('canvas');
+  c.width = 1080; c.height = 1920;
+  const ctx = c.getContext('2d');
+
+  const g = ctx.createLinearGradient(0, 0, 1080, 1920);
+  g.addColorStop(0, '#9C1F24'); g.addColorStop(0.55, '#6E1217'); g.addColorStop(1, '#1E4D3B');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920);
+
+  ctx.strokeStyle = '#ECC676'; ctx.lineWidth = 6;
+  ctx.strokeRect(72, 160, 936, 1580);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.45)';
+  for (let i = 0; i < 40; i++) {
+    ctx.beginPath();
+    ctx.arc(100 + Math.random()*880, 200 + Math.random()*1500, 3 + Math.random()*5, 0, Math.PI*2);
+    ctx.fill();
+  }
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#ECC676'; ctx.font = '700 34px Nunito, sans-serif';
+  ctx.fillText('АРТ-ФАКУЛЬТЕТ · АДВЕНТ 2026', 540, 300);
+
+  ctx.fillStyle = '#FFFFFF'; ctx.font = 'italic 700 120px Georgia, serif';
+  ctx.fillText('Арт-дом', 540, 460);
+
+  ctx.font = '700 44px Nunito, sans-serif'; ctx.fillStyle = '#FCF8F0';
+  ctx.fillText('ДЕЛО РАСКРЫТО', 540, 560);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fillRect(140, 680, 800, 540);
+  ctx.strokeStyle = 'rgba(236,198,118,0.6)'; ctx.lineWidth = 3; ctx.strokeRect(140, 680, 800, 540);
+
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#ECC676'; ctx.font = '700 32px Nunito, sans-serif';
+  ctx.fillText('ТВОЯ РОЛЬ В АРТ-МИРЕ', 200, 770);
+  ctx.fillStyle = '#FFFFFF'; ctx.font = '800 46px Nunito, sans-serif';
+  ctx.fillText(state.role, 200, 830);
+
+  ctx.fillStyle = '#ECC676'; ctx.font = '700 32px Nunito, sans-serif';
+  ctx.fillText('АРТ-ВАЙБ 2027', 200, 935);
+  ctx.fillStyle = '#FFFFFF'; ctx.font = '800 46px Nunito, sans-serif';
+  ctx.fillText(state.vibe, 200, 995);
+
+  ctx.fillStyle = '#ECC676'; ctx.font = '700 32px Nunito, sans-serif';
+  ctx.fillText('ТВОЯ ВЫСТАВКА', 200, 1100);
+  ctx.fillStyle = '#FFFFFF'; ctx.font = '800 44px Nunito, sans-serif';
+  ctx.fillText(`«${state.exhibitionName}»`, 200, 1160);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#FCF8F0'; ctx.font = '700 38px Nunito, sans-serif';
+  ctx.fillText(`Собрано улик: ${state.opened.size} из 14`, 540, 1360);
+
+  ctx.fillStyle = '#ECC676'; ctx.font = '700 34px Nunito, sans-serif';
+  ctx.fillText('t.me/synergyartfaculty', 540, 1620);
+
+  const dataUrl = c.toDataURL('image/png');
+  const link = document.createElement('a');
+  link.download = 'art-dom-2026-story.png';
+  link.href = dataUrl;
+  link.click();
+}
+
+function initXray(day) {
+  const canvas = document.getElementById('xrayCanvas');
+  if (!canvas) return;
+  const rect = canvas.parentElement.getBoundingClientRect();
+  canvas.width = rect.width; canvas.height = rect.height;
+  const ctx = canvas.getContext('2d');
+
+  const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+  grad.addColorStop(0, '#4C2427'); grad.addColorStop(0.5, '#2E1618'); grad.addColorStop(1, '#1E4135');
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = 'rgba(236,198,118,0.55)'; ctx.lineWidth = 3;
+  ctx.strokeRect(14, 14, canvas.width - 28, canvas.height - 28);
+  ctx.fillStyle = 'rgba(252,248,240,0.9)'; ctx.font = '700 14px Nunito, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('ПОТРИ ХОЛСТ ПАЛЬЦЕМ', canvas.width/2, canvas.height/2 - 6);
+  ctx.font = '600 12px Nunito, sans-serif'; ctx.fillStyle = 'rgba(236,198,118,0.9)';
+  ctx.fillText('чтобы включить рентген', canvas.width/2, canvas.height/2 + 16);
+
+  let drawing = false, strokes = 0;
+  function scratch(e) {
+    if (!drawing) return;
+    const r = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath(); ctx.arc(clientX - r.left, clientY - r.top, 24, 0, Math.PI * 2); ctx.fill();
+    strokes++;
+    if (strokes > 18 && !state.xrayDone) {
+      state.xrayDone = true;
+      markDayDone(7);
+      const res = document.getElementById('d7-result');
+      if (res) res.innerHTML = clueBoxHTML(day) + '<button class="btn-green" onclick="closeModal()">Забрать снимок</button>';
+    }
+  }
+  canvas.addEventListener('mousedown', e => { drawing = true; scratch(e); });
+  canvas.addEventListener('mousemove', scratch);
+  window.addEventListener('mouseup', () => drawing = false);
+  canvas.addEventListener('touchstart', e => { drawing = true; scratch(e); }, { passive: true });
+  canvas.addEventListener('touchmove', e => { e.preventDefault(); scratch(e); }, { passive: false });
+  window.addEventListener('touchend', () => drawing = false);
+}
+
+function openRulesModal() {
+  haptic('light');
+  showModal(`
+    <div class="modal-kicker">Арт-дом · 17–30 декабря</div>
+    <h2>Правила игры</h2>
+    <p>1. Каждый день открывай <strong>1 новое окошко</strong> — снизу вверх, от 1-го этажа к чердаку.</p>
+    <p>2. Внутри — инсайд арт-мира, быстрая мини-игра и <strong>улика</strong> в твой чемодан.</p>
+    <p>3. Чтобы открыть чердак 30 декабря, проголосовать за виновного и забрать <strong>бесплатный курс «Как понимать искусство»</strong>, можно пропустить не больше <strong>2 дней</strong>.</p>
+    <p>4. Пропустил(а) больше? Позови друга в бота — и восстановишь 1 пропуск!</p>
+    <button class="btn-primary" onclick="closeModal()">Понятно, погнали!</button>
+  `);
+}
+
+function openSuspectsBio() {
+  haptic('light');
+  showModal(`
+    <div class="modal-kicker">Подозреваемые · Арт-дом</div>
+    <h2>Кто был в доме?</h2>
+    <p>Перед Новым годом с чердака исчез главный арт-объект. Ключи были только у троих — собери улики за 14 дней, чтобы понять, кто это сделал:</p>
+    <div class="suspect-card" style="cursor:default">
+      <div class="suspect-ava" style="background:#E6F2EC">🍵</div>
+      <div class="suspect-info"><strong>Диана · Кураторка</strong><span>Вечно с матчей, знает все сплетни арт-тусовки и каждый угол в доме.</span></div>
+    </div>
+    <div class="suspect-card" style="cursor:default">
+      <div class="suspect-ava" style="background:#ECE8F3">🕶</div>
+      <div class="suspect-info"><strong>Марк · Коллекционер</strong><span>Ходит в чёрном, скупает только самые скандальные работы.</span></div>
+    </div>
+    <div class="suspect-card" style="cursor:default">
+      <div class="suspect-ava" style="background:#F7EFE2">🖌</div>
+      <div class="suspect-info"><strong>Лев · Реставратор</strong><span>Чинит картины по ночам, мало говорит, но замечает все детали.</span></div>
+    </div>
+    <button class="btn-green" onclick="closeModal()">Закрыть досье</button>
+  `);
+}
+
+function openCluesModal() {
+  haptic('light');
+  showModal(`
+    <div class="modal-kicker">Чемодан детектива</div>
+    <h2>Твои улики (${state.opened.size}/14)</h2>
+    <p>Каждое пройденное окно добавляет новую улику. К 30 декабря они сложатся в разгадку!</p>
+    <div class="clues-grid">
+      ${DAYS.map(d => {
+        const has = state.opened.has(d.id);
+        return `<div class="clue-item ${has?'':'locked'}">
+          <span class="ci-ic">${has ? d.clueIcon : '🔒'}</span>
+          <div><strong>#${d.id}</strong><br>${has ? d.clueName : 'Скрыто'}</div>
+        </div>`;
+      }).join('')}
+    </div>
+  `);
+}
+
+function openSubModal() {
+  haptic('light');
+  showModal(`
+    <div class="modal-kicker">Вход в Арт-дом</div>
+    <h2>Арт-дом открыт для своих</h2>
+    <p>Чтобы открывать окошки и забрать в финале бесплатный курс <strong>«Как понимать искусство»</strong>, подпишись на канал Арт-факультета.</p>
+    <button class="btn-primary" onclick="openExternal('https://t.me/synergyartfaculty')">Подписаться на @synergyartfaculty</button>
+    <button class="btn-green" onclick="closeModal()">✓ Я подписался(лась) — проверить</button>
+  `);
+}
+
+function openFriendModal() {
+  haptic('light');
+  showModal(`
+    <div class="modal-kicker">Спасательный круг</div>
+    <h2>Восстанови пропуск</h2>
+    <p>Израсходовал(а) оба пропуска? Не вылетай из расследования! Отправь другу ссылку на Арт-дом — как только он запустит бота, <strong>1 пропуск сгорит</strong>, и ты снова в игре.</p>
+    <button class="btn-primary" onclick="shareWithFriend()">✉️ Позвать друга в Telegram</button>
+  `);
+}
+
+renderHouse();
+</script>
+</body>
+</html>
