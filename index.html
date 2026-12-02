@@ -4,10 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Арт-дом · Адвент Арт-факультета</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script async src="https://telegram.org/js/telegram-web-app.js" onload="initTelegramApp()"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Nunito:wght@500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
   :root {
     --red: #9C1F24;
@@ -637,10 +638,12 @@
 </div>
 
 <script>
-// Telegram Mini App init
-const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+// Telegram Mini App init (non-blocking so slow/blocked telegram.org never hangs the page)
+let tg = null;
 let tgUserName = '';
-if (tg) {
+function initTelegramApp() {
+  tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+  if (!tg) return;
   try {
     tg.ready();
     tg.expand();
@@ -648,10 +651,12 @@ if (tg) {
     tg.setBackgroundColor('#9C1F24');
     if (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) {
       tgUserName = tg.initDataUnsafe.user.first_name;
-      document.getElementById('userHello').textContent = `Привет, ${tgUserName} · 17–30 декабря`;
+      const el = document.getElementById('userHello');
+      if (el) el.textContent = `Привет, ${tgUserName} · 17–30 декабря`;
     }
   } catch (e) {}
 }
+initTelegramApp();
 
 function haptic(type = 'light') {
   try {
