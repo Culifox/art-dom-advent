@@ -746,6 +746,7 @@ function initTelegramApp() {
       if (el) el.textContent = `Привет, ${tgUserName} · 17–30 декабря`;
     }
     if (typeof syncFromTelegramCloud === 'function') syncFromTelegramCloud();
+    if (typeof autoCheckSubSilent === 'function') autoCheckSubSilent();
   } catch (e) {}
 }
 initTelegramApp();
@@ -1034,6 +1035,44 @@ function clueBoxHTML(day) {
     </div>
   `;
 }
+
+// Silent background check so already-subscribed users never even see the subscription gate
+async function autoCheckSubSilent() {
+  if (!CHECK_SUB_API_URL || !tg || !tg.initData) return;
+  try {
+    const r = await fetch(CHECK_SUB_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ initData: tg.initData })
+    });
+    const data = await r.json();
+    if (typeof data.design === 'boolean') state.subDesign = data.design;
+    if (typeof data.art === 'boolean') state.subArt = data.art;
+    if (data.ok) {
+      state.subVerified = true;
+      saveState();
+      // If subscription modal is currently open, close it and open pending day automatically
+      const modalOpen = document.getElementById('modalBackdrop').classList.contains('open');
+      if (modalOpen && document.getElementById('subRowDesign')) {
+        haptic('success');
+        closeModal();
+        if (pendingDayAfterSub) {
+          const id = pendingDayAfterSub;
+          pendingDayAfterSub = null;
+          tryOpenDay(id);
+        }
+      }
+    } else {
+      saveState();
+    }
+  } catch (e) {}
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && !state.subVerified) {
+    autoCheckSubSilent();
+  }
+});
 
 // 2-channel subscription modal
 let pendingDayAfterSub = null;
@@ -1744,6 +1783,7 @@ function openFriendModal() {
 
 renderHouse();
 syncFromTelegramCloud();
+autoCheckSubSilent();
 </script>
 </body>
 </html>
