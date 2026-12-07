@@ -745,6 +745,7 @@ function initTelegramApp() {
       const el = document.getElementById('userHello');
       if (el) el.textContent = `Привет, ${tgUserName} · 17–30 декабря`;
     }
+    if (typeof syncFromTelegramCloud === 'function') syncFromTelegramCloud();
   } catch (e) {}
 }
 initTelegramApp();
@@ -833,13 +834,49 @@ function loadState() {
   }
 }
 
+function serializeState() {
+  return JSON.stringify({
+    ...state,
+    opened: Array.from(state.opened),
+    foundItemsDay1: Array.from(state.foundItemsDay1)
+  });
+}
+
+function applyParsedState(parsed) {
+  if (!parsed || typeof parsed !== 'object') return;
+  Object.assign(state, defaultState, parsed);
+  state.opened = new Set(parsed.opened || []);
+  state.foundItemsDay1 = new Set(parsed.foundItemsDay1 || []);
+}
+
 function saveState() {
+  const payload = serializeState();
+  try { localStorage.setItem(STORAGE_KEY, payload); } catch (e) {}
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      ...state,
-      opened: Array.from(state.opened),
-      foundItemsDay1: Array.from(state.foundItemsDay1)
-    }));
+    if (tg && tg.CloudStorage) {
+      tg.CloudStorage.setItem(STORAGE_KEY, payload);
+    }
+  } catch (e) {}
+}
+
+function syncFromTelegramCloud() {
+  try {
+    if (tg && tg.CloudStorage) {
+      tg.CloudStorage.getItem(STORAGE_KEY, (err, value) => {
+        if (!err && value) {
+          try {
+            const parsed = JSON.parse(value);
+            // Merge: keep whichever has more opened windows or cloud data
+            const cloudOpened = new Set(parsed.opened || []);
+            if (cloudOpened.size >= state.opened.size) {
+              applyParsedState(parsed);
+              try { localStorage.setItem(STORAGE_KEY, serializeState()); } catch (e) {}
+              renderHouse();
+            }
+          } catch (e) {}
+        }
+      });
+    }
   } catch (e) {}
 }
 
@@ -1706,6 +1743,7 @@ function openFriendModal() {
 }
 
 renderHouse();
+syncFromTelegramCloud();
 </script>
 </body>
 </html>
