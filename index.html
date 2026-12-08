@@ -696,7 +696,7 @@
         </svg>
       </div>
       <p>
-        Дойди до чердака 30 декабря (не больше двух пропусков) и забери сразу <strong>два бесплатных курса</strong>: «Как понимать искусство» от Арт-факультета и «Курс по стикерам» от Факультета дизайна и рекламы! Пропустил(а) больше? Позови друга в бота — и восстановишь 1 пропуск.
+        Дойди до главной двери №14 30 декабря (не больше двух пропусков) и забери <strong>секретные новогодние подарки</strong> от Арт-факультета и Факультета дизайна и рекламы! Пропустил(а) больше? Позови друга в бота — и восстановишь 1 пропуск.
       </p>
     </div>
 
@@ -897,7 +897,7 @@ const DAYS = [
   { id:11, date:'27 дек · вс', openStr:'27 декабря в 00:00 МСК', floor:3, dept:'Архитектура + Арт', title:'Секрет на чертеже', clueIcon:'📐', clueName:'Чертёж чердака', clueNote:'На плане Льва видна скрытая перегородка на чердаке!', pattern:'snow' },
   { id:12, date:'28 дек · пн', openStr:'28 декабря в 00:00 МСК', floor:3, dept:'Медиа + 4 героя', title:'Слитый чат факультета', clueIcon:'💬', clueName:'Скрин переписки', clueNote:'Диана проговорилась про чердак и 21:15!', badge:true, pattern:'waves' },
   { id:13, date:'29 дек · вт', openStr:'29 декабря в 00:00 МСК', floor:3, dept:'Декан факультета', title:'Поздравление декана', clueIcon:'🎄', clueName:'Ключ от чердака', clueNote:'Новогоднее поздравление Татьяны Вячеславовны + ключ!', badge:true, pattern:'lines' },
-  { id:14, date:'30 дек · ср', openStr:'30 декабря в 00:00 МСК', floor:4, dept:'Финал · 2 курса', title:'Кто это сделал?', clueIcon:'🖼', clueName:'2 курса открыты!', clueNote:'«Как понимать искусство» + «Курс по стикерам»!', badge:true, pattern:'attic' }
+  { id:14, date:'30 дек · ср', openStr:'30 декабря в 00:00 МСК', floor:4, dept:'Финал · Сюрприз', title:'Кто это сделал?', clueIcon:'🎁', clueName:'Секретные подарки', clueNote:'Ты раскрыл(а) дело и открыл(а) подарки!', badge:true, pattern:'attic' }
 ];
 
 function patternSVG(type) {
@@ -952,7 +952,7 @@ function renderHouse() {
   if (!demoUnlockAll && !isWindowUnlockedByDate(1)) {
     btnText.textContent = 'Старт 17 декабря в 00:00 МСК';
   } else if (state.opened.size === 14) {
-    btnText.textContent = 'Открыть дверь №14 и забрать 2 курса';
+    btnText.textContent = 'Открыть дверь №14 и забрать подарки';
   } else {
     btnText.textContent = nextAvailable === 14 ? 'Открыть главную дверь 14' : `Открыть окошко ${nextAvailable}`;
   }
@@ -987,12 +987,20 @@ function resetDemo() {
   renderHouse();
 }
 
-function tryOpenDay(id) {
+async function tryOpenDay(id) {
   haptic('light');
-  // Check subscription gate first (if not verified yet)
+  // Re-attach tg if SDK finished loading asynchronously
+  if (!tg && window.Telegram && window.Telegram.WebApp) initTelegramApp();
+
+  // Check subscription gate first — wait for live check if inside Telegram so already-subscribed users never see the modal!
   if (!state.subVerified) {
-    openSubModal(false, id);
-    return;
+    if (CHECK_SUB_API_URL && tg && tg.initData) {
+      await autoCheckSubSilent();
+    }
+    if (!state.subVerified) {
+      openSubModal(false, id);
+      return;
+    }
   }
   // Check 00:00 MSK date gate
   if (!isWindowUnlockedByDate(id)) {
@@ -1081,14 +1089,14 @@ function openSubModal(forcePreview = false, nextDayId = null) {
   showModal(`
     <div class="modal-kicker">Доступ в Арт-дом</div>
     <h2>Подпишись на 2 канала</h2>
-    <p>Чтобы открывать окошки и забрать в финале сразу <strong>два бесплатных курса</strong> («Как понимать искусство» + «Курс по стикерам»), подпишись на оба канала:</p>
+    <p>Чтобы открывать окошки и забрать <strong>секретные новогодние подарки</strong> в финале 30 декабря, подпишись на оба канала:</p>
 
     <div class="sub-channel ${state.subDesign ? 'done' : ''}" id="subRowDesign">
       <div class="sub-ch-info">
         <strong>Факультет дизайна и рекламы</strong>
         <span>@synergy_design</span>
       </div>
-      <button class="sub-ch-btn" onclick="clickSubChannel('design')">${state.subDesign ? '✓ Открыт' : 'Подписаться'}</button>
+      <button class="sub-ch-btn" onclick="clickSubChannel('design')">${state.subDesign ? '✓ Подписан(а)' : 'Подписаться'}</button>
     </div>
 
     <div class="sub-channel ${state.subArt ? 'done' : ''}" id="subRowArt">
@@ -1096,11 +1104,11 @@ function openSubModal(forcePreview = false, nextDayId = null) {
         <strong>Арт-факультет</strong>
         <span>@synergyartfaculty</span>
       </div>
-      <button class="sub-ch-btn" onclick="clickSubChannel('art')">${state.subArt ? '✓ Открыт' : 'Подписаться'}</button>
+      <button class="sub-ch-btn" onclick="clickSubChannel('art')">${state.subArt ? '✓ Подписан(а)' : 'Подписаться'}</button>
     </div>
 
     <div id="subError" style="color:#9C1F24;font-size:12.5px;font-weight:700;margin-top:6px;display:none"></div>
-    <button class="btn-green" onclick="verifyBothSubs()">✓ Я подписался(лась) — проверить</button>
+    <button class="btn-green" onclick="verifyBothSubs()">✓ Я уже подписан(а) — проверить</button>
   `);
 }
 
@@ -1606,8 +1614,8 @@ function answerSimple(dayId, btn, isOk) {
 
 function shareWithFriend() {
   haptic('light');
-  const shareText = encodeURIComponent('Помоги мне восстановить пропуск в Арт-доме! Расследуем пропажу шедевра за 14 дней, в финале — 2 бесплатных курса («Как понимать искусство» и «Курс по стикерам») 🎄');
-  const shareUrl = encodeURIComponent('https://t.me/advent_design_art_bot');
+  const shareText = encodeURIComponent('Помоги мне восстановить пропуск в Арт-доме! Расследуем пропажу шедевра за 14 дней, а в финале 30 декабря ждут секретные подарки от факультетов 🎄');
+  const shareUrl = encodeURIComponent('https://t.me/advent_design_art_bot?startapp');
   openExternal(`https://t.me/share/url?url=${shareUrl}&text=${shareText}`);
 }
 
@@ -1719,9 +1727,9 @@ function openRulesModal() {
   showModal(`
     <div class="modal-kicker">Арт-дом · 17–30 декабря</div>
     <h2>Правила игры</h2>
-    <p>1. Каждый день в <strong>00:00 МСК</strong> открывается 1 новое окошко сверху вниз (доступ к предыдущим сохраняется), а 14-е — на чердаке.</p>
+    <p>1. Каждый день в <strong>00:00 МСК</strong> открывается 1 новое окошко сверху вниз (доступ к предыдущим сохраняется), а 30 декабря — главная дверь №14.</p>
     <p>2. Для входа нужна подписка на два канала: <strong>@synergy_design</strong> и <strong>@synergyartfaculty</strong>.</p>
-    <p>3. Чтобы открыть чердак 30 декабря и забрать сразу <strong>2 бесплатных курса</strong> («Как понимать искусство» + «Курс по стикерам»), можно пропустить не больше <strong>2 дней</strong>.</p>
+    <p>3. Чтобы открыть главную дверь 30 декабря и забрать <strong>секретные новогодние подарки</strong> от двух факультетов, можно пропустить не больше <strong>2 дней</strong>.</p>
     <p>4. Пропустил(а) больше? Позови друга в бота — и восстановишь 1 пропуск!</p>
     <button class="btn-primary" onclick="closeModal()">Понятно, погнали!</button>
   `);
