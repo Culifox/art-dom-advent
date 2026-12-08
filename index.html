@@ -356,22 +356,22 @@
   }
   .sticky-cta svg { width: 20px; height: 20px; }
 
-  /* Modal */
+  /* Modal — centered on screen */
   .modal-backdrop {
     position: fixed; inset: 0; background: rgba(34, 6, 8, 0.74);
     backdrop-filter: blur(5px); z-index: 50; display: none;
-    align-items: flex-end; justify-content: center; padding: 12px;
+    align-items: center; justify-content: center; padding: 16px;
   }
   .modal-backdrop.open { display: flex; }
   .modal {
-    width: 100%; max-width: 410px; max-height: 89vh; overflow-y: auto;
+    width: 100%; max-width: 396px; max-height: 84vh; overflow-y: auto;
     background: var(--cream); color: var(--ink); border-radius: 20px;
-    padding: 22px 18px calc(22px + env(safe-area-inset-bottom, 0px)); position: relative;
+    padding: 22px 18px 22px; position: relative;
     border: 2px solid rgba(156, 31, 36, 0.16);
     box-shadow: 0 24px 60px rgba(0,0,0,0.45);
-    animation: slideUp .22s ease-out;
+    animation: popIn .2s ease-out;
   }
-  @keyframes slideUp { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  @keyframes popIn { from { transform: scale(0.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   .modal-close {
     position: absolute; top: 14px; right: 14px; width: 34px; height: 34px;
     border-radius: 50%; border: 1.6px solid rgba(156, 31, 36, 0.25);
@@ -807,6 +807,7 @@ const STORAGE_KEY = 'art_dom_v3_design_art';
 const defaultState = {
   opened: [],
   skips: 0,
+  introSeen: false,
   subDesign: false,
   subArt: false,
   subVerified: false,
@@ -977,6 +978,7 @@ function resetDemo() {
   haptic('medium');
   state.opened.clear();
   state.foundItemsDay1.clear();
+  state.introSeen = false;
   state.xrayDone = false;
   state.chatAsked = false;
   state.votedSuspect = null;
@@ -985,6 +987,7 @@ function resetDemo() {
   state.subVerified = false;
   saveState();
   renderHouse();
+  openIntroStory();
 }
 
 async function tryOpenDay(id) {
@@ -1789,9 +1792,36 @@ function openFriendModal() {
   `);
 }
 
+function openIntroStory() {
+  showModal(`
+    <div class="modal-kicker">Новогоднее расследование · 17–30 декабря</div>
+    <h2>В Арт-доме пропал шедевр!</h2>
+    <p>Перед Новым годом на Факультете дизайна, рекламы и арта готовили главный арт-объект 2027 года — но ночью он бесследно исчез из рамы.</p>
+    <p>Ключи от дома были только у четверых:</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0 12px;font-size:12.5px">
+      <div style="background:#fff;border:1.5px solid #E5D7C3;border-radius:10px;padding:8px 10px">🍵 <strong>Диана</strong><br><span style="color:#6B5255;font-size:11.5px">Арт-факультет</span></div>
+      <div style="background:#fff;border:1.5px solid #E5D7C3;border-radius:10px;padding:8px 10px">⚡ <strong>Макс</strong><br><span style="color:#6B5255;font-size:11.5px">Реклама</span></div>
+      <div style="background:#fff;border:1.5px solid #E5D7C3;border-radius:10px;padding:8px 10px">🎨 <strong>Соня</strong><br><span style="color:#6B5255;font-size:11.5px">Дизайн</span></div>
+      <div style="background:#fff;border:1.5px solid #E5D7C3;border-radius:10px;padding:8px 10px">📐 <strong>Лев</strong><br><span style="color:#6B5255;font-size:11.5px">Архитектура</span></div>
+    </div>
+    <p style="margin-bottom:6px">Каждый день в <strong>00:00 МСК</strong> открывай одно окошко, собирай улики — а <strong>30 декабря</strong> открой главную дверь №14, вычисли виновного и забери <strong>секретные новогодние подарки</strong> сразу от двух факультетов!</p>
+    <button class="btn-primary" onclick="finishIntro()">🔍 Начать расследование</button>
+  `);
+}
+
+function finishIntro() {
+  haptic('medium');
+  state.introSeen = true;
+  saveState();
+  closeModal();
+}
+
 renderHouse();
 syncFromTelegramCloud();
 autoCheckSubSilent();
+if (!state.introSeen) {
+  setTimeout(openIntroStory, 220);
+}
 </script>
 </body>
 </html>
