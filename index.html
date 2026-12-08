@@ -166,9 +166,30 @@
   }
   .skips-row svg { width: 17px; height: 17px; }
 
+  .notify-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    background: rgba(255, 255, 255, 0.13);
+    border: 1.4px solid rgba(255, 255, 255, 0.72);
+    color: #fff;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .notify-pill-btn.on {
+    background: var(--green);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
   .mode-pill {
     display: inline-block;
-    margin-top: 10px;
+    margin-top: 8px;
     font-size: 11px;
     font-weight: 700;
     background: rgba(38, 89, 71, 0.9);
@@ -582,7 +603,11 @@
         <circle cx="12" cy="12" r="4" stroke="#FFFFFF" stroke-width="2"/>
         <path d="M12 3V8M12 16V21M3 12H8M16 12H21" stroke="#ECC676" stroke-width="2.6"/>
       </svg>
-      <span>Пропусков: <span id="skipsCount">0</span> из 2</span>
+      <span>Пропусков: <span id="skipsCount">0</span> из 1</span>
+    </div>
+
+    <div>
+      <button class="notify-pill-btn" id="notifyBtn" onclick="toggleNotifications()">🔔 Напоминать о новых окошках</button>
     </div>
 
     <div id="modeBadge"></div>
@@ -696,7 +721,7 @@
         </svg>
       </div>
       <p>
-        Дойди до главной двери №14 30 декабря (не больше двух пропусков) и забери <strong>секретные новогодние подарки</strong> от Арт-факультета и Факультета дизайна и рекламы! Пропустил(а) больше? Позови друга в бота, и восстановишь 1 пропуск.
+        Дойди до главной двери №14 30 декабря (не больше 1 пропуска) и забери <strong>секретные новогодние подарки</strong> от Арт-факультета и Факультета дизайна и рекламы! Пропустил(а) 2 дня или больше? Позови друга по своей ссылке, и 1 пропуск спишется (без ограничений).
       </p>
     </div>
 
@@ -726,8 +751,9 @@
 </div>
 
 <script>
-// Live Telegram getChatMember backend (Cloudflare Worker)
-const CHECK_SUB_API_URL = 'https://art-dom-bot.jollywhaller.workers.dev/check-sub';
+// Live Telegram backend (Cloudflare Worker + KV)
+const API_BASE = 'https://art-dom-bot.jollywhaller.workers.dev';
+const CHECK_SUB_API_URL = API_BASE + '/check-sub';
 
 // Telegram Mini App init (non-blocking)
 let tg = null;
@@ -746,6 +772,7 @@ function initTelegramApp() {
       if (el) el.textContent = `Привет, ${tgUserName} · 17–30 декабря`;
     }
     if (typeof syncFromTelegramCloud === 'function') syncFromTelegramCloud();
+    if (typeof syncWithServer === 'function') syncWithServer();
     if (typeof autoCheckSubSilent === 'function') autoCheckSubSilent();
   } catch (e) {}
 }
@@ -807,6 +834,9 @@ const STORAGE_KEY = 'art_dom_v3_design_art';
 const defaultState = {
   opened: [],
   skips: 0,
+  friendsInvited: 0,
+  notifyEnabled: false,
+  refLink: 'https://t.me/advent_design_art_bot?startapp',
   introSeen: false,
   wasSubscribedOnce: false,
   subDesign: false,
@@ -918,6 +948,87 @@ function patternSVG(type) {
   return `<svg class="win-pattern" viewBox="0 0 64 96"><g fill="#fff" opacity="0.8" font-size="10"><text x="10" y="36">❄</text><text x="42" y="36">❄</text><text x="15" y="58">❄</text><text x="46" y="58">❄</text><text x="10" y="80">❄</text><text x="42" y="80">❄</text></g></svg>`;
 }
 
+function getEffectiveSkips() {
+  if (demoUnlockAll) return 0;
+  const msk = getMoscowNow();
+  if (msk.getFullYear() !== 2026 || msk.getMonth() !== 11) return 0;
+  const todayDec = msk.getDate();
+  let missed = 0;
+  for (let dayId = 1; dayId <= 13; dayId++) {
+    const dayDate = 16 + dayId;
+    if (dayDate < todayDec && !state.opened.has(dayId)) {
+      missed++;
+    }
+  }
+  return Math.max(0, missed - (state.friendsInvited || 0));
+}
+
+function updateNotifyButton() {
+  const btn = document.getElementById('notifyBtn');
+  if (!btn) return;
+  if (state.notifyEnabled) {
+    btn.className = 'notify-pill-btn on';
+    btn.textContent = '✓ Напоминания включены (17:00 МСК)';
+  } else {
+    btn.className = 'notify-pill-btn';
+    btn.textContent = '🔔 Напоминать о новых окошках';
+  }
+}
+
+async function syncWithServer() {
+  if (!tg || !tg.initData) return;
+  try {
+    const startParam = (tg.initDataUnsafe && tg.initDataUnsafe.start_param) ? tg.initDataUnsafe.start_param : '';
+    const r = await fetch(API_BASE + '/sync', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ initData: tg.initData, startParam })
+    });
+    const data = await r.json();
+    if (data.ok) {
+      state.friendsInvited = data.friendsInvited || 0;
+      state.notifyEnabled = !!data.notifyEnabled;
+      if (data.refLink) state.refLink = data.refLink;
+      saveState();
+      renderHouse();
+    }
+  } catch (e) {}
+}
+
+async function toggleNotifications() {
+  haptic('light');
+  const nextVal = !state.notifyEnabled;
+  if (nextVal && tg && typeof tg.requestWriteAccess === 'function') {
+    tg.requestWriteAccess(async (granted) => {
+      if (!granted) return;
+      state.notifyEnabled = true;
+      saveState();
+      updateNotifyButton();
+      haptic('success');
+      try {
+        await fetch(API_BASE + '/notify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ initData: tg.initData, enabled: true })
+        });
+      } catch (e) {}
+    });
+    return;
+  }
+  state.notifyEnabled = nextVal;
+  saveState();
+  updateNotifyButton();
+  if (tg && tg.initData) {
+    try {
+      await fetch(API_BASE + '/notify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ initData: tg.initData, enabled: nextVal })
+      });
+    } catch (e) {}
+  }
+}
+
 function renderHouse() {
   const floors = { 1: document.getElementById('floor-1'), 2: document.getElementById('floor-2'), 3: document.getElementById('floor-3') };
   Object.values(floors).forEach(el => el.innerHTML = '');
@@ -950,7 +1061,8 @@ function renderHouse() {
 
   document.getElementById('openedCount').textContent = state.opened.size;
   document.getElementById('cluesCountTop').textContent = state.opened.size;
-  document.getElementById('skipsCount').textContent = state.skips;
+  document.getElementById('skipsCount').textContent = getEffectiveSkips();
+  updateNotifyButton();
 
   const btnText = document.getElementById('nextDayText');
   if (!demoUnlockAll && !isWindowUnlockedByDate(1)) {
@@ -1028,6 +1140,20 @@ async function tryOpenDay(id) {
     `);
     return;
   }
+  // In live mode, door #14 requires <= 1 effective skip (1 free + unlimited friends)
+  if (id === 14 && !demoUnlockAll) {
+    const effSkips = getEffectiveSkips();
+    if (effSkips > 1) {
+      const needFriends = effSkips - 1;
+      showModal(`
+        <div class="modal-kicker">Дверь №14 · Спасательный круг</div>
+        <h2>Нужно списать пропуски</h2>
+        <p>Чтобы открыть главную дверь 30 декабря, нужно не больше <strong>1 пропуска</strong> (сейчас у тебя <strong>${effSkips}</strong>). Позови <strong>${needFriends}</strong> новых друзей по своей ссылке, и дверь сразу откроется!</p>
+        <button class="btn-primary" onclick="openFriendModal()">🛟 Позвать друга и списать пропуск</button>
+      `);
+      return;
+    }
+  }
   openDay(id);
 }
 
@@ -1046,6 +1172,13 @@ function markDayDone(dayId) {
   saveState();
   haptic('success');
   renderHouse();
+  if (tg && tg.initData) {
+    fetch(API_BASE + '/progress', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ initData: tg.initData, openedDays: Array.from(state.opened) })
+    }).catch(() => {});
+  }
 }
 function clueBoxHTML(day) {
   return `
@@ -1555,7 +1688,10 @@ function findDay1(item) {
   if (counter) counter.textContent = `Найдено: ${count} из 3`;
   if (count === 3) {
     markDayDone(1);
-    document.getElementById('d1-result').innerHTML = clueBoxHTML(DAYS[0]) + '<button class="btn-green" onclick="closeModal()">Круто, идём дальше</button>';
+    const notifyOffer = !state.notifyEnabled
+      ? '<button class="btn-gold" onclick="toggleNotifications(); closeModal()">🔔 Напоминать о новых окошках</button>'
+      : '';
+    document.getElementById('d1-result').innerHTML = clueBoxHTML(DAYS[0]) + notifyOffer + '<button class="btn-green" onclick="closeModal()">Круто, идём дальше</button>';
   }
 }
 
@@ -1642,8 +1778,8 @@ function answerSimple(dayId, btn, isOk) {
 
 function shareWithFriend() {
   haptic('light');
-  const shareText = encodeURIComponent('Помоги мне восстановить пропуск в Арт-доме! Расследуем пропажу шедевра за 14 дней, а в финале 30 декабря ждут секретные подарки от факультетов 🎄');
-  const shareUrl = encodeURIComponent('https://t.me/advent_design_art_bot?startapp');
+  const shareText = encodeURIComponent('Залетай в Арт-дом! Расследуем пропажу шедевра за 14 дней, а в финале 30 декабря ждут секретные подарки от факультетов 🎄');
+  const shareUrl = encodeURIComponent(state.refLink || 'https://t.me/advent_design_art_bot?startapp');
   openExternal(`https://t.me/share/url?url=${shareUrl}&text=${shareText}`);
 }
 
@@ -1757,8 +1893,8 @@ function openRulesModal() {
     <h2>Правила игры</h2>
     <p>1. Каждый день в <strong>00:00 МСК</strong> открывается 1 новое окошко сверху вниз (доступ к предыдущим сохраняется), а 30 декабря откроется главная дверь №14.</p>
     <p>2. Для входа нужна подписка на два канала: <strong>@synergy_design</strong> и <strong>@synergyartfaculty</strong>.</p>
-    <p>3. Чтобы открыть главную дверь 30 декабря и забрать <strong>секретные новогодние подарки</strong> от двух факультетов, можно пропустить не больше <strong>2 дней</strong>.</p>
-    <p>4. Пропустил(а) больше? Позови друга в бота, и восстановишь 1 пропуск!</p>
+    <p>3. Чтобы открыть главную дверь 30 декабря и забрать <strong>секретные новогодние подарки</strong> от двух факультетов, можно пропустить не больше <strong>1 дня</strong>.</p>
+    <p>4. Пропустил(а) 2 дня или больше? Позови друга по своей ссылке, и 1 пропуск спишется (количество друзей не ограничено!).</p>
     <button class="btn-primary" onclick="closeModal()">Понятно, погнали!</button>
   `);
 }
@@ -1809,10 +1945,20 @@ function openCluesModal() {
 
 function openFriendModal() {
   haptic('light');
+  const invited = state.friendsInvited || 0;
+  const link = state.refLink || 'https://t.me/advent_design_art_bot?startapp';
   showModal(`
     <div class="modal-kicker">Спасательный круг</div>
-    <h2>Восстанови пропуск</h2>
-    <p>Израсходовал(а) оба пропуска? Отправь другу ссылку на Арт-дом: как только он запустит бота, <strong>1 пропуск сгорит</strong>, и ты снова в игре.</p>
+    <h2>Спиши пропуски за друзей</h2>
+    <p>1 пропуск прощается просто так. Если пропустил(а) 2 дня или больше, зови друзей по своей ссылке: <strong>1 новый друг = минус 1 пропуск</strong> (без ограничений).</p>
+    <p style="font-size:12.5px;color:#5E494B">Засчитывается каждый новый друг, который впервые открыл Арт-дом по твоей ссылке.</p>
+    <div style="background:#fff;border:1.5px solid #E5D7C3;border-radius:10px;padding:11px 12px;margin:10px 0;font-size:13px;display:flex;justify-content:space-between;align-items:center">
+      <span>Приглашено друзей:</span>
+      <strong style="color:#265947;font-size:16px">${invited}</strong>
+    </div>
+    <div style="background:#fff;border:1.5px dashed #C7B299;border-radius:10px;padding:10px;text-align:center;font-size:11.5px;margin:8px 0;color:#85181D;font-weight:700;word-break:break-all">
+      ${link}
+    </div>
     <button class="btn-primary" onclick="shareWithFriend()">✉️ Позвать друга в Telegram</button>
   `);
 }
@@ -1843,6 +1989,7 @@ function finishIntro() {
 
 renderHouse();
 syncFromTelegramCloud();
+syncWithServer();
 autoCheckSubSilent();
 if (!state.introSeen) {
   setTimeout(openIntroStory, 220);
