@@ -808,6 +808,7 @@ const defaultState = {
   opened: [],
   skips: 0,
   introSeen: false,
+  wasSubscribedOnce: false,
   subDesign: false,
   subArt: false,
   subVerified: false,
@@ -819,6 +820,8 @@ const defaultState = {
   chatAsked: false,
   votedSuspect: null
 };
+// Live per-session verification flag (re-checked on every new launch so unsubscribers are caught!)
+let sessionSubOk = false;
 
 function loadState() {
   try {
@@ -979,12 +982,14 @@ function resetDemo() {
   state.opened.clear();
   state.foundItemsDay1.clear();
   state.introSeen = false;
+  state.wasSubscribedOnce = false;
   state.xrayDone = false;
   state.chatAsked = false;
   state.votedSuspect = null;
   state.subDesign = false;
   state.subArt = false;
   state.subVerified = false;
+  sessionSubOk = false;
   saveState();
   renderHouse();
   openIntroStory();
@@ -992,19 +997,26 @@ function resetDemo() {
 
 async function tryOpenDay(id) {
   haptic('light');
-  // Re-attach tg if SDK finished loading asynchronously
   if (!tg && window.Telegram && window.Telegram.WebApp) initTelegramApp();
 
-  // Check subscription gate first — wait for live check if inside Telegram so already-subscribed users never see the modal!
-  if (!state.subVerified) {
-    if (CHECK_SUB_API_URL && tg && tg.initData) {
-      await autoCheckSubSilent();
-    }
-    if (!state.subVerified) {
+  // Window 1 is open without subscription gate so the user gets hooked first!
+  // From Window 2..14 we enforce live subscription (and always re-check on Door #14).
+  if (id >= 2) {
+    const insideTg = !!(CHECK_SUB_API_URL && tg && tg.initData);
+    if (insideTg) {
+      if (!sessionSubOk || id === 14) {
+        await autoCheckSubSilent();
+      }
+      if (!sessionSubOk) {
+        openSubModal(false, id);
+        return;
+      }
+    } else if (!state.subVerified) {
       openSubModal(false, id);
       return;
     }
   }
+
   // Check 00:00 MSK date gate
   if (!isWindowUnlockedByDate(id)) {
     const day = DAYS.find(d => d.id === id);
@@ -1047,7 +1059,8 @@ function clueBoxHTML(day) {
   `;
 }
 
-// Silent background check so already-subscribed users never even see the subscription gate
+// Silent background check so already-subscribed users never see the gate,
+// while unsubscribers are immediately caught on next launch or door #14
 async function autoCheckSubSilent() {
   if (!CHECK_SUB_API_URL || !tg || !tg.initData) return;
   try {
@@ -1060,9 +1073,10 @@ async function autoCheckSubSilent() {
     if (typeof data.design === 'boolean') state.subDesign = data.design;
     if (typeof data.art === 'boolean') state.subArt = data.art;
     if (data.ok) {
+      sessionSubOk = true;
       state.subVerified = true;
+      state.wasSubscribedOnce = true;
       saveState();
-      // If subscription modal is currently open, close it and open pending day automatically
       const modalOpen = document.getElementById('modalBackdrop').classList.contains('open');
       if (modalOpen && document.getElementById('subRowDesign')) {
         haptic('success');
@@ -1074,32 +1088,41 @@ async function autoCheckSubSilent() {
         }
       }
     } else {
+      sessionSubOk = false;
+      state.subVerified = false;
       saveState();
     }
   } catch (e) {}
 }
 
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && !state.subVerified) {
+  if (document.visibilityState === 'visible' && !sessionSubOk) {
     autoCheckSubSilent();
   }
 });
 
-// 2-channel subscription modal
+// 2-channel subscription modal (different copy for newcomers vs caught unsubscribers!)
 let pendingDayAfterSub = null;
 function openSubModal(forcePreview = false, nextDayId = null) {
   pendingDayAfterSub = nextDayId;
+  const unsubscribed = state.wasSubscribedOnce && (!state.subDesign || !state.subArt);
+  const kicker = unsubscribed ? 'Арт-дом всё видит' : 'Ключи от Арт-дома';
+  const heading = unsubscribed ? 'Опа, а кто это тут отписался? 👀' : 'Забери ключи от Арт-дома';
+  const lead = unsubscribed
+    ? 'Без подписки на оба канала ставни больше не открываются. Вернись обратно — и мы сделаем вид, что ничего не было 😉'
+    : 'Чтобы идти дальше по расследованию и забрать <strong>секретные новогодние подарки</strong> 30 декабря, подпишись на 2 канала, где идёт дело:';
+
   showModal(`
-    <div class="modal-kicker">Доступ в Арт-дом</div>
-    <h2>Подпишись на 2 канала</h2>
-    <p>Чтобы открывать окошки и забрать <strong>секретные новогодние подарки</strong> в финале 30 декабря, подпишись на оба канала:</p>
+    <div class="modal-kicker">${kicker}</div>
+    <h2>${heading}</h2>
+    <p>${lead}</p>
 
     <div class="sub-channel ${state.subDesign ? 'done' : ''}" id="subRowDesign">
       <div class="sub-ch-info">
         <strong>Факультет дизайна и рекламы</strong>
         <span>@synergy_design</span>
       </div>
-      <button class="sub-ch-btn" onclick="clickSubChannel('design')">${state.subDesign ? '✓ Подписан(а)' : 'Подписаться'}</button>
+      <button class="sub-ch-btn" onclick="clickSubChannel('design')">${state.subDesign ? '✓ Подписан(а)' : (unsubscribed ? 'Вернуться' : 'Подписаться')}</button>
     </div>
 
     <div class="sub-channel ${state.subArt ? 'done' : ''}" id="subRowArt">
@@ -1107,11 +1130,11 @@ function openSubModal(forcePreview = false, nextDayId = null) {
         <strong>Арт-факультет</strong>
         <span>@synergyartfaculty</span>
       </div>
-      <button class="sub-ch-btn" onclick="clickSubChannel('art')">${state.subArt ? '✓ Подписан(а)' : 'Подписаться'}</button>
+      <button class="sub-ch-btn" onclick="clickSubChannel('art')">${state.subArt ? '✓ Подписан(а)' : (unsubscribed ? 'Вернуться' : 'Подписаться')}</button>
     </div>
 
     <div id="subError" style="color:#9C1F24;font-size:12.5px;font-weight:700;margin-top:6px;display:none"></div>
-    <button class="btn-green" onclick="verifyBothSubs()">✓ Я уже подписан(а) — проверить</button>
+    <button class="btn-green" onclick="verifyBothSubs()">${unsubscribed ? '✓ Я вернулся(лась) — проверить' : '✓ Я уже подписан(а) — проверить'}</button>
   `);
 }
 
@@ -1172,7 +1195,9 @@ async function verifyBothSubs() {
       return;
     }
   }
+  sessionSubOk = true;
   state.subVerified = true;
+  state.wasSubscribedOnce = true;
   saveState();
   haptic('success');
   closeModal();
