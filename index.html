@@ -1185,9 +1185,9 @@ function openDay(id) {
   if (id === 1) {
     const count = state.foundItemsDay1.size;
     showModal(`
-      <div class="modal-kicker">Окно 1 · ${day.date} · ${day.dept}</div>
+      <div class="modal-kicker">Окно 1 · ${day.date}</div>
       <h2>Место пропажи</h2>
-      <p>Ночью с чердака пропал главный экспонат коллаборации. Осмотри мастерскую и <strong>нажми на 3 спрятанные детали</strong>: перчатку со следом зелёной матчи, обрывок чертежа и записку за рамой.</p>
+      <p>Ночью с чердака пропал шедевр. <strong>Тапни на 3 улики</strong> в комнате: перчатку, записку за рамой и обрывок чертежа.</p>
       <div class="scene-status"><span>Тапни по предметам</span><span id="d1-counter">Найдено: ${count} из 3</span></div>
       <div class="scene-box">
         <svg viewBox="0 0 360 220" width="100%" style="display:block">
@@ -1228,10 +1228,9 @@ function openDay(id) {
   // DAY 2: Genius or Cringe
   if (id === 2) {
     showModal(`
-      <div class="modal-kicker">Окно 2 · ${day.date} · ${day.dept}</div>
+      <div class="modal-kicker">Окно 2 · ${day.date}</div>
       <h2>Гениально или кринж?</h2>
-      <p>Художник Сальваторе Гарау продал на аукционе <strong>«Невидимую скульптуру»</strong> (пустой квадрат на полу 1,5×1,5 м) за <strong>$18 300</strong>. А рекламщики тут же разогнали это по всем медиа.</p>
-      <p style="font-weight:800">Твой вердикт?</p>
+      <p>Художник продал на аукционе <strong>«невидимую скульптуру»</strong> (пустой квадрат на полу) за <strong>$18 300</strong>. Оцени ход:</p>
       <div class="dual-btns">
         <button class="dual-btn" onclick="voteCringe('genius')">🔥 Гениально</button>
         <button class="dual-btn" onclick="voteCringe('cringe')">💀 Ну это кринж</button>
@@ -1244,10 +1243,9 @@ function openDay(id) {
   // DAY 4: AI or Human
   if (id === 4) {
     showModal(`
-      <div class="modal-kicker">Окно 4 · ${day.date} · ${day.dept}</div>
+      <div class="modal-kicker">Окно 4 · ${day.date}</div>
       <h2>Нейросеть или человек?</h2>
-      <p>Работа <strong>«Театр пространственной оперы»</strong> заняла 1-е место на крупном арт-конкурсе в США и устроила скандал среди художников и дизайнеров.</p>
-      <p style="font-weight:800">Как думаешь, кто её сделал?</p>
+      <p>Эта картина взяла 1-е место на арт-конкурсе в США и вызвала скандал. <strong>Как думаешь, кто автор?</strong></p>
       <div class="dual-btns">
         <button class="dual-btn" onclick="answerAI(true)">🤖 Midjourney (ИИ)</button>
         <button class="dual-btn" onclick="answerAI(false)">🎨 Художник руками</button>
@@ -1261,9 +1259,9 @@ function openDay(id) {
   if (id === 3) {
     const c3 = state.foundItemsDay3.size;
     showModal(`
-      <div class="modal-kicker">Окно 3 · ${day.date} · ${day.dept}</div>
-      <h2>Глаз-алмаз: улика на афише</h2>
-      <p>Соня нашла черновик афиши зимней выставки — кто-то правил её ночью впопыхах. <strong>Нажми на 2 подозрительные детали</strong> на макете:</p>
+      <div class="modal-kicker">Окно 3 · ${day.date}</div>
+      <h2>Глаз-алмаз: афиша с уликой</h2>
+      <p>Кто-то правил афишу ночью. <strong>Тапни на 2 странные детали</strong> на макете:</p>
       <div class="scene-status"><span>Осмотри афишу</span><span id="d3-counter">Найдено: ${c3} из 2</span></div>
       <div class="poster-card">
         <div style="font-size:10px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin-bottom:6px">Арт-дом · Зимняя выставка</div>
@@ -1287,9 +1285,9 @@ function openDay(id) {
   // DAY 5: Auction + Motive Check
   if (id === 5) {
     showModal(`
-      <div class="modal-kicker">Окно 5 · ${day.date} · ${day.dept}</div>
-      <h2>Дело о бюджете: зачем украли?</h2>
-      <p>Мы проверили закрытые торги Sotheby's — наш пропавший шедевр туда не выставляли. Значит, вору нужны не деньги? Заодно проверь чутье арт-детектива: за сколько в реальности продали знаменитый <strong>банан на скотче</strong> Маурицио Каттелана?</p>
+      <div class="modal-kicker">Окно 5 · ${day.date}</div>
+      <h2>Зачем украли шедевр?</h2>
+      <p>На торгах Sotheby's нашей картины нет — значит, украли не ради денег. Кстати, угадай: <strong>за сколько там продали банан на скотче?</strong></p>
       <button class="opt-btn" onclick="answerAuction(this, false)">А) $180 000</button>
       <button class="opt-btn" onclick="answerAuction(this, false)">Б) $1 400 000</button>
       <button class="opt-btn" onclick="answerAuction(this, true)">В) $6 200 000</button>
@@ -1302,31 +1300,33 @@ function openDay(id) {
   if (id === 6) {
     const logOk = state.logSolvedDay6;
     showModal(`
-      <div class="modal-kicker">Окно 6 · ${day.date} · ${day.dept}</div>
+      <div class="modal-kicker">Окно 6 · ${day.date}</div>
       <h2>Журнал охраны: кто был в 21:15?</h2>
-      <p>${logOk ? 'Запись найдена! Теперь выбери своё направление на факультете для личного пропуска 9:16:' : 'Мы достали лог электронного турникета за 16 декабря. <strong>Нажми на подозрительную запись</strong>, которая не сходится со словами подозреваемых:'}</p>
-      <div class="log-table">
-        <button class="log-row ${logOk?'':' '}" onclick="pickLogRow(this, false)">
-          <span><strong>20:00</strong> · Лев (Архитектура)</span><span>Сдал ключ охране</span>
-        </button>
-        <button class="log-row" onclick="pickLogRow(this, false)">
-          <span><strong>20:42</strong> · Макс (Реклама)</span><span>Вышел в кофейню</span>
-        </button>
-        <button class="log-row" onclick="pickLogRow(this, false)">
-          <span><strong>21:00</strong> · Соня (Дизайн)</span><span>Закрыла кабинет</span>
-        </button>
-        <button class="log-row ${logOk?'hit':''}" onclick="pickLogRow(this, true)">
-          <span><strong>21:15</strong> · Гостевой чип → Чердак</span><span>🍵 Зелёный след!</span>
-        </button>
-      </div>
-      <div id="d6-step2" style="display:${logOk?'block':'none'};margin-top:10px">
-        <p style="font-weight:800;margin-bottom:6px">Шаг 2 · Выпиши свой пропуск-роль для финала 9:16:</p>
-        <button class="opt-btn" onclick="pickRole('Арт-куратор')">🖼 Арт: придумывать выставки и находить таланты</button>
-        <button class="opt-btn" onclick="pickRole('Дизайнер')">🎨 Дизайн: делать визуал, от которого залипают</button>
-        <button class="opt-btn" onclick="pickRole('Креатор рекламы')">⚡ Реклама: запускать кампании, которые все обсуждают</button>
-        <button class="opt-btn" onclick="pickRole('Медиа-продюсер')">🎬 Медиа: снимать шоу, рилсы и контент</button>
-        <button class="opt-btn" onclick="pickRole('Архитектор пространств')">📐 Архитектура: придумывать крутые пространства</button>
-      </div>
+      ${!logOk ? `
+        <p><strong>Шаг 1 из 2.</strong> Тапни на подозрительную запись в логе турникета за 16 декабря:</p>
+        <div class="log-table">
+          <button class="log-row" onclick="pickLogRow(this, false)">
+            <span><strong>20:00</strong> · Лев (Архитектура)</span><span>Сдал ключ охране</span>
+          </button>
+          <button class="log-row" onclick="pickLogRow(this, false)">
+            <span><strong>20:42</strong> · Макс (Реклама)</span><span>Вышел в кофейню</span>
+          </button>
+          <button class="log-row" onclick="pickLogRow(this, false)">
+            <span><strong>21:00</strong> · Соня (Дизайн)</span><span>Закрыла кабинет</span>
+          </button>
+          <button class="log-row" onclick="pickLogRow(this, true)">
+            <span><strong>21:15</strong> · Гостевой чип → Чердак</span><span>🍵 Зелёный след!</span>
+          </button>
+        </div>
+      ` : `
+        <p style="color:var(--green-dark);font-weight:700">✅ Улика найдена: на чердак зашли в 21:15 со следом матчи!</p>
+        <p><strong>Шаг 2 из 2.</strong> Выбери своё направление для финальной карточки 9:16:</p>
+        <button class="opt-btn" onclick="pickRole('Арт-куратор')">🖼 Арт: выставки и таланты</button>
+        <button class="opt-btn" onclick="pickRole('Дизайнер')">🎨 Дизайн: визуал и стиль</button>
+        <button class="opt-btn" onclick="pickRole('Креатор рекламы')">⚡ Реклама: вирусные кампании</button>
+        <button class="opt-btn" onclick="pickRole('Медиа-продюсер')">🎬 Медиа: шоу и рилсы</button>
+        <button class="opt-btn" onclick="pickRole('Архитектор пространств')">📐 Архитектура: крутые пространства</button>
+      `}
       <div id="d6-result">${state.opened.has(6) ? `<p><strong>Твоя роль:</strong> ${state.role}</p>` + clueBoxHTML(day) : ''}</div>
     `);
     return;
@@ -1335,9 +1335,9 @@ function openDay(id) {
   // DAY 7: X-Ray
   if (id === 7) {
     showModal(`
-      <div class="modal-kicker">Окно 7 · ${day.date} · ${day.dept}</div>
+      <div class="modal-kicker">Окно 7 · ${day.date}</div>
       <h2>Рентген картины</h2>
-      <p><strong>Потри пальцем по холсту</strong>, чтобы просветить краску. Там осталась подсказка, кто был на чердаке!</p>
+      <p><strong>Потри пальцем по тёмному холсту</strong> — под краской спрятана улика!</p>
       <div class="xray-wrap">
         <div class="xray-under">
           <div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-bottom:6px">Скрытый слой · Рентген</div>
@@ -1361,9 +1361,9 @@ function openDay(id) {
       { name:'Тихая классика', sub:'музеи, свет, эстетика' }
     ];
     showModal(`
-      <div class="modal-kicker">Окно 8 · ${day.date} · ${day.dept}</div>
-      <h2>Твой креативный вайб 2027</h2>
-      <p>Выбери эстетику и название своего проекта: из этого соберётся твоя финальная карточка 9:16 для сторис:</p>
+      <div class="modal-kicker">Окно 8 · ${day.date}</div>
+      <h2>Твой креативный вайб</h2>
+      <p><strong>1. Выбери стиль</strong> и <strong>2. Впиши название проекта</strong> — для финальной карточки 9:16:</p>
       <div class="vibe-grid">
         ${vibes.map(v => `
           <button class="vibe-tile ${state.vibe===v.name?'picked':''}" onclick="pickVibe('${v.name}', this)">
@@ -1383,24 +1383,24 @@ function openDay(id) {
   if (id === 10) {
     markDayDone(10);
     showModal(`
-      <div class="modal-kicker">Окно 10 · ${day.date} · ${day.dept}</div>
-      <h2>Кем работать в креативе, если НЕ умеешь рисовать?</h2>
-      <p>На факультете дизайна, рекламы и арта можно строить карьеру без мольберта:</p>
+      <div class="modal-kicker">Окно 10 · ${day.date}</div>
+      <h2>Креатив без рисования</h2>
+      <p>4 профессии на факультете, где не нужен мольберт:</p>
       <div class="career-card">
-        <div class="career-top"><strong>🖼 Арт-менеджер / куратор</strong><span class="career-pay">120–240 тыс. ₽</span></div>
-        <p>Собирает выставки, фестивали и продвигает современных художников.</p>
+        <div class="career-top"><strong>🖼 Арт-менеджер</strong><span class="career-pay">120–240 тыс. ₽</span></div>
+        <p>Делает выставки и продвигает художников.</p>
       </div>
       <div class="career-card">
-        <div class="career-top"><strong>🎬 Арт-директор клипов и брендов</strong><span class="career-pay">150–300 тыс. ₽</span></div>
-        <p>Придумывает визуальный стиль для артистов, съёмок и рекламных кампаний.</p>
+        <div class="career-top"><strong>🎬 Арт-директор</strong><span class="career-pay">150–300 тыс. ₽</span></div>
+        <p>Придумывает визуал клипов и съёмок.</p>
       </div>
       <div class="career-card">
-        <div class="career-top"><strong>⚡ Креативный продюсер / стратег</strong><span class="career-pay">130–250 тыс. ₽</span></div>
-        <p>Делает вирусные спецпроекты в рекламе и медиа, которые разлетаются по сети.</p>
+        <div class="career-top"><strong>⚡ Креативный продюсер</strong><span class="career-pay">130–250 тыс. ₽</span></div>
+        <p>Запускает вирусные спецпроекты в медиа.</p>
       </div>
       <div class="career-card">
-        <div class="career-top"><strong>🎨 UX/UI и графический дизайнер</strong><span class="career-pay">110–220 тыс. ₽</span></div>
-        <p>Проектирует приложения, постеры, стикерпаки и айдентику в Figma и ИИ.</p>
+        <div class="career-top"><strong>🎨 UX/UI и ИИ-дизайнер</strong><span class="career-pay">110–220 тыс. ₽</span></div>
+        <p>Делает интерфейсы и постеры в Figma и ИИ.</p>
       </div>
       ${clueBoxHTML(day)}
       <button class="btn-green" onclick="closeModal()">Забрать в чемодан</button>
@@ -1412,9 +1412,9 @@ function openDay(id) {
   if (id === 9) {
     const alibiOk = state.alibiCheckedDay9;
     showModal(`
-      <div class="modal-kicker">Окно 9 · ${day.date} · ${day.dept}</div>
-      <h2>Алиби Макса: скрин из черновиков</h2>
-      <p>Все думали на Макса (Реклама) — он обожает пранки. Но посмотри на метаданные его черновика за 16 декабря:</p>
+      <div class="modal-kicker">Окно 9 · ${day.date}</div>
+      <h2>Алиби Макса</h2>
+      <p>Посмотри на время и геометку черновика Макса:</p>
       <div class="chat-box" style="background:#232026">
         <div class="chat-head">📱 Черновик поста · Автор: @max_reklama</div>
         <div style="font-size:13px;line-height:1.45;margin-bottom:8px">«Ребята, завтра взорвём охваты! Готовлю пранк к открытию…»</div>
@@ -1443,9 +1443,9 @@ function openDay(id) {
   if (id === 11) {
     const bpOk = state.bpFoundDay11;
     showModal(`
-      <div class="modal-kicker">Окно 11 · ${day.date} · ${day.dept}</div>
+      <div class="modal-kicker">Окно 11 · ${day.date}</div>
       <h2>Секрет на чертеже</h2>
-      <p>На чертеже Льва (Архитектура) площадь чердака <strong>на 4 м² меньше</strong>, чем снаружи! Осмотри план и <strong>нажми на потайную зону</strong>, где спрятан экспонат:</p>
+      <p>На плане чердака не хватает 4 м². <strong>Тапни по потайной зоне на чертеже:</strong></p>
       <div class="blueprint-box">
         <svg viewBox="0 0 360 200" width="100%" style="display:block">
           <defs>
@@ -1482,9 +1482,9 @@ function openDay(id) {
   // DAY 12: Leaked Chat with 4 faculty suspects
   if (id === 12) {
     showModal(`
-      <div class="modal-kicker">Окно 12 · ${day.date} · ${day.dept}</div>
+      <div class="modal-kicker">Окно 12 · ${day.date}</div>
       <h2>Слитый чат факультета</h2>
-      <p>Ребята с Медиа достали скрин закрытого чата за 16 декабря. Задай каверзный вопрос и смотри, кто спалится:</p>
+      <p>Прочти переписку за 16 декабря и <strong>нажми кнопку внизу, чтобы поймать вруна:</strong></p>
       <div class="chat-box">
         <div class="chat-head">🔒 Чат коллабы · Дизайн × Реклама × Арт (4)</div>
         <div class="msg">
@@ -1530,9 +1530,9 @@ function openDay(id) {
     const studDone = state.circleStudentsPlayed;
     const anyDone = deanDone || studDone;
     showModal(`
-      <div class="modal-kicker">Окно 13 · 29 декабря · Декан и студенты</div>
-      <h2>Новогодние кружочки факультета</h2>
-      <p>Перед финалом на чердаке лови тёплые поздравления от <strong>Татьяны Вячеславовны</strong> (декана) и <strong>наших студентов</strong>! Нажми на кружочки, чтобы посмотреть:</p>
+      <div class="modal-kicker">Окно 13 · 29 декабря</div>
+      <h2>Новогодние кружочки</h2>
+      <p><strong>Нажми на оба кружочка</strong> — там поздравления от декана и студентов и подсказка, где ключ:</p>
       <div class="circles-row">
         <div class="circle-tile ${deanDone?'played':''}" onclick="playCircleDay13('dean')">
           <div class="dean-circle">
@@ -1699,8 +1699,7 @@ function pickLogRow(btn, isHit) {
   btn.classList.add('hit');
   state.logSolvedDay6 = true;
   saveState();
-  const step2 = document.getElementById('d6-step2');
-  if (step2) step2.style.display = 'block';
+  openDay(6);
 }
 
 function checkAlibiDay9(isRight) {
