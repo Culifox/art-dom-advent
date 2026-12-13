@@ -411,9 +411,58 @@
   .story-meta { background: rgba(255,255,255,0.11); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 1.65; text-align: left; margin-bottom: 10px; }
 
   .clues-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
-  .clue-item { background: #fff; border: 1.5px solid #E8DBC9; border-radius: 10px; padding: 10px; display: flex; align-items: center; gap: 8px; font-size: 12px; }
+  .clue-item { background: #fff; border: 1.5px solid #E8DBC9; border-radius: 10px; padding: 10px; display: flex; align-items: flex-start; gap: 8px; font-size: 12px; line-height: 1.35; }
   .clue-item.locked { opacity: 0.45; }
-  .ci-ic { font-size: 20px; }
+  .ci-ic { font-size: 20px; flex-shrink: 0; }
+  .clue-note-sm { font-size: 11px; color: #6B5255; margin-top: 3px; }
+
+  /* Detective board inside suitcase */
+  .board-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 10px 0 14px; }
+  .board-card { background: #fff; border: 1.5px solid #E5D7C3; border-radius: 11px; padding: 9px 10px; font-size: 11.5px; line-height: 1.35; }
+  .board-card.alibi { border-color: #9CC8B0; background: #F1F8F4; }
+  .board-card.suspect-hot { border-color: #D87A7E; background: #FFF5F5; }
+  .board-top { display: flex; align-items: center; gap: 6px; font-weight: 800; color: var(--ink); margin-bottom: 4px; font-size: 12.5px; }
+  .board-badge { display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; margin-top: 4px; }
+  .board-badge.ok { background: #DEF0E6; color: #1A5C40; }
+  .board-badge.warn { background: #FDE4E5; color: #9C1F24; }
+  .board-badge.wait { background: #F3EBDD; color: #755C5E; }
+
+  /* Interactive Poster (Day 3) */
+  .poster-card {
+    background: linear-gradient(160deg, #1E3E33 0%, #142B23 100%);
+    color: #FCF8F0; border: 2px solid var(--gold); border-radius: 14px;
+    padding: 16px 14px; margin: 10px 0; position: relative; text-align: center;
+  }
+  .poster-hotspot {
+    display: inline-block; border: 1.5px dashed rgba(236,198,118,0.65);
+    border-radius: 8px; padding: 4px 8px; cursor: pointer; transition: 0.15s;
+  }
+  .poster-hotspot.found { background: rgba(236,198,118,0.22); border-color: #FFE082; box-shadow: 0 0 10px rgba(255,224,130,0.45); }
+
+  /* Security Log (Day 6) */
+  .log-table { background: #1B1D22; color: #E8ECEF; border-radius: 12px; padding: 10px; margin: 10px 0; font-family: ui-monospace, monospace; font-size: 12px; }
+  .log-row {
+    width: 100%; text-align: left; background: rgba(255,255,255,0.05); border: 1.5px solid rgba(255,255,255,0.1);
+    color: #E8ECEF; border-radius: 9px; padding: 9px 10px; margin-bottom: 6px; cursor: pointer; font-family: inherit; font-size: 12px;
+    display: flex; justify-content: space-between; gap: 8px; align-items: center;
+  }
+  .log-row:last-child { margin-bottom: 0; }
+  .log-row.hit { border-color: #7CE0B0; background: rgba(46, 133, 94, 0.28); }
+  .log-row.miss { border-color: #E07C7C; background: rgba(156, 31, 36, 0.28); }
+
+  /* Blueprint (Day 11) */
+  .blueprint-box { background: #10324A; border: 2px solid #5FA8D3; border-radius: 14px; overflow: hidden; margin: 10px 0; }
+  .bp-zone { cursor: pointer; transition: 0.15s; }
+  .bp-zone.found rect, .bp-zone.found polygon { fill: rgba(255,224,130,0.35); stroke: #FFE082; }
+
+  /* Dual circles (Day 13) */
+  .circles-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+  .circle-tile { display: flex; flex-direction: column; align-items: center; text-align: center; cursor: pointer; }
+  .circle-tile .dean-circle { width: 136px; height: 136px; padding: 12px; border-width: 3px; transition: transform 0.15s; }
+  .circle-tile:active .dean-circle { transform: scale(0.96); }
+  .circle-tile .dean-play { width: 40px; height: 40px; font-size: 16px; margin-bottom: 6px; }
+  .circle-tile.played .dean-circle { border-color: #7CE0B0; }
+  .circle-msg-box { background: #fff; border: 1.5px solid #E5D7C3; border-radius: 12px; padding: 11px 13px; margin: 8px 0; font-size: 13px; line-height: 1.45; }
   html,body,.app {background:#bad9ec}
   .header {padding:14px 14px 4px;color:#213e37;background:radial-gradient(circle,#fff9 1px,transparent 2px) 0 0/69px 61px}
   .header .sky-sparkle {display:none}
@@ -643,8 +692,14 @@ const defaultState = {
   vibe: 'Неоновый диджитал',
   exhibitionName: 'Не спи, смотри',
   foundItemsDay1: [],
+  foundItemsDay3: [],
+  logSolvedDay6: false,
   xrayDone: false,
+  alibiCheckedDay9: false,
+  bpFoundDay11: false,
   chatAsked: false,
+  circleDeanPlayed: false,
+  circleStudentsPlayed: false,
   votedSuspect: null
 };
 // Live per-session verification flag (re-checked on every new launch so unsubscribers are caught!)
@@ -653,16 +708,17 @@ let sessionSubOk = false;
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { ...defaultState, opened: new Set(), foundItemsDay1: new Set() };
+    if (!raw) return { ...defaultState, opened: new Set(), foundItemsDay1: new Set(), foundItemsDay3: new Set() };
     const parsed = JSON.parse(raw);
     return {
       ...defaultState,
       ...parsed,
       opened: new Set(parsed.opened || []),
-      foundItemsDay1: new Set(parsed.foundItemsDay1 || [])
+      foundItemsDay1: new Set(parsed.foundItemsDay1 || []),
+      foundItemsDay3: new Set(parsed.foundItemsDay3 || [])
     };
   } catch (e) {
-    return { ...defaultState, opened: new Set(), foundItemsDay1: new Set() };
+    return { ...defaultState, opened: new Set(), foundItemsDay1: new Set(), foundItemsDay3: new Set() };
   }
 }
 
@@ -670,7 +726,8 @@ function serializeState() {
   return JSON.stringify({
     ...state,
     opened: Array.from(state.opened),
-    foundItemsDay1: Array.from(state.foundItemsDay1)
+    foundItemsDay1: Array.from(state.foundItemsDay1),
+    foundItemsDay3: Array.from(state.foundItemsDay3)
   });
 }
 
@@ -679,6 +736,7 @@ function applyParsedState(parsed) {
   Object.assign(state, defaultState, parsed);
   state.opened = new Set(parsed.opened || []);
   state.foundItemsDay1 = new Set(parsed.foundItemsDay1 || []);
+  state.foundItemsDay3 = new Set(parsed.foundItemsDay3 || []);
 }
 
 function saveState() {
@@ -720,14 +778,14 @@ const DAYS = [
   { id:3, date:'19 дек · сб', openStr:'19 декабря в 00:00 МСК', floor:1, dept:'Дизайн', title:'Глаз-алмаз', clueIcon:'👁', clueName:'Макет постера', clueNote:'На афише выставки кто-то вписал дату: 16.12.', pattern:'curtain' },
   { id:4, date:'20 дек · вс', openStr:'20 декабря в 00:00 МСК', floor:1, dept:'Дизайн + Арт', title:'Нейросеть или человек?', clueIcon:'🤖', clueName:'Лупа эксперта', clueNote:'Ты умеешь отличать живой арт от генерации.', badge:true, pattern:'pins' },
   { id:5, date:'21 дек · пн', openStr:'21 декабря в 00:00 МСК', floor:2, dept:'Арт-факультет', title:'Сколько это стоит?', clueIcon:'🔨', clueName:'Молоток аукциона', clueNote:'Мотив пропажи точно не деньги: лот не выставляли на торги.', badge:true, pattern:'zigzag' },
-  { id:6, date:'22 дек · вт', openStr:'22 декабря в 00:00 МСК', floor:2, dept:'Все 5 направлений', title:'Кто ты на факультете?', clueIcon:'🪪', clueName:'Пропуск на чердак', clueNote:'Электронный замок на чердак открывали ровно в 21:15.', pattern:'dots' },
+  { id:6, date:'22 дек · вт', openStr:'22 декабря в 00:00 МСК', floor:2, dept:'Все 5 направлений', title:'Журнал охраны: 21:15', clueIcon:'🪪', clueName:'Пропуск на чердак', clueNote:'Электронный замок на чердак открывали в 21:15 — и на кнопке остался след матчи.', pattern:'dots' },
   { id:7, date:'23 дек · ср', openStr:'23 декабря в 00:00 МСК', floor:2, dept:'Арт-факультет', title:'Рентген картины', clueIcon:'🩻', clueName:'Рентген-снимок', clueNote:'Под краской скрытая метка: «21:15 · ЧЕРДАК · Д.»', badge:true, pattern:'stars' },
   { id:8, date:'24 дек · чт', openStr:'24 декабря в 00:00 МСК', floor:2, dept:'Дизайн + Арт', title:'Твой креативный вайб', clueIcon:'✨', clueName:'Постер 2027', clueNote:'Твой стиль сохранён для финальной карточки 9:16.', pattern:'hearts' },
-  { id:9, date:'25 дек · пт', openStr:'25 декабря в 00:00 МСК', floor:2, dept:'Реклама + Медиа', title:'Вирусный запуск', clueIcon:'📣', clueName:'Скрин охватов', clueNote:'Макс хотел сделать пранк, но его опередили!', pattern:'check' },
+  { id:9, date:'25 дек · пт', openStr:'25 декабря в 00:00 МСК', floor:2, dept:'Реклама + Медиа', title:'Алиби Макса', clueIcon:'📣', clueName:'Скрин с алиби', clueNote:'Макс готовил пранк из кофейни на 1 этаже в 20:30 — в 21:15 на чердаке был не он!', pattern:'check' },
   { id:10, date:'26 дек · сб', openStr:'26 декабря в 00:00 МСК', floor:3, dept:'Все направления', title:'Креатив без рисования', clueIcon:'💼', clueName:'Карта профессий', clueNote:'Профессии в арте, дизайне и рекламе, где не нужно рисовать.', badge:true, pattern:'vertical' },
-  { id:11, date:'27 дек · вс', openStr:'27 декабря в 00:00 МСК', floor:3, dept:'Архитектура + Арт', title:'Секрет на чертеже', clueIcon:'📐', clueName:'Чертёж чердака', clueNote:'На плане Льва видна скрытая перегородка на чердаке!', pattern:'snow' },
+  { id:11, date:'27 дек · вс', openStr:'27 декабря в 00:00 МСК', floor:3, dept:'Архитектура + Арт', title:'Секрет на чертеже', clueIcon:'📐', clueName:'Чертёж чердака', clueNote:'На плане Льва видна потайная фальш-стена на чердаке (−4 м²)!', pattern:'snow' },
   { id:12, date:'28 дек · пн', openStr:'28 декабря в 00:00 МСК', floor:3, dept:'Медиа + 4 героя', title:'Слитый чат факультета', clueIcon:'💬', clueName:'Скрин переписки', clueNote:'Диана проговорилась про чердак и 21:15!', badge:true, pattern:'waves' },
-  { id:13, date:'29 дек · вт', openStr:'29 декабря в 00:00 МСК', floor:3, dept:'Декан факультета', title:'Поздравление декана', clueIcon:'🎄', clueName:'Ключ от чердака', clueNote:'Новогоднее поздравление Татьяны Вячеславовны + ключ!', badge:true, pattern:'lines' },
+  { id:13, date:'29 дек · вт', openStr:'29 декабря в 00:00 МСК', floor:3, dept:'Декан и студенты', title:'Поздравления факультета', clueIcon:'🎄', clueName:'Ключ от чердака', clueNote:'Поздравления от декана и студентов + подсказка, где лежит ключ от чердака!', badge:true, pattern:'lines' },
   { id:14, date:'30 дек · ср', openStr:'30 декабря в 00:00 МСК', floor:4, dept:'Финал · Сюрприз', title:'Кто это сделал?', clueIcon:'🎁', clueName:'Секретные подарки', clueNote:'Ты раскрыл(а) дело и открыл(а) подарки!', badge:true, pattern:'attic' }
 ];
 
@@ -1197,12 +1255,39 @@ function openDay(id) {
     return;
   }
 
-  // DAY 5: Auction
+  // DAY 3: Interactive Poster Clues
+  if (id === 3) {
+    const c3 = state.foundItemsDay3.size;
+    showModal(`
+      <div class="modal-kicker">Окно 3 · ${day.date} · ${day.dept}</div>
+      <h2>Глаз-алмаз: улика на афише</h2>
+      <p>Соня нашла черновик афиши зимней выставки — кто-то правил её ночью впопыхах. <strong>Нажми на 2 подозрительные детали</strong> на макете:</p>
+      <div class="scene-status"><span>Осмотри афишу</span><span id="d3-counter">Найдено: ${c3} из 2</span></div>
+      <div class="poster-card">
+        <div style="font-size:10px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin-bottom:6px">Арт-дом · Зимняя выставка</div>
+        <div style="font-family:Georgia,serif;font-size:24px;font-style:italic;margin-bottom:8px">Тайный шедевр 2027</div>
+        <div style="font-size:12px;opacity:.85;margin-bottom:10px">Открытие для всех студентов факультета:</div>
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;align-items:center">
+          <span class="poster-hotspot ${state.foundItemsDay3.has('date')?'found':''}" id="p3-date" onclick="findDay3('date')" style="font-family:ui-monospace,monospace;font-size:14px;font-weight:800;color:#FFE082">
+            ✏️ 16.12 · 21:00
+          </span>
+          <span class="poster-hotspot ${state.foundItemsDay3.has('tag')?'found':''}" id="p3-tag" onclick="findDay3('tag')" style="font-family:Comic Sans MS,cursive;font-size:11px;color:#F8BBD0">
+            🏷 Лот #14-А
+          </span>
+        </div>
+        <div style="font-size:10.5px;opacity:.6;margin-top:10px">Главный зал · вход по приглашениям</div>
+      </div>
+      <div id="d3-result">${c3 === 2 ? '<p style="font-size:12.5px"><strong>Обе зацепки найдены!</strong> Кто-то вручную вписал дату 16.12 (за день до старта) и налепил архивную бирку #14-А чужим шрифтом. Запомни правило чистого дизайна: 1–2 шрифта и воздух.</p>' + clueBoxHTML(day) + '<button class="btn-green" onclick="closeModal()">Забрать макет в чемодан</button>' : '<p style="font-size:12.5px;opacity:.72;text-align:center">Подсказка: проверь переправленную дату и странный тег чужим шрифтом на афише 👆</p>'}</div>
+    `);
+    return;
+  }
+
+  // DAY 5: Auction + Motive Check
   if (id === 5) {
     showModal(`
       <div class="modal-kicker">Окно 5 · ${day.date} · ${day.dept}</div>
-      <h2>Сколько это стоит?</h2>
-      <p>Легендарный <strong>банан на скотче</strong> Маурицио Каттелана («Комик») выставили на Sotheby's. Угадай, за сколько его забрали?</p>
+      <h2>Дело о бюджете: зачем украли?</h2>
+      <p>Мы проверили закрытые торги Sotheby's — наш пропавший шедевр туда не выставляли. Значит, вору нужны не деньги? Заодно проверь чутье арт-детектива: за сколько в реальности продали знаменитый <strong>банан на скотче</strong> Маурицио Каттелана?</p>
       <button class="opt-btn" onclick="answerAuction(this, false)">А) $180 000</button>
       <button class="opt-btn" onclick="answerAuction(this, false)">Б) $1 400 000</button>
       <button class="opt-btn" onclick="answerAuction(this, true)">В) $6 200 000</button>
@@ -1211,17 +1296,35 @@ function openDay(id) {
     return;
   }
 
-  // DAY 6: Role across all 5 departments
+  // DAY 6: Security Log 21:15 + Role across all 5 departments
   if (id === 6) {
+    const logOk = state.logSolvedDay6;
     showModal(`
       <div class="modal-kicker">Окно 6 · ${day.date} · ${day.dept}</div>
-      <h2>Кто ты на факультете?</h2>
-      <p>Выбери, что тебе ближе: роль попадёт на твою финальную карточку 9:16:</p>
-      <button class="opt-btn" onclick="pickRole('Арт-куратор')">🖼 Арт: придумывать выставки и находить таланты</button>
-      <button class="opt-btn" onclick="pickRole('Дизайнер')">🎨 Дизайн: делать визуал, от которого залипают</button>
-      <button class="opt-btn" onclick="pickRole('Креатор рекламы')">⚡ Реклама: запускать кампании, которые все обсуждают</button>
-      <button class="opt-btn" onclick="pickRole('Медиа-продюсер')">🎬 Медиа: снимать шоу, рилсы и контент</button>
-      <button class="opt-btn" onclick="pickRole('Архитектор пространств')">📐 Архитектура: придумывать крутые пространства</button>
+      <h2>Журнал охраны: кто был в 21:15?</h2>
+      <p>${logOk ? 'Запись найдена! Теперь выбери своё направление на факультете для личного пропуска 9:16:' : 'Мы достали лог электронного турникета за 16 декабря. <strong>Нажми на подозрительную запись</strong>, которая не сходится со словами подозреваемых:'}</p>
+      <div class="log-table">
+        <button class="log-row ${logOk?'':' '}" onclick="pickLogRow(this, false)">
+          <span><strong>20:00</strong> · Лев (Архитектура)</span><span>Сдал ключ охране</span>
+        </button>
+        <button class="log-row" onclick="pickLogRow(this, false)">
+          <span><strong>20:42</strong> · Макс (Реклама)</span><span>Вышел в кофейню</span>
+        </button>
+        <button class="log-row" onclick="pickLogRow(this, false)">
+          <span><strong>21:00</strong> · Соня (Дизайн)</span><span>Закрыла кабинет</span>
+        </button>
+        <button class="log-row ${logOk?'hit':''}" onclick="pickLogRow(this, true)">
+          <span><strong>21:15</strong> · Гостевой чип → Чердак</span><span>🍵 Зелёный след!</span>
+        </button>
+      </div>
+      <div id="d6-step2" style="display:${logOk?'block':'none'};margin-top:10px">
+        <p style="font-weight:800;margin-bottom:6px">Шаг 2 · Выпиши свой пропуск-роль для финала 9:16:</p>
+        <button class="opt-btn" onclick="pickRole('Арт-куратор')">🖼 Арт: придумывать выставки и находить таланты</button>
+        <button class="opt-btn" onclick="pickRole('Дизайнер')">🎨 Дизайн: делать визуал, от которого залипают</button>
+        <button class="opt-btn" onclick="pickRole('Креатор рекламы')">⚡ Реклама: запускать кампании, которые все обсуждают</button>
+        <button class="opt-btn" onclick="pickRole('Медиа-продюсер')">🎬 Медиа: снимать шоу, рилсы и контент</button>
+        <button class="opt-btn" onclick="pickRole('Архитектор пространств')">📐 Архитектура: придумывать крутые пространства</button>
+      </div>
       <div id="d6-result">${state.opened.has(6) ? `<p><strong>Твоя роль:</strong> ${state.role}</p>` + clueBoxHTML(day) : ''}</div>
     `);
     return;
@@ -1303,6 +1406,77 @@ function openDay(id) {
     return;
   }
 
+  // DAY 9: Max's Alibi + Viral Launch
+  if (id === 9) {
+    const alibiOk = state.alibiCheckedDay9;
+    showModal(`
+      <div class="modal-kicker">Окно 9 · ${day.date} · ${day.dept}</div>
+      <h2>Алиби Макса: скрин из черновиков</h2>
+      <p>Все думали на Макса (Реклама) — он обожает пранки. Но посмотри на метаданные его черновика за 16 декабря:</p>
+      <div class="chat-box" style="background:#232026">
+        <div class="chat-head">📱 Черновик поста · Автор: @max_reklama</div>
+        <div style="font-size:13px;line-height:1.45;margin-bottom:8px">«Ребята, завтра взорвём охваты! Готовлю пранк к открытию…»</div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--gold)">
+          <span>🕒 Сохранено: 16.12 в 20:30</span>
+          <span>📍 Гео: Кофейня, 1 этаж</span>
+        </div>
+      </div>
+      ${!alibiOk ? `
+        <p style="font-weight:800;margin-bottom:6px">Шаг 1 · Какой вывод из этой улики?</p>
+        <button class="opt-btn" onclick="checkAlibiDay9(true)">✅ У Макса алиби — он был на 1 этаже, на чердаке его опередили</button>
+        <button class="opt-btn" onclick="checkAlibiDay9(false)">🚨 Это точно Макс унёс картину</button>
+        <div id="d9-alibi-msg"></div>
+      ` : `
+        <p style="font-size:12.5px;color:var(--green-dark);font-weight:700">✅ Алиби подтверждено! В 21:15 Макс сидел с кофе на 1 этаже.</p>
+        <p style="font-weight:800;margin-bottom:6px">Шаг 2 · Помоги Максу выбрать заголовок с лучшим охватом:</p>
+        <button class="opt-btn" onclick="answerSimple(9, this, true)">«С чердака пропал главный экспонат года, помоги найти» 🔥</button>
+        <button class="opt-btn" onclick="answerSimple(9, this, false)">«Приглашаем посетить ежегодное культурное мероприятие»</button>
+        <div id="simple-res-9">${state.opened.has(9) ? clueBoxHTML(day) : ''}</div>
+      `}
+    `);
+    return;
+  }
+
+  // DAY 11: Interactive Blueprint Secret
+  if (id === 11) {
+    const bpOk = state.bpFoundDay11;
+    showModal(`
+      <div class="modal-kicker">Окно 11 · ${day.date} · ${day.dept}</div>
+      <h2>Секрет на чертеже</h2>
+      <p>На чертеже Льва (Архитектура) площадь чердака <strong>на 4 м² меньше</strong>, чем снаружи! Осмотри план и <strong>нажми на потайную зону</strong>, где спрятан экспонат:</p>
+      <div class="blueprint-box">
+        <svg viewBox="0 0 360 200" width="100%" style="display:block">
+          <defs>
+            <pattern id="bpGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="360" height="200" fill="url(#bpGrid)"/>
+          <rect x="24" y="22" width="312" height="156" fill="none" stroke="#90D4F7" stroke-width="3"/>
+          <g class="bp-zone" onclick="pickBlueprintZone(this, false)">
+            <rect x="34" y="32" width="85" height="62" fill="rgba(255,255,255,0.06)" stroke="#5FA8D3" stroke-width="1.5"/>
+            <text x="76" y="66" fill="#CBEAFF" font-size="11" text-anchor="middle" font-weight="700">Лестница</text>
+          </g>
+          <g class="bp-zone" onclick="pickBlueprintZone(this, false)">
+            <rect x="128" y="32" width="110" height="62" fill="rgba(255,255,255,0.06)" stroke="#5FA8D3" stroke-width="1.5"/>
+            <text x="183" y="66" fill="#CBEAFF" font-size="11" text-anchor="middle" font-weight="700">Главный зал</text>
+          </g>
+          <g class="bp-zone ${bpOk?'found':''}" id="bp-secret" onclick="pickBlueprintZone(this, true)">
+            <rect x="248" y="32" width="78" height="136" fill="rgba(255,224,130,0.09)" stroke="#FFE082" stroke-width="2" stroke-dasharray="5 3"/>
+            <text x="287" y="95" fill="#FFE082" font-size="11" text-anchor="middle" font-weight="800">ПУСТО?</text>
+            <text x="287" y="112" fill="#FFE082" font-size="10" text-anchor="middle">−4 м²</text>
+          </g>
+          <g class="bp-zone" onclick="pickBlueprintZone(this, false)">
+            <rect x="34" y="106" width="204" height="62" fill="rgba(255,255,255,0.06)" stroke="#5FA8D3" stroke-width="1.5"/>
+            <text x="136" y="140" fill="#CBEAFF" font-size="11" text-anchor="middle" font-weight="700">Окна и старый камин</text>
+          </g>
+        </svg>
+      </div>
+      <div id="d11-result">${bpOk ? '<p style="font-size:12.5px"><strong>Бинго!</strong> За фальш-стеной справа пустуют ровно 4 м² — именно туда спрятали картину до 30 декабря!</p>' + clueBoxHTML(day) + '<button class="btn-green" onclick="closeModal()">Забрать чертёж в чемодан</button>' : '<p style="font-size:12.5px;opacity:.72;text-align:center">Тапни по подозрительной зоне на синем чертеже 👆</p>'}</div>
+    `);
+    return;
+  }
+
   // DAY 12: Leaked Chat with 4 faculty suspects
   if (id === 12) {
     showModal(`
@@ -1348,22 +1522,36 @@ function openDay(id) {
     return;
   }
 
-  // DAY 13: Dean Tatiana Vyacheslavovna's New Year video circle!
+  // DAY 13: Dean Tatiana Vyacheslavovna + Students New Year video circles!
   if (id === 13) {
-    markDayDone(13);
+    const deanDone = state.circleDeanPlayed;
+    const studDone = state.circleStudentsPlayed;
+    const anyDone = deanDone || studDone;
     showModal(`
-      <div class="modal-kicker">Окно 13 · 29 декабря · Особый гость</div>
-      <h2>Поздравление декана</h2>
-      <p>Перед финалом на чердаке лови тёплое новогоднее поздравление от <strong>Татьяны Вячеславовны</strong>, декана Факультета дизайна и рекламы:</p>
-      <div class="dean-circle-wrap">
-        <div class="dean-circle">
-          <div class="dean-play">▶</div>
-          <strong style="font-size:14px">Кружочек Татьяны Вячеславовны</strong>
-          <span style="font-size:11.5px;opacity:.85;margin-top:4px">Сюда вставим реальное видео-поздравление перед запуском</span>
+      <div class="modal-kicker">Окно 13 · 29 декабря · Декан и студенты</div>
+      <h2>Новогодние кружочки факультета</h2>
+      <p>Перед финалом на чердаке лови тёплые поздравления от <strong>Татьяны Вячеславовны</strong> (декана) и <strong>наших студентов</strong>! Нажми на кружочки, чтобы посмотреть:</p>
+      <div class="circles-row">
+        <div class="circle-tile ${deanDone?'played':''}" onclick="playCircleDay13('dean')">
+          <div class="dean-circle">
+            <div class="dean-play">${deanDone ? '✓' : '▶'}</div>
+            <strong style="font-size:12.5px">Декан</strong>
+            <span style="font-size:10.5px;opacity:.88;margin-top:2px">Татьяна Вячеславовна</span>
+          </div>
+        </div>
+        <div class="circle-tile ${studDone?'played':''}" onclick="playCircleDay13('students')">
+          <div class="dean-circle" style="background:linear-gradient(145deg, #9C1F24 0%, #265947 100%)">
+            <div class="dean-play">${studDone ? '✓' : '▶'}</div>
+            <strong style="font-size:12.5px">Студенты</strong>
+            <span style="font-size:10.5px;opacity:.88;margin-top:2px">Дизайн, реклама, арт</span>
+          </div>
         </div>
       </div>
-      ${clueBoxHTML(day)}
-      <button class="btn-green" onclick="closeModal()">Забрать ключ от чердака 🗝</button>
+      <div id="d13-preview">
+        ${deanDone ? `<div class="circle-msg-box"><strong>🎓 Татьяна Вячеславовна (превью кружочка):</strong><br>«Ребята, с наступающим! Пусть 2027-й принесёт смелые проекты, горящие глаза и ни одного творческого кризиса. Завтра открываем чердак!» <span style="font-size:11px;opacity:.65">(перед запуском здесь будет реальное видео)</span></div>` : ''}
+        ${studDone ? `<div class="circle-msg-box"><strong>🎉 Студенты факультета (превью кружочка):</strong><br>«С Новым годом! Желаем крутых кейсов и лёгких дедлайнов! P.S. Кстати, мы видели, как ключ от чердака положили под ёлку на 3-м этаже… тсс!» <span style="font-size:11px;opacity:.65">(перед запуском здесь будет реальное видео)</span></div>` : ''}
+      </div>
+      ${anyDone ? clueBoxHTML(day) + '<button class="btn-green" onclick="closeModal()">Забрать ключ от чердака 🗝</button>' : '<p style="font-size:12.5px;opacity:.72;text-align:center">Нажми на любой кружочек выше, чтобы посмотреть поздравление и найти ключ 👆</p>'}
     `);
     return;
   }
@@ -1437,21 +1625,7 @@ function openDay(id) {
     return;
   }
 
-  // Remaining days (3, 9, 11)
-  const previews = {
-    3: { text:'Дизайнерская проверка на насмотренность! На афише зимней выставки Соня заметила одну грубую ошибку: 4 разных шрифта в одном заголовке и дату «16.12», которую кто-то дописал вручную.', q:'Что из этого главное правило чистого дизайна?', opts:['1–2 шрифта и воздух вокруг текста ✨','Чем больше шрифтов, тем круче'], ok:0 },
-    9: { text:'Задание от факультета рекламы и медиа: завтра открывается тайная выставка, бюджет 0 ₽. Какой заголовок соберёт больше всего репостов в Telegram?', q:'Выбирай рекламный ход:', opts:['«С чердака пропал главный экспонат года, помоги найти» 🔥','«Приглашаем посетить ежегодное культурное мероприятие»'], ok:0 },
-    11: { text:'На чертеже Льва (факультет архитектуры) нашлась странность: площадь чердака на 4 метра меньше, чем снаружи! Значит, там есть потайная фальш-стена.', q:'Куда делись 4 квадратных метра?', opts:['За фальш-стеной спрятан наш экспонат 📐','Просто криво померили'], ok:0 }
-  };
-  const p = previews[id];
-  showModal(`
-    <div class="modal-kicker">Окно ${id} · ${day.date} · ${day.dept}</div>
-    <h2>${day.title}</h2>
-    <p>${p.text}</p>
-    <p style="font-weight:700;margin-bottom:8px">${p.q}</p>
-    ${p.opts.map((o, idx) => `<button class="opt-btn" onclick="answerSimple(${id}, this, ${idx === p.ok})">${o}</button>`).join('')}
-    <div id="simple-res-${id}">${state.opened.has(id) ? clueBoxHTML(day) : ''}</div>
-  `);
+  // No remaining fallback previews needed (all 14 days have custom interactive quests)
 }
 
 function findDay1(item) {
@@ -1495,13 +1669,81 @@ function answerAI(isRight) {
   `;
 }
 
+function findDay3(item) {
+  haptic('light');
+  state.foundItemsDay3.add(item);
+  saveState();
+  const el = document.getElementById('p3-' + item);
+  if (el) el.classList.add('found');
+  const count = state.foundItemsDay3.size;
+  const counter = document.getElementById('d3-counter');
+  if (counter) counter.textContent = `Найдено: ${count} из 2`;
+  if (count === 2) {
+    markDayDone(3);
+    const day = DAYS.find(d => d.id === 3);
+    document.getElementById('d3-result').innerHTML =
+      '<p style="font-size:12.5px"><strong>Обе зацепки найдены!</strong> Кто-то вручную вписал дату 16.12 (за день до старта) и налепил архивную бирку #14-А чужим шрифтом. Запомни правило чистого дизайна: 1–2 шрифта и воздух.</p>' +
+      clueBoxHTML(day) +
+      '<button class="btn-green" onclick="closeModal()">Забрать макет в чемодан</button>';
+  }
+}
+
+function pickLogRow(btn, isHit) {
+  haptic(isHit ? 'medium' : 'light');
+  if (!isHit) {
+    btn.classList.add('miss');
+    return;
+  }
+  btn.classList.add('hit');
+  state.logSolvedDay6 = true;
+  saveState();
+  const step2 = document.getElementById('d6-step2');
+  if (step2) step2.style.display = 'block';
+}
+
+function checkAlibiDay9(isRight) {
+  haptic(isRight ? 'medium' : 'light');
+  if (!isRight) {
+    const msg = document.getElementById('d9-alibi-msg');
+    if (msg) msg.innerHTML = '<p style="font-size:12.5px;color:#9C1F24;margin-top:6px">Не сходится: в 20:30 он был в кофейне на 1 этаже, а на чердак зашли в 21:15 со следом матчи. Попробуй другой вариант!</p>';
+    return;
+  }
+  state.alibiCheckedDay9 = true;
+  saveState();
+  openDay(9);
+}
+
+function pickBlueprintZone(el, isSecret) {
+  haptic(isSecret ? 'medium' : 'light');
+  if (!isSecret) return;
+  el.classList.add('found');
+  state.bpFoundDay11 = true;
+  markDayDone(11);
+  const day = DAYS.find(d => d.id === 11);
+  const res = document.getElementById('d11-result');
+  if (res) {
+    res.innerHTML =
+      '<p style="font-size:12.5px"><strong>Бинго!</strong> За фальш-стеной справа пустуют ровно 4 м² — именно туда спрятали картину до 30 декабря!</p>' +
+      clueBoxHTML(day) +
+      '<button class="btn-green" onclick="closeModal()">Забрать чертёж в чемодан</button>';
+  }
+}
+
+function playCircleDay13(who) {
+  haptic('medium');
+  if (who === 'dean') state.circleDeanPlayed = true;
+  if (who === 'students') state.circleStudentsPlayed = true;
+  markDayDone(13);
+  openDay(13);
+}
+
 function answerAuction(btn, isRight) {
   btn.classList.add(isRight ? 'correct' : 'wrong');
   markDayDone(5);
   document.getElementById('d5-result').innerHTML = `
-    <p style="margin-top:10px"><strong>Правильный ответ: $6 200 000!</strong> Его купил Джастин Сан и съел банан прямо на пресс-конференции. В арт-рынке покупают идею и сертификат.</p>
+    <p style="margin-top:10px"><strong>Правильный ответ: $6 200 000!</strong> Его купил Джастин Сан и съел банан прямо на пресс-конференции. А наш экспонат на торгах не появлялся — значит, его спрятали внутри Арт-дома, а не украли ради денег!</p>
     ${clueBoxHTML(DAYS[4])}
-    <button class="btn-green" onclick="closeModal()">Дальше</button>
+    <button class="btn-green" onclick="closeModal()">Забрать вывод в чемодан</button>
   `;
 }
 
@@ -1704,16 +1946,51 @@ function openSuspectsBio() {
 
 function openCluesModal() {
   haptic('light');
+  const has1 = state.opened.has(1);
+  const has6 = state.opened.has(6);
+  const has7 = state.opened.has(7);
+  const has9 = state.opened.has(9);
+  const has12 = state.opened.has(12);
+
+  const dianaFacts = [
+    has1 ? '🍵 След матчи у рамы' : null,
+    has7 ? '🩻 Метка «21:15 · Д.»' : null,
+    has12 ? '💬 Призналась в чате' : null
+  ].filter(Boolean);
+
   showModal(`
     <div class="modal-kicker">Чемодан детектива</div>
-    <h2>Твои улики (${state.opened.size}/14)</h2>
-    <p>Каждое пройденное окно добавляет новую улику. К 30 декабря они сложатся в разгадку!</p>
+    <h2>Доска расследования (${state.opened.size}/14)</h2>
+    <p>По мере открытия окон собираются зацепки по четырём подозреваемым:</p>
+    <div class="board-grid">
+      <div class="board-card ${dianaFacts.length ? 'suspect-hot' : ''}">
+        <div class="board-top"><span>🍵</span><span>Диана · Арт</span></div>
+        <div>${dianaFacts.length ? dianaFacts.join('<br>') : 'Пока без прямых улик'}</div>
+        <span class="board-badge ${dianaFacts.length ? 'warn' : 'wait'}">${dianaFacts.length ? 'Улик: ' + dianaFacts.length : 'Под вопросом'}</span>
+      </div>
+      <div class="board-card ${has9 ? 'alibi' : ''}">
+        <div class="board-top"><span>⚡</span><span>Макс · Реклама</span></div>
+        <div>${has9 ? 'В 20:30 был в кофейне на 1 этаже' : 'Любит вирусные пранки'}</div>
+        <span class="board-badge ${has9 ? 'ok' : 'wait'}">${has9 ? '✅ Алиби' : 'Под вопросом'}</span>
+      </div>
+      <div class="board-card ${has6 ? 'alibi' : ''}">
+        <div class="board-top"><span>🎨</span><span>Соня · Дизайн</span></div>
+        <div>${has6 ? 'Закрыла кабинет в 21:00' : 'Правила макеты допоздна'}</div>
+        <span class="board-badge ${has6 ? 'ok' : 'wait'}">${has6 ? '✅ Ушла в 21:00' : 'Под вопросом'}</span>
+      </div>
+      <div class="board-card ${has6 ? 'alibi' : ''}">
+        <div class="board-top"><span>📐</span><span>Лев · Архитектура</span></div>
+        <div>${has6 ? 'Сдал ключи охране в 20:00' : 'Знает план чердака'}</div>
+        <span class="board-badge ${has6 ? 'ok' : 'wait'}">${has6 ? '✅ Ключ сдал в 20:00' : 'Под вопросом'}</span>
+      </div>
+    </div>
+    <p style="font-weight:800;margin-bottom:4px">Улики в чемодане:</p>
     <div class="clues-grid">
       ${DAYS.map(d => {
         const has = state.opened.has(d.id);
         return `<div class="clue-item ${has?'':'locked'}">
           <span class="ci-ic">${has ? d.clueIcon : '🔒'}</span>
-          <div><strong>#${d.id}</strong><br>${has ? d.clueName : 'Скрыто'}</div>
+          <div><strong>#${d.id} ${has ? d.clueName : 'Скрыто'}</strong>${has ? `<div class="clue-note-sm">${d.clueNote}</div>` : ''}</div>
         </div>`;
       }).join('')}
     </div>
