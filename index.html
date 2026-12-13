@@ -247,7 +247,7 @@
   }
   .sticky-cta svg { width: 20px; height: 20px; }
 
-  /* Modal — centered on screen */
+  /* Modal · centered on screen */
   .modal-backdrop {
     position: fixed; inset: 0; background: rgba(34, 6, 8, 0.74);
     backdrop-filter: blur(5px); z-index: 50; display: none;
@@ -298,37 +298,6 @@
     cursor: pointer; white-space: nowrap;
   }
   .sub-channel.done .sub-ch-btn { background: var(--green); }
-
-  /* Dean video circle placeholder (Day 13) */
-  .dean-circle-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin: 14px 0;
-  }
-  .dean-circle {
-    width: 210px;
-    height: 210px;
-    border-radius: 50%;
-    background: linear-gradient(145deg, #265947 0%, #9C1F24 100%);
-    border: 4px solid var(--gold);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    text-align: center;
-    padding: 18px;
-    position: relative;
-    box-shadow: 0 12px 30px rgba(44, 24, 26, 0.25);
-  }
-  .dean-play {
-    width: 52px; height: 52px; border-radius: 50%;
-    background: rgba(255,255,255,0.2);
-    border: 2px solid #fff;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 20px; margin-bottom: 8px;
-  }
 
   .opt-btn {
     width: 100%; text-align: left; background: #fff;
@@ -457,14 +426,6 @@
   .bp-zone { cursor: pointer; transition: 0.15s; }
   .bp-zone.found rect, .bp-zone.found polygon { fill: rgba(255,224,130,0.35); stroke: #FFE082; }
 
-  /* Dual circles (Day 13) */
-  .circles-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
-  .circle-tile { display: flex; flex-direction: column; align-items: center; text-align: center; cursor: pointer; }
-  .circle-tile .dean-circle { width: 136px; height: 136px; padding: 12px; border-width: 3px; transition: transform 0.15s; }
-  .circle-tile:active .dean-circle { transform: scale(0.96); }
-  .circle-tile .dean-play { width: 40px; height: 40px; font-size: 16px; margin-bottom: 6px; }
-  .circle-tile.played .dean-circle { border-color: #7CE0B0; }
-  .circle-msg-box { background: #fff; border: 1.5px solid #E5D7C3; border-radius: 12px; padding: 11px 13px; margin: 8px 0; font-size: 13px; line-height: 1.45; }
   html,body,.app {background:#bad9ec}
   .header {padding:14px 14px 4px;color:#213e37;background:radial-gradient(circle,#fff9 1px,transparent 2px) 0 0/69px 61px}
   .header .sky-sparkle {display:none}
@@ -485,6 +446,347 @@
     .header .hand-btn {padding:8px;font-size:12px}
   }
   .sticky-cta {background:#21493d;color:#fff5e3;box-shadow:0 4px 15px #132f3430}
+/* Art house: scope the winter finish to the 14 daily dialogs, including both endings. */
+.modal-backdrop:has(.window-date) {
+  --pine: #21493d;
+  --brick: #a42f20;
+  --ivory: #fffaf0;
+  --ice: #ddecf4;
+  --snow-print: radial-gradient(circle at 3% 15%,#fff9 1.3px,transparent 1.8px),
+    radial-gradient(circle at 1.8% 68%,#fff9 1px,transparent 1.5px),
+    radial-gradient(circle at 90% 5%,#fff9 1px,transparent 1.5px),
+    radial-gradient(circle at 96% 87%,#fff9 1.5px,transparent 2px),
+    radial-gradient(circle at 98% 43%,#fff9 1px,transparent 1.5px);
+  --paper: #fff5e5;
+  --ink: #223b33;
+  --red: var(--brick);
+  --green: var(--pine);
+  --gold: #ffda92;
+  background-color: #b7d8ed;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='298' height='252' viewBox='0 0 298 252'%3E%3Cg fill='%23fffcf3'%3E%3Ccircle cx='19' cy='47' r='3'/%3E%3Ccircle cx='240' cy='84' r='2.1'/%3E%3Ccircle cx='140' cy='37' r='2'/%3E%3Ccircle cx='213' cy='208' r='3'/%3E%3Ccircle cx='28' cy='178' r='2.4'/%3E%3Ccircle cx='132' cy='146' r='2.7'/%3E%3Ccircle cx='272' cy='24' r='2'/%3E%3C/g%3E%3Cpath fill='%23cd842e' d='M74 25l1.5 9 5-4-4 5 9 1.5-9 1 4 5-5-4-1.5 9-1-9-5 4 4-5-9-1 9-1.5-4-5 5 4zM271 148l1.2 7 6.8 1.2-6.8 1.2-1.2 7-1.2-7-7-1.2 7-1.2z'/%3E%3C/svg%3E"),
+    linear-gradient(#b1d5eb, #d9eaf3 88%, #fbf8f2);
+  padding: max(14px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom));
+  backdrop-filter:none;
+}
+.modal:has(> .window-date) {
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  width: min(100%,402px);
+  max-height: min(96vh,100%);
+  max-height: min(96dvh,100%);
+  border: 0;
+  padding: 21px clamp(19px,5.7vw,26px) 25px;
+  color:var(--ink);
+  background:var(--paper);
+  border-radius:26px;
+  box-shadow:inset 0 0 0 6px var(--paper), inset 0 0 0 7px #d4ae76, 0 12px 40px #214c6426;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#c49b62 transparent;
+  overflow-wrap:anywhere;
+  font-family:'Golos Text',-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+}
+.window-content {
+  min-height:0;
+  overflow:auto;
+  margin:0 -7px -6px;
+  padding:0 7px 6px;
+  overscroll-behavior:contain;
+  scrollbar-color:#c49b62 transparent;
+  scrollbar-width:thin;
+}
+.window-date {
+  flex:none;
+  text-align:center; font: bold 11px/1.5 'Golos Text',Arial,sans-serif;
+  letter-spacing:.12em; color:var(--brick); padding:0 24px;
+  margin:2px 0 13px;
+}
+.window-date::after {
+  content:""; display:block; height:18px; margin:9px auto 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23c28433' d='M12 0l1.5 9L20 4l-5 6.5 9 1.5-9 1.5 5 6.5-6.5-5L12 24l-1.5-9L4 20l5-6.5L0 12l9-1.5L4 4l6.5 5z'/%3E%3C/svg%3E") center/18px no-repeat,
+    linear-gradient(to right,transparent,#ceab78 36%, transparent 36% 64%,#ceab78 64%,transparent) center/134px 1px no-repeat;
+}
+.modal:has(.window-date) .modal-close {
+  width:38px; height:38px; top:10px; right:10px;
+  color:var(--pine); background:none; border:none; font-size:17px; font-weight:400;
+}
+.window-content > h2 {
+  font: normal clamp(25px,7.5vw,32px)/1.07 Georgia,'Times New Roman',serif;
+  color:var(--brick); text-align:center; text-wrap:balance; margin:0 auto 14px;
+  letter-spacing:-.025em;
+}
+.window-content > p, .window-content > div > p {
+  text-align:center; text-wrap:pretty; font-size:15px; line-height:1.43;
+  color:var(--ink); margin:0 auto 14px;
+}
+/* Interior of the paper windows */
+.window-content > .exhibit {
+  display:block; width:100%; height:auto; margin:0 auto 16px;
+  border-radius:48% 48% 8px 8px / 23% 23% 8px 8px;
+  outline:1px solid #c6a066; outline-offset:3px;
+}
+.window-content > .gallery {border-radius:14px 14px 6px 6px}
+.window-content > .painting {border-radius:4px;box-shadow:0 0 0 3px #f4d296,0 0 0 4px #a87642;outline:none}
+.modal:has(.window-date) :is(.opt-btn,.dual-btn,.suspect-card,.vibe-tile,.text-input,.career-card) {
+  border:1px solid #d6b98c; border-radius:11px; color:var(--ink);
+  background:var(--ivory); line-height:1.35;
+}
+.modal:has(.window-date) :is(.opt-btn,.dual-btn,.suspect-card,.vibe-tile) {
+  cursor:pointer; padding:12px; min-height:46px; font-weight:600;
+}
+.modal:has(.window-date) .dual-btns {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:0}
+.modal:has(.window-date) .dual-btn {font-size:14px;padding:12px 6px}
+.modal:has(.window-date) :is(.btn-green,.btn-primary,.btn-gold) {
+  background:var(--brick); color:var(--ivory); font-weight:600;
+  border:0; border-radius:12px; min-height:46px; line-height:1.35; margin-top:11px;
+}
+.modal:has(.window-date) .btn-gold {background:transparent;color:var(--pine);border:1px solid #8da49a}
+.modal:has(.window-date) :is(.opt-btn.correct,.opt-btn.selected,.vibe-tile.picked) {
+  background:#e2eee6;border-color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine);
+}
+.modal:has(.window-date) .opt-btn.wrong {background:#f8dfd8;border-color:var(--brick);color:var(--brick)}
+.modal:has(.window-date) :is(button,input,[tabindex]):focus-visible {outline:3px solid #a85824;outline-offset:1px}
+.modal:has(.window-date) button:active {filter:brightness(.93)}
+.modal:has(.window-date) button {touch-action:manipulation}
+.modal:has(.window-date) .suspect-info span {color:#505f54;font-weight:400}
+.modal:has(.window-date) .suspect-ava {background:var(--ice)}
+.window-content > [id$="-result"] > p:first-child,
+.window-content > #simple-res-9 > p {text-wrap:pretty}
+.window-content > [id$="-result"]:not(:empty) {margin-top:12px}
+.window-content > #d2-result > p:first-child {margin:15px 0 9px;font-size:14px}
+.window-content > #d2-result > p.poll-note {font-size:14px;margin-bottom:0;line-height:1.45}
+.window-content > #d2-result .poll-bar-wrap {
+  height:36px;font-size:14px;font-weight:650;font-variant-numeric:tabular-nums;
+  margin:0 0 11px;border-radius:8px;line-height:1.1;background:transparent;
+}
+.window-content > #d2-result :is(.poll-a,.poll-b) {gap:6px;min-width:0}
+.window-content > #d2-result .poll-a {background:#d7e8df;color:#193e32;border-right:2px solid var(--paper)}
+.window-content > #d2-result .poll-b {background:#f6d5bd;color:#822817}
+.window-content > .dual-btns .poll-icon {margin-right:4px;vertical-align:-4px}
+.modal .poll-icon {display:inline-block;width:19px;height:20px;flex-shrink:0}
+.modal .fire {color:#ae3a21}
+.modal .skull {color:#31534b}
+.modal .dual-btn[aria-pressed="true"] {box-shadow:inset 0 0 0 1px var(--pine);border-color:var(--pine);background:#edf3e6}
+/* Clues read as small stamped notes from the house, with the same sky as the cover. */
+.modal:has(.window-date) .clue-reward {
+  background-color:var(--ice);background-image:var(--snow-print);
+  border:1px solid #b1cad0; color:var(--ink); text-align:left; align-items:center;
+  border-radius:10px; padding:14px; gap:15px; margin:14px auto 0;
+}
+.modal:has(.window-date) .clue-reward > div:last-child {min-width:0}
+.modal:has(.window-date) .clue-reward p {
+  font-size:13.5px;line-height:1.42; color:var(--ink); text-align:left; margin:0;
+}
+.modal:has(.window-date) .clue-reward h4 {
+  font:normal 20px/1.1 Georgia,serif;letter-spacing:-.02em;color:var(--brick);margin-bottom:5px;text-wrap:pretty;
+}
+.evidence-stamp {
+  display:grid;place-items:center;position:relative;width:49px;aspect-ratio:4/5;flex:none;
+  transform:rotate(-7deg);color:var(--brick);background:var(--ivory);
+  outline:1px solid #c8934e;outline-offset:-5px;
+  -webkit-mask:radial-gradient(1.45px at 1.45px 1.45px,transparent 1px,black 1.5px) -1.5px -1.5px/6.1px 6.1px,linear-gradient(black 0 0) center/calc(100% - 5px) calc(100% - 5px) no-repeat;
+  mask:radial-gradient(1.45px at 1.45px 1.45px,transparent 1px,black 1.5px) -1.5px -1.5px/6.1px 6.1px,linear-gradient(black 0 0) center/calc(100% - 5px) calc(100% - 5px) no-repeat;
+}
+.evidence-stamp svg {width:66%;height:auto}
+.modal:has(.window-date) .clue-reward-icon {width:40px;height:40px;border-radius:50%;font-size:22px;background:#fff7e6}
+/* Room, poster and time log */
+.window-content > .scene-status {gap:8px;align-items:center;font-size:12px;color:var(--pine);font-weight:600}
+.window-content > .scene-status span:last-child {text-align:right;color:var(--brick)}
+.window-content > .scene-box {
+  position:relative; isolation:isolate; border:none;outline:1px solid #c6a066;outline-offset:3px;
+  margin:12px 3px 17px;border-radius:10px;background:#f8d2ac;
+}
+.scene-box img {width:100%;height:auto;display:block;user-select:none;pointer-events:none}
+.scene-box .empty-frame {
+  position:absolute;top:31.3%;left:51.4%;transform:translate(-50%,-50%);
+  color:#89442a;font:normal clamp(9px,2.6vw,11px) Georgia,serif;letter-spacing:.14em;pointer-events:none;
+}
+.scene-box .hotspot {
+  border:none; position:absolute; padding:0; opacity:1; transform:translate(-50%,-50%);
+  background:transparent;border-radius:50%; width:18%; min-width:44px; height:21%;min-height:44px;
+}
+.scene-box #hs-note {left:66.2%;top:47%;width:14%}
+.scene-box #hs-glove {left:23.1%;top:88.5%}
+.scene-box #hs-ticket {left:84.6%;top:88.1%}
+.scene-box .hotspot.found {filter:none}
+.scene-box .hotspot.found::before {
+  content:""; position:absolute; inset:6% 3%; border:1.8px solid #fffcda; border-radius:52%;
+  transform:rotate(-11deg);box-shadow:0 0 0 1px #88572d59;
+}
+.scene-box .hotspot.found::after {
+  content:"✓";position:absolute;top:-3px;right:-4px;display:grid;place-items:center;
+  width:19px;height:19px;border-radius:50%;border:1.4px solid var(--ivory);color:white;
+  font:700 12px/1 Arial,sans-serif;background:var(--pine)
+}
+.modal:has(.window-date) .scene-box .hotspot:focus-visible {outline-color:#fff;box-shadow:0 0 0 5px var(--pine)}
+.window-content > .poster-card {
+  background-color:#a63221;
+  background-image:var(--snow-print);
+  border:1px solid #b68344;outline:1px solid #ecc27d;outline-offset:-7px;
+  padding:22px 14px;color:var(--ivory);border-radius:11px;
+}
+.window-content > .poster-card .poster-hotspot {padding:10px 7px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;color:#fff4d6}
+.window-content > .poster-card .poster-hotspot.found {background:var(--ivory);color:var(--pine);box-shadow:none}
+.window-content > .log-table {
+  font-family:inherit; background-color:var(--ice);background-image:var(--snow-print);padding:10px; border:1px solid #b1cad0; color:var(--ink);
+}
+.window-content > .log-table .log-row {
+  display:grid; grid-template-columns:1.12fr 1fr; min-height:50px; color:var(--ink);
+  font:500 13px/1.4 'Golos Text',-apple-system,Arial,sans-serif; background:var(--ivory); border:1px solid #b2c7c0;
+}
+.window-content > .log-table .log-row strong {color:var(--brick);font-variant-numeric:tabular-nums}
+.window-content > .log-table .log-row span+span {text-align:right}
+.window-content > .log-table .log-row.miss {background:#fae3d8;border-color:#b86550}
+.window-content > .log-table .log-row.hit {background:#e2eee6;border-color:var(--pine)}
+/* Dark painted layer to rub off, then an ice blue x-ray */
+.window-content > .xray-wrap {border:1px solid #c69a5a;background:var(--pine)}
+.window-content > .xray-wrap.revealed .xray-canvas {opacity:0;pointer-events:none}
+.window-content > .xray-wrap:not(.painted) .xray-under {visibility:hidden}
+.window-content > .xray-wrap .xray-under {color:var(--ink);background-color:var(--ice);background-image:var(--snow-print)}
+.window-content > .xray-wrap.revealed {touch-action:auto}
+.window-content > .xray-wrap .xray-code {font:normal clamp(18px,5.6vw,23px)/1.3 Georgia,serif;letter-spacing:.03em;color:var(--brick);text-shadow:none}
+.window-content > .text-input {font-size:16px;background:#fffdfa}
+.window-content > .vibe-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+.window-content > .vibe-grid .vibe-tile {padding:11px 9px}
+.window-content > .vibe-grid .vibe-tile span {color:#465649;font-size:12px;font-weight:400}
+.window-content > .vibe-grid .vibe-tile strong {margin-bottom:3px}
+.window-content > .career-card p {font-size:13px;color:#405748;text-align:left;margin:4px 0 0}
+.window-content > .career-card .career-top {display:grid;grid-template-columns:1fr auto;align-items:start;gap:4px}
+.window-content > .career-card .career-pay {background:var(--ice);color:var(--pine);padding:3px 6px}
+.window-content > .chat-box {margin-bottom:5px;background-color:var(--ice);background-image:var(--snow-print);border:1px solid #b1cad0;color:var(--ink)}
+.window-content > .chat-box .chat-head {color:var(--pine);font-weight:600;border-color:#a6c4ca;font-size:12px}
+.window-content > .chat-box .msg {background:var(--ivory);color:var(--ink);max-width:95%}
+.window-content > .chat-box .msg-name {color:var(--brick);font-size:12px}
+.window-content > .chat-box .msg-time {font-size:11px;opacity:.76}
+.window-content > .chat-box .msg.me {background:var(--pine);color:white}
+.window-content > .chat-box > div[style*="space-between"] {color:#813123;gap:6px;flex-wrap:wrap;font-weight:600}
+.window-content > .blueprint-box {background:#c9e2f1; border:1px solid #7098ab; border-radius:11px}
+.blueprint-box #bpGrid path {stroke:#99bfd3}
+.blueprint-box svg > rect[stroke] {stroke:#477486}
+.blueprint-box .bp-zone rect {fill:#e2f2f7;stroke:#668c98}
+.blueprint-box .bp-zone text {fill:var(--pine);font-size:12.5px}
+.blueprint-box #bp-secret rect {fill:var(--ivory);stroke:var(--brick)}
+.blueprint-box #bp-secret text {fill:var(--brick)}
+.blueprint-box #bp-secret.found rect {fill:var(--pine);stroke:var(--pine);stroke-dasharray:none}
+.blueprint-box #bp-secret.found text {fill:var(--ivory)}
+/* A single student greeting. No teaser text in or over the video. */
+.greeting {
+  position:relative; margin:23px auto 20px; width:min(216px,77%); aspect-ratio:1;
+  background:var(--ice);border-radius:50%; outline:1.5px solid #c38a45;outline-offset:4px;
+}
+.greeting video {display:block;object-fit:cover;width:100%;height:100%;border-radius:50%;overflow:hidden}
+.greeting-control {
+  position:absolute; inset:0;display:grid;place-items:end center;padding:0 0 10%;cursor:pointer;
+  background:transparent;border-radius:50%;width:100%;height:100%;border:0;
+}
+.greeting-control[hidden],.greeting:not(.playing) .pause-mark,.greeting.playing .start-mark {display:none}
+.greeting-control svg {
+  color:var(--ivory);background:#1b3e33dc; border:1px solid var(--ivory);border-radius:50%;
+  box-sizing:content-box;padding:9px;
+}
+.greeting.playing .greeting-control svg {opacity:0}
+.greeting.playing .greeting-control:is(:focus-visible,:hover) svg {opacity:.85}
+.modal .window-content > .postscript {
+  font-size:15px;line-height:1.5;margin:0 auto 5px;max-width:32ch;
+  text-wrap:balance;color:var(--pine)
+}
+.window-content > .story-card {
+  background-color:var(--brick);background-image:var(--snow-print);
+  border:1px solid #b57937;outline:1px solid #e6bb76;outline-offset:-6px;
+}
+.window-content > .story-card h3 {font:normal 24px/1.08 Georgia,serif;color:#fff9ed;margin:5px 0 8px;text-wrap:balance}
+.window-content > .story-card .story-meta {background:var(--ivory);color:var(--ink);line-height:1.4;padding:9px 11px;margin-bottom:6px}
+.window-content > .story-card .sc-tag {color:#fff1d2}
+.modal:has(.story-card) {padding:18px 19px 19px}
+.modal:has(.story-card) .window-date {margin-bottom:7px}
+.modal:has(.story-card) h2 {margin-bottom:9px}
+.modal:has(.story-card) .window-content > p {font-size:14px;line-height:1.39;margin:0 auto 10px}
+.window-content > .story-card {padding:16px;margin:9px 0}
+.modal:has(.window-date) .gift-card {gap:9px;padding:11px;margin-top:10px}
+.modal:has(.window-date) .gift-card p {font-size:13px;line-height:1.32}
+.modal:has(.window-date) .gift-card h4 {margin-bottom:3px;font:600 14px/1.28 'Golos Text',-apple-system,Arial,sans-serif}
+.modal:has(.window-date) .gift-card + :is(.btn-green,.btn-primary) {font-size:14px;line-height:1.25;padding:11px 8px;background:var(--pine);margin-top:6px}
+@media (max-width:359px) {
+  .modal:has(.window-date) .dual-btns {grid-template-columns:1fr}
+  .modal:has(.window-date) .window-date {font-size:10px;letter-spacing:.07em;padding:0 18px}
+  .window-content > .scene-status {font-size:11px}
+  .modal:has(.window-date) .clue-reward {padding:12px 10px;gap:11px}
+  .evidence-stamp {width:38px;outline-offset:-4px}
+  .window-content > .career-card .career-top {display:flex;flex-wrap:wrap}
+  .window-content > .career-card .career-pay {font-size:11.5px}
+  .modal:has(.window-date) .clue-reward h4 {font-size:18px}
+  .modal:has(.window-date) .gift-card h4 {font-size:14px}
+  .window-content > .story-card {padding:18px 13px}
+}
+@media (max-height:650px) {
+  .modal:has(.window-date) {max-height:100%}
+  .window-date::after {margin-top:5px;height:14px}
+  .window-content > h2 {font-size:24px}
+  .greeting {width:min(172px,72%)}
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal:has(.window-date) {animation:none}
+}
+/* Notes, rules and the detective's suitcase use the same paper as the windows. */
+.window-content [hidden] {display:none!important}
+.window-content > .scene-status {justify-content:center;line-height:1.55;margin-bottom:8px}
+.window-content > .scene-status span[id] {text-align:center;letter-spacing:.02em}
+.window-content > .poster-card button.poster-hotspot:not(.found) {background:transparent}
+.window-content > div[id$="-result"]:not(:empty) {margin-top:13px}
+.window-content > div[id$="-result"] > p {font-size:14px;line-height:1.46;margin-bottom:4px}
+.window-content > div[id$="-result"] > p.task-hint {font-size:13px;color:#516455;margin-bottom:0}
+.window-content > div[id$="-result"] > p.poll-note {font-size:14px}
+.window-content .retry {font-size:13px;color:var(--brick);margin:8px 0 0}
+.window-content > .chat-box.max-post {margin-bottom:15px;padding:14px}
+.max-post .post-text {font-size:15px;line-height:1.42;margin:0 0 10px}
+.max-post .post-footer {display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:#803220;font-weight:600}
+.window-content > .chat-box .chat-now {margin-top:15px}
+.window-content .msg-time {font-variant-numeric:tabular-nums}
+.window-content .career-card .career-top {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:4px 6px}
+.window-content .career-card .career-pay {font-size:11.5px}
+.case-cast,.window-content .board-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px auto 16px}
+.case-cast > div,.window-content .board-card {padding:10px 11px;background:var(--ivory);border:1px solid #d5b993;border-radius:12px;font-size:13px;line-height:1.36}
+.case-cast span {display:block;color:#40584d;margin-top:3px}
+.case-cast strong,.window-content .board-top {color:var(--brick);font-weight:600;font-size:15px}
+.window-content .board-card {display:flex;flex-direction:column;align-items:flex-start}
+.window-content .board-badge {font-size:11px;padding:3px 7px;margin-top:6px}
+.window-content .board-card.alibi {background:#f1f5ea;border-color:#acc3ae}
+.window-content .board-card.suspect-hot {background:#fff0df;border-color:#c87954}
+.case-list-title {font:normal 24px/1.1 Georgia,serif;text-align:center;color:var(--brick);margin-top:20px}
+.window-content .clues-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.window-content .clue-item {grid-column:1/-1;align-items:center;gap:12px;background-color:var(--ice);background-image:var(--snow-print);border:1px solid #b1cad0;padding:12px 14px;line-height:1.34;font-size:15px;color:var(--brick)}
+.window-content .clue-item:nth-child(even) .evidence-stamp {transform:rotate(5deg)}
+.window-content .clue-item.locked {grid-column:auto;justify-content:center;color:#5a675e;background:transparent;opacity:1;border:1px dashed #c9b797;font-size:12px}
+.window-content .clue-item.locked strong {font-weight:400}
+.window-content .clue-note-sm {font-size:13px;line-height:1.42;font-weight:400;color:var(--ink);margin-top:3px}
+.case-rules {list-style-position:outside;padding:0 0 0 22px;margin:0 0 11px;line-height:1.45;font-size:15px}
+.case-rules li {padding-left:4px;margin:0 0 10px}
+.case-rules li::marker {color:var(--brick);font-weight:bold}
+.window-content > .sub-channel {background-color:var(--ivory);border:1px solid #d6b98c;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.window-content > .sub-channel.done {background:var(--ice);border-color:#b1cad0}
+.window-content > .sub-channel .sub-ch-btn {min-height:40px;background:var(--pine)}
+@media(max-width:359px) {
+  .window-content > .sub-channel {grid-template-columns:1fr}
+}
+
+@media(max-width:379px) {
+  .window-content .career-card .career-top{grid-template-columns:1fr;justify-items:start}
+}
+@media(max-width:359px) {
+  .case-cast > div,.window-content .board-card {font-size:12px;padding:9px}
+  .window-content .clue-item {padding:11px;gap:10px}
+  .window-content .clue-note-sm {font-size:12px}
+}
+.window-content > .chat-box .msg:not(.me) {position:relative;padding:8px 11px}
+.window-content > .chat-box .msg:not(.me) .msg-name {padding-right:62px}
+.window-content > .chat-box .msg:not(.me) .msg-time {position:absolute;top:8px;right:11px;margin:0}
+.window-content > .chat-box .msg:last-child {margin-bottom:0}
+.window-content > .chat-box .chat-now {margin-top:11px;margin-bottom:8px}
+
+
 </style>
 </head>
 <body>
@@ -527,11 +829,11 @@
       </button>
     </div>
 
-    <div class="user-hello" id="userHello">Дизайн · Реклама · Арт · 17–30 декабря</div>
+    <div class="user-hello" id="userHello">С 17 по 30 декабря</div>
     <h1 class="title-script">Арт-дом</h1>
 
     <p class="subtitle">
-      Каждый день в 00:00 МСК открывается одно окошко сверху вниз: за ставнями спрятаны улика и инсайд. А 30 декабря откроется главная дверь №14 с подарками!
+      Каждый день в 00:00 МСК открывается новое окно. Собирай улики, чтобы 30 декабря раскрыть дело.
     </p>
 
     <div class="counter-frame">Открыто окошек: <span id="openedCount">0</span> из 14</div>
@@ -569,7 +871,7 @@
         </svg>
       </div>
       <p>
-        Дойди до главной двери №14 30 декабря (не больше 1 пропуска) и забери <strong>секретные новогодние подарки</strong> от Арт-факультета и Факультета дизайна и рекламы! Пропустил(а) 2 дня или больше? Позови друга по своей ссылке, и 1 пропуск спишется (без ограничений).
+        Для финала можно пропустить <strong>один день</strong>. Пропусков больше? Каждый новый друг по твоей ссылке спишет один.
       </p>
     </div>
 
@@ -585,10 +887,7 @@
 <div class="sticky-cta-wrap">
   <button class="sticky-cta" id="nextDayBtn" onclick="openNextDay()">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="8" width="18" height="4" rx="1"/>
-      <path d="M12 8v13"/>
-      <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/>
-      <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>
+      <circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/>
     </svg>
     <span id="nextDayText">Открыть окошко 1</span>
   </button>
@@ -617,7 +916,7 @@ function initTelegramApp() {
     if (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) {
       tgUserName = tg.initDataUnsafe.user.first_name;
       const el = document.getElementById('userHello');
-      if (el) el.textContent = `Привет, ${tgUserName} · 17–30 декабря`;
+      if (el) el.textContent = `Привет, ${tgUserName} · с 17 по 30 декабря`;
     }
     if (typeof syncFromTelegramCloud === 'function') syncFromTelegramCloud();
     if (typeof syncWithServer === 'function') syncWithServer();
@@ -700,7 +999,6 @@ const defaultState = {
   alibiCheckedDay9: false,
   bpFoundDay11: false,
   chatAsked: false,
-  circleDeanPlayed: false,
   circleStudentsPlayed: false,
   votedSuspect: null
 };
@@ -775,20 +1073,20 @@ function syncFromTelegramCloud() {
 const state = loadState();
 
 const DAYS = [
-  { id:1, date:'17 дек · чт', openStr:'17 декабря в 00:00 МСК', floor:1, dept:'Арт + Архитектура', title:'Место пропажи', clueIcon:'🧤', clueName:'Перчатка + след матчи', clueNote:'Найдена у пустой рамы: на перчатке след зелёной матчи.', badge:true, pattern:'lines' },
-  { id:2, date:'18 дек · пт', openStr:'18 декабря в 00:00 МСК', floor:1, dept:'Арт + Реклама', title:'Гениально или кринж?', clueIcon:'🔥', clueName:'Архивная бирка', clueNote:'Бирка #14-А. Её явно сняли аккуратно, не на бегу.', badge:true, pattern:'waves' },
-  { id:3, date:'19 дек · сб', openStr:'19 декабря в 00:00 МСК', floor:1, dept:'Дизайн', title:'Глаз-алмаз', clueIcon:'👁', clueName:'Макет постера', clueNote:'На афише выставки кто-то вписал дату: 16.12.', pattern:'curtain' },
-  { id:4, date:'20 дек · вс', openStr:'20 декабря в 00:00 МСК', floor:1, dept:'Дизайн + Арт', title:'Нейросеть или человек?', clueIcon:'🤖', clueName:'Лупа эксперта', clueNote:'Ты умеешь отличать живой арт от генерации.', badge:true, pattern:'pins' },
-  { id:5, date:'21 дек · пн', openStr:'21 декабря в 00:00 МСК', floor:2, dept:'Арт-факультет', title:'Сколько это стоит?', clueIcon:'🔨', clueName:'Молоток аукциона', clueNote:'Мотив пропажи точно не деньги: лот не выставляли на торги.', badge:true, pattern:'zigzag' },
-  { id:6, date:'22 дек · вт', openStr:'22 декабря в 00:00 МСК', floor:2, dept:'Все 5 направлений', title:'Журнал охраны: 21:15', clueIcon:'🪪', clueName:'Пропуск на чердак', clueNote:'Электронный замок на чердак открывали в 21:15 — и на кнопке остался след матчи.', pattern:'dots' },
-  { id:7, date:'23 дек · ср', openStr:'23 декабря в 00:00 МСК', floor:2, dept:'Арт-факультет', title:'Рентген картины', clueIcon:'🩻', clueName:'Рентген-снимок', clueNote:'Под краской скрытая метка: «21:15 · ЧЕРДАК · Д.»', badge:true, pattern:'stars' },
-  { id:8, date:'24 дек · чт', openStr:'24 декабря в 00:00 МСК', floor:2, dept:'Дизайн + Арт', title:'Твой креативный вайб', clueIcon:'✨', clueName:'Постер 2027', clueNote:'Твой стиль сохранён для финальной карточки 9:16.', pattern:'hearts' },
-  { id:9, date:'25 дек · пт', openStr:'25 декабря в 00:00 МСК', floor:2, dept:'Реклама + Медиа', title:'Алиби Макса', clueIcon:'📣', clueName:'Скрин с алиби', clueNote:'Макс готовил пранк из кофейни на 1 этаже в 20:30 — в 21:15 на чердаке был не он!', pattern:'check' },
-  { id:10, date:'26 дек · сб', openStr:'26 декабря в 00:00 МСК', floor:3, dept:'Все направления', title:'Креатив без рисования', clueIcon:'💼', clueName:'Карта профессий', clueNote:'Профессии в арте, дизайне и рекламе, где не нужно рисовать.', badge:true, pattern:'vertical' },
-  { id:11, date:'27 дек · вс', openStr:'27 декабря в 00:00 МСК', floor:3, dept:'Архитектура + Арт', title:'Секрет на чертеже', clueIcon:'📐', clueName:'Чертёж чердака', clueNote:'На плане Льва видна потайная фальш-стена на чердаке (−4 м²)!', pattern:'snow' },
-  { id:12, date:'28 дек · пн', openStr:'28 декабря в 00:00 МСК', floor:3, dept:'Медиа + 4 героя', title:'Слитый чат факультета', clueIcon:'💬', clueName:'Скрин переписки', clueNote:'Диана проговорилась про чердак и 21:15!', badge:true, pattern:'waves' },
-  { id:13, date:'29 дек · вт', openStr:'29 декабря в 00:00 МСК', floor:3, dept:'Декан и студенты', title:'Поздравления факультета', clueIcon:'🎄', clueName:'Ключ от чердака', clueNote:'Поздравления от декана и студентов + подсказка, где лежит ключ от чердака!', badge:true, pattern:'lines' },
-  { id:14, date:'30 дек · ср', openStr:'30 декабря в 00:00 МСК', floor:4, dept:'Финал · Сюрприз', title:'Кто это сделал?', clueIcon:'🎁', clueName:'Секретные подарки', clueNote:'Ты раскрыл(а) дело и открыл(а) подарки!', badge:true, pattern:'attic' }
+  { id:1, date:'17 декабря', openStr:'17 декабря в 00:00 МСК', floor:1, title:'Место пропажи', clueIcon:'🧤', clueName:'Перчатка в блестках', clueNote:'На перчатке у скамейки остались золотые блестки.', badge:true, pattern:'lines' },
+  { id:2, date:'18 декабря', openStr:'18 декабря в 00:00 МСК', floor:1, title:'Гениально или кринж?', clueIcon:'🔥', clueName:'Архивная бирка', clueNote:'Бирку #14-А сняли аккуратно. Следов спешки нет.', badge:true, pattern:'waves' },
+  { id:3, date:'19 декабря', openStr:'19 декабря в 00:00 МСК', floor:1, title:'Глаз-алмаз', clueIcon:'👁', clueName:'Афиша выставки', clueNote:'Дату 16.12 вписали от руки. На бирке #14-А другой шрифт.', pattern:'curtain' },
+  { id:4, date:'20 декабря', openStr:'20 декабря в 00:00 МСК', floor:1, title:'Нейросеть или человек?', clueIcon:'🤖', clueName:'Лупа эксперта', clueNote:'Джейсон Аллен создал картину с помощью Midjourney.', badge:true, pattern:'pins' },
+  { id:5, date:'21 декабря', openStr:'21 декабря в 00:00 МСК', floor:2, title:'Сколько это стоит?', clueIcon:'🔨', clueName:'Молоток аукциона', clueNote:'На торгах картины нет. Похоже, ее спрятали в доме.', badge:true, pattern:'zigzag' },
+  { id:6, date:'22 декабря', openStr:'22 декабря в 00:00 МСК', floor:2, title:'Журнал охраны', clueIcon:'🪪', clueName:'Гостевой чип', clueNote:'В 21:15 на чердак вошли по гостевому чипу.', pattern:'dots' },
+  { id:7, date:'23 декабря', openStr:'23 декабря в 00:00 МСК', floor:2, title:'Рентген картины', clueIcon:'🩻', clueName:'Рентген-снимок', clueNote:'Под краской надпись «21:15 · ЧЕРДАК · Д.»', badge:true, pattern:'stars' },
+  { id:8, date:'24 декабря', openStr:'24 декабря в 00:00 МСК', floor:2, title:'Твой креативный вайб', clueIcon:'✨', clueName:'Постер 2027', clueNote:'Стиль и название проекта появятся на итоговой карточке.', pattern:'hearts' },
+  { id:9, date:'25 декабря', openStr:'25 декабря в 00:00 МСК', floor:2, title:'Алиби Макса', clueIcon:'📣', clueName:'Пост Макса', clueNote:'16 декабря в 21:15 Макс монтировал рилс в кофейне на 1-м этаже.', pattern:'check' },
+  { id:10, date:'26 декабря', openStr:'26 декабря в 00:00 МСК', floor:3, title:'Креатив без рисования', clueIcon:'💼', clueName:'Карта профессий', clueNote:'Четыре творческие профессии для тех, кто не рисует.', badge:true, pattern:'vertical' },
+  { id:11, date:'27 декабря', openStr:'27 декабря в 00:00 МСК', floor:3, title:'Секрет на чертеже', clueIcon:'📐', clueName:'Чертеж чердака', clueNote:'За перегородкой справа скрыты 4 м².', pattern:'snow' },
+  { id:12, date:'28 декабря', openStr:'28 декабря в 00:00 МСК', floor:3, title:'Чат перед выставкой', clueIcon:'💬', clueName:'Скрин переписки', clueNote:'Диана обещала все объяснить на чердаке 30 декабря.', badge:true, pattern:'waves' },
+  { id:13, date:'29 декабря', openStr:'29 декабря в 00:00 МСК', floor:3, title:'Поздравление от студентов', clueIcon:'🗝', clueName:'Ключ от чердака', clueNote:'P.S. Кстати, мы видели, как ключ от чердака положили под елку на 3-м этаже… тсс!', badge:true, pattern:'lines' },
+  { id:14, date:'30 декабря', openStr:'30 декабря в 00:00 МСК', floor:4, title:'Кто это сделал?', clueIcon:'🔍', clueName:'Дело раскрыто', clueNote:'Картина нашлась за перегородкой на чердаке.', badge:true, pattern:'attic' }
 ];
 
 function getEffectiveSkips() {
@@ -872,10 +1170,13 @@ async function toggleNotifications() {
   }
 }
 
+function nextWindowId() {
+  const pending = DAYS.filter(day => !state.opened.has(day.id));
+  return pending.find(day => isWindowUnlockedByDate(day.id))?.id || pending[0]?.id || 14;
+}
+
 function renderHouse() {
-  const nextAvailable = DAYS.find(d => isWindowUnlockedByDate(d.id) && !state.opened.has(d.id))?.id
-    || DAYS.find(d => !state.opened.has(d.id))?.id
-    || 14;
+  const nextAvailable = nextWindowId();
 
   // Coordinates use the original 1024 × 1536 painting. Only shutter interiors cover it.
   const arches = document.getElementById('arches');
@@ -904,10 +1205,8 @@ function renderHouse() {
   const btnText = document.getElementById('nextDayText');
   if (!demoUnlockAll && !isWindowUnlockedByDate(1)) {
     btnText.textContent = 'Старт 17 декабря в 00:00 МСК';
-  } else if (state.opened.size === 14) {
-    btnText.textContent = 'Открыть дверь №14 и забрать подарки';
   } else {
-    btnText.textContent = nextAvailable === 14 ? 'Открыть главную дверь 14' : `Открыть окошко ${nextAvailable}`;
+    btnText.textContent = nextAvailable === 14 ? 'Открыть дверь №14' : `Открыть окошко ${nextAvailable}`;
   }
 
   const toggleBtn = document.getElementById('toggleDemoBtn');
@@ -970,9 +1269,9 @@ async function tryOpenDay(id) {
   if (!isWindowUnlockedByDate(id)) {
     const day = DAYS.find(d => d.id === id);
     showModal(`
-      <div class="modal-kicker">Ещё рано · 00:00 МСК</div>
+      <div class="modal-kicker">Еще рано · 00:00 МСК</div>
       <h2>Окошко №${id} пока закрыто</h2>
-      <p>Это окошко откроется <strong>${day.openStr}</strong>. Предыдущие окошки всегда остаются открытыми, а новые появляются каждый день ровно в полночь по Москве!</p>
+      <p>Оно откроется <strong>${day.openStr}</strong>. Прошлые окна остаются доступными.</p>
       <button class="btn-primary" onclick="closeModal()">Понятно, зайду позже</button>
     `);
     return;
@@ -985,8 +1284,8 @@ async function tryOpenDay(id) {
       showModal(`
         <div class="modal-kicker">Дверь №14 · Спасательный круг</div>
         <h2>Нужно списать пропуски</h2>
-        <p>Чтобы открыть главную дверь 30 декабря, нужно не больше <strong>1 пропуска</strong> (сейчас у тебя <strong>${effSkips}</strong>). Позови <strong>${needFriends}</strong> новых друзей по своей ссылке, и дверь сразу откроется!</p>
-        <button class="btn-primary" onclick="openFriendModal()">🛟 Позвать друга и списать пропуск</button>
+        <p>Пропусков сейчас <strong>${effSkips}</strong>, для финала допустим один. Пригласи друзей по ссылке. Нужно еще <strong>${needFriends}</strong>.</p>
+        <button class="btn-primary" onclick="openFriendModal()">Позвать друга</button>
       `);
       return;
     }
@@ -995,15 +1294,35 @@ async function tryOpenDay(id) {
 }
 
 function openNextDay() {
-  const next = DAYS.find(d => isWindowUnlockedByDate(d.id) && !state.opened.has(d.id))?.id || 1;
-  tryOpenDay(next);
+  tryOpenDay(nextWindowId());
 }
 
 function showModal(html) {
-  document.getElementById('modalBody').innerHTML = `<button class="modal-close" onclick="closeModal()">✕</button>` + html;
+  document.getElementById('studentGreeting')?.pause();
+  const body = document.getElementById('modalBody');
+  body.scrollTop = 0;
+  body.innerHTML = `<button class="modal-close" aria-label="Закрыть" onclick="closeModal()">✕</button>` + html;
+  const date = body.querySelector(':scope > .modal-kicker');
+  if (date) {
+    date.classList.add('window-date');
+    const content = document.createElement('div');
+    content.className = 'window-content';
+    while (date.nextSibling) content.appendChild(date.nextSibling);
+    body.appendChild(content);
+  }
+  body.setAttribute('role','dialog');
+  body.setAttribute('aria-modal','true');
+  body.setAttribute('aria-label',body.querySelector('h2')?.textContent || 'Арт-дом');
   document.getElementById('modalBackdrop').classList.add('open');
 }
-function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
+function closeModal() {
+  document.getElementById('studentGreeting')?.pause();
+  document.getElementById('modalBackdrop').classList.remove('open');
+}
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && document.getElementById('modalBackdrop').classList.contains('open')) closeModal();
+});
 function markDayDone(dayId) {
   state.opened.add(dayId);
   saveState();
@@ -1017,16 +1336,87 @@ function markDayDone(dayId) {
     }).catch(() => {});
   }
 }
-function clueBoxHTML(day) {
-  return `
-    <div class="clue-reward">
-      <div class="clue-reward-icon">${day.clueIcon}</div>
-      <div>
-        <h4>Улика в чемодане: ${day.clueName}</h4>
-        <p>${day.clueNote}</p>
-      </div>
-    </div>
-  `;
+// Line illustrations for the evidence stamps. Each stamp follows the item in DAYS.
+const evidenceDrawings = {
+  1: '<path d="M12 30c-6-4-7-10-10-13-1-3 2-4 4-2l4 4V8a2 2 0 0 1 4 0v7V5a2 2 0 0 1 4 0v10V6a2 2 0 0 1 4 0v10V9a2 2 0 0 1 4 0v13l-2 8Z"/><path d="M11 30h14v4H11z"/><path fill="#d08a21" stroke="none" d="M16 16l1.5 4.5L22 22l-4.5 1.5L16 28l-1.5-4.5L10 22l4.5-1.5zM23 15l.8 2.2L26 18l-2.2.8L23 21l-.8-2.2L20 18l2.2-.8z"/>',
+  2: '<path d="M4 20 18 6l12 1 1 11-15 15Z"/><circle cx="24" cy="13" r="2.2"/><path d="m11 20 6 6m-2-10 6 6M25 12q-1-9 5-10t1 9"/>',
+  3: '<rect x="6" y="3" width="24" height="30" rx="1"/><path d="M10 22v-6a8 8 0 0 1 16 0v6ZM10 26h16m-16 3h10M13 21l5-6 7 6"/><circle cx="22" cy="12" r="1"/>',
+  4: '<circle cx="15" cy="15" r="11"/><path d="M9 15a6 6 0 0 1 6-6m7 15 8 9 3-3-9-8"/>',
+  5: '<path d="m6 11 8-8 12 12-8 8ZM9 8l12 12M12 5l12 12m0 1 9 9-3 3-9-9M4 32h17l-2-4H6Z"/>',
+  6: '<rect x="3" y="9" width="30" height="23" rx="3"/><rect x="14" y="3" width="8" height="9" rx="2" fill="#fff7e8"/><circle cx="12" cy="19" r="3"/><path d="M7 27c0-6 10-6 10 0M22 18h6m-6 5h4"/>',
+  7: '<rect x="4" y="4" width="27" height="28" rx="2"/><path d="M8 25l6-8 6 5 5-8 3 4M9 11h5m5 17h8m-8-24-3 28"/>',
+  8: '<path d="M6 3h17l7 7v23H6ZM23 3v8h7M11 27h14M11 30h8"/><path d="M17 10c1 5 2 6 7 7-5 1-6 2-7 7-1-5-2-6-7-7 5-1 6-2 7-7Z"/>',
+  9: '<rect x="8" y="2" width="20" height="32" rx="4"/><path d="M15 6h6m-5 24h4M18 25c-2-3-6-6-6-10a6 6 0 1 1 12 0c0 4-4 7-6 10Z"/><circle cx="18" cy="15" r="2"/>',
+  10:'<rect x="3" y="10" width="30" height="21" rx="3"/><path d="M12 9V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2M3 16q15 9 30 0"/><rect x="15" y="18" width="6" height="6" rx="1" fill="#fff7e8"/>',
+  11:'<path d="M4 4h27v27H4Zm11 0v13H4m11 0h8M15 22v9m9-14v14M8 8h3m-3 4h3m9-3h6m-6 4h4"/>',
+  12:'<path d="M8 5h20a5 5 0 0 1 5 5v11a5 5 0 0 1-5 5H17l-9 6v-6a5 5 0 0 1-5-5V10a5 5 0 0 1 5-5Z"/><path d="M10 14h16m-16 5h10"/>',
+  13:'<circle cx="24" cy="11" r="8"/><circle cx="26" cy="9" r="2"/><path d="M18 16 3 31l2 2 4-4 3 3 3-3-3-3 3-3 3 3 3-3-3-3 3-3"/>',
+  14:'<path d="M18 3l4 4 6 1 1 6 4 4-4 4-1 6-6 1-4 4-4-4-6-1-1-6-4-4 4-4 1-6 6-1Z"/><path d="m11 18 5 5 9-10" stroke-width="2.6"/>'
+};
+function evidenceStamp(id) {
+  return `<span class="evidence-stamp" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${evidenceDrawings[id] || ''}</svg></span>`;
+}
+
+// Only the suitcase shows the full evidence collection.
+function htmlText(value) {
+  return String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+}
+
+function backHome(label = 'К дому') {
+  return `<button class="btn-green" onclick="closeModal()">${label}</button>`;
+}
+
+function resultHTML(id, message = '') {
+  switch (id) {
+    case 1: {
+      const notify = !state.notifyEnabled
+        ? '<button class="btn-gold" onclick="toggleNotifications(); closeModal()">Напоминать о новых окнах</button>' : '';
+      return '<p>На перчатке золотые блестки. Чьи они?</p>' + notify + backHome();
+    }
+    case 2:
+      return `<p>Пример голосования</p>
+        <div class="poll-bar-wrap">
+          <div class="poll-a" style="width:64%" aria-label="Гениально, 64%">${voteIcon('fire')}64%</div>
+          <div class="poll-b" style="width:36%" aria-label="Ну это кринж, 36%">${voteIcon('skull')}36%</div>
+        </div>
+        <p class="poll-note">Иногда история о том, как продали работу, становится известнее самой работы.</p>${backHome()}`;
+    case 3:
+      return '<p>Дату 16.12 вписали от руки, а на бирке #14-А сменили шрифт.</p>' + backHome();
+    case 4:
+      return `<p>${message}Джейсон Аллен создал картину в Midjourney и доработал в Photoshop.</p>` + backHome();
+    case 5:
+      return `<p>${message}Банан продали за <strong>$6 200 000</strong>. А картины из Арт-дома среди лотов нет.</p>` + backHome();
+    case 6:
+      return `<p>В финальной карточке появится роль <strong>«${htmlText(state.role)}»</strong>.</p>` + backHome();
+    case 7:
+      return backHome();
+    case 8:
+      return `<p>В финале появится проект <strong>«${htmlText(state.exhibitionName)}»</strong> в стиле «${htmlText(state.vibe)}».</p>` + backHome();
+    case 9:
+      return `<p>${message}В первом заголовке сразу понятно, зачем идти на выставку.</p>` + backHome();
+    case 11:
+      return '<p>Нашлось! За перегородкой справа есть тайник площадью 4 м².</p>' + backHome();
+    default:
+      return backHome();
+  }
+}
+
+function showResult(id, message = '') {
+  const result = document.getElementById('d'+id+'-result');
+  if (!result) return;
+  result.innerHTML = resultHTML(id, message);
+  const area = result.closest('.window-content');
+  if (area && result.getBoundingClientRect().bottom > area.getBoundingClientRect().bottom) {
+    area.scrollTop = area.scrollHeight;
+  }
+}
+
+function voteIcon(kind) {
+  const shape = kind === 'fire'
+    ? '<path d="M13 1C14 8 4 9 5 16a8 8 0 0 0 16-2q0-4-4-7c1 3-1 5-2 5 1-4-1-8-2-11Z"/><path d="M13 13c-1 3-4 4-3 7 1 3 6 2 6-1s-2-4-3-6" fill="#ffdc8d"/>'
+    : '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M7.5 17C4.5 17 3 14 3 11c0-5.3 4-9 9-9s9 3.7 9 9c0 3-1.5 6-4.5 6l-.6 4.5H8.1Z"/><circle cx="8.5" cy="11.5" r="2.3"/><circle cx="15.5" cy="11.5" r="2.3"/><path d="m12 14-1.5 3h3Z"/><path d="M11 19v2m2-2v2" stroke="currentColor" stroke-width="1.3"/>';
+  return `<svg class="poll-icon ${kind}" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">${shape}</svg>`;
 }
 
 // Silent background check so already-subscribed users never see the gate,
@@ -1076,11 +1466,11 @@ let pendingDayAfterSub = null;
 function openSubModal(forcePreview = false, nextDayId = null) {
   pendingDayAfterSub = nextDayId;
   const unsubscribed = state.wasSubscribedOnce && (!state.subDesign || !state.subArt);
-  const kicker = unsubscribed ? 'Вообще-то мы всё видим))' : 'Ключи от Арт-дома';
-  const heading = unsubscribed ? 'Опа, а кто это тут отписался? 👀' : 'Забери ключи от Арт-дома';
+  const kicker = 'Ключи от Арт-дома';
+  const heading = unsubscribed ? 'Продолжим расследование?' : 'Открой следующее окно';
   const lead = unsubscribed
-    ? 'Вообще-то мы всё видим)) Без подписки на оба канала ставни больше не открываются. Вернись обратно, и мы сделаем вид, что ничего не было 😉'
-    : 'Чтобы идти дальше по расследованию и забрать <strong>секретные новогодние подарки</strong> 30 декабря, подпишись на 2 канала, где идёт дело:';
+    ? 'Верни подписку на оба канала, чтобы открыть остальные окна.'
+    : 'Для доступа со второго окна подпишись на оба канала.';
 
   showModal(`
     <div class="modal-kicker">${kicker}</div>
@@ -1104,7 +1494,7 @@ function openSubModal(forcePreview = false, nextDayId = null) {
     </div>
 
     <div id="subError" style="color:#9C1F24;font-size:12.5px;font-weight:700;margin-top:6px;display:none"></div>
-    <button class="btn-green" onclick="verifyBothSubs()">${unsubscribed ? '✓ Я вернулся(лась), проверить' : '✓ Я уже подписан(а), проверить'}</button>
+    <button class="btn-green" onclick="verifyBothSubs()">Проверить подписки</button>
   `);
 }
 
@@ -1147,14 +1537,14 @@ async function verifyBothSubs() {
         if (e2) {
           e2.style.display = 'block';
           e2.style.color = '#9C1F24';
-          e2.textContent = `Пока не вижу подписку на: ${missing.join(' и ')}. Подпишись и нажми «Проверить» ещё раз!`;
+          e2.textContent = `Пока не вижу подписку на: ${missing.join(' и ')}. Подпишись и нажми «Проверить» еще раз!`;
         }
         return;
       }
     } catch (e) {
       errEl.style.display = 'block';
       errEl.style.color = '#9C1F24';
-      errEl.textContent = 'Не удалось проверить подписку, попробуй ещё раз через пару секунд.';
+      errEl.textContent = 'Не удалось проверить подписку, попробуй еще раз через пару секунд.';
       return;
     }
   } else {
@@ -1183,44 +1573,25 @@ function openDay(id) {
 
   // DAY 1: Hidden objects
   if (id === 1) {
-    const count = state.foundItemsDay1.size;
+    const count = state.opened.has(1) ? 3 : state.foundItemsDay1.size;
     showModal(`
-      <div class="modal-kicker">Окно 1 · ${day.date}</div>
+      <div class="modal-kicker window-date">Окно 1 · ${day.date}</div>
       <h2>Место пропажи</h2>
-      <p>Ночью с чердака пропал шедевр. <strong>Тапни на 3 улики</strong> в комнате: перчатку, записку за рамой и обрывок чертежа.</p>
-      <div class="scene-status"><span>Тапни по предметам</span><span id="d1-counter">Найдено: ${count} из 3</span></div>
-      <div class="scene-box">
-        <svg viewBox="0 0 360 220" width="100%" style="display:block">
-          <rect width="360" height="162" fill="#3B2124"/>
-          <rect y="162" width="360" height="58" fill="#251416"/>
-          <polygon points="20,0 110,0 155,162 45,162" fill="rgba(255,236,184,0.08)"/>
-          <rect x="128" y="28" width="104" height="84" fill="#291517" stroke="#ECC676" stroke-width="6" rx="2"/>
-          <rect x="136" y="36" width="88" height="68" fill="none" stroke="#B68E45" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <text x="180" y="74" fill="#ECC676" font-size="11" text-anchor="middle" opacity="0.55" font-family="Nunito" font-weight="700">ПУСТО</text>
-          <line x1="278" y1="68" x2="255" y2="188" stroke="#6E4A36" stroke-width="5"/>
-          <line x1="282" y1="68" x2="308" y2="188" stroke="#6E4A36" stroke-width="5"/>
-          <line x1="258" y1="142" x2="306" y2="142" stroke="#8C6248" stroke-width="5"/>
-          <rect x="28" y="138" width="84" height="10" rx="2" fill="#5A392C"/>
-          <rect x="38" y="148" width="7" height="28" fill="#462B21"/>
-          <rect x="96" y="148" width="7" height="28" fill="#462B21"/>
-          <g class="hotspot ${state.foundItemsDay1.has('note')?'found':''}" id="hs-note" onclick="findDay1('note')">
-            <rect x="215" y="96" width="24" height="18" rx="2" fill="#FCF8F0" stroke="#ECC676" stroke-width="1.2" transform="rotate(14 227 105)"/>
-            <line x1="219" y1="103" x2="233" y2="105" stroke="#9C1F24" stroke-width="1.3"/>
-            <line x1="218" y1="108" x2="231" y2="110" stroke="#9C1F24" stroke-width="1.3"/>
-          </g>
-          <g class="hotspot ${state.foundItemsDay1.has('glove')?'found':''}" id="hs-glove" onclick="findDay1('glove')">
-            <ellipse cx="78" cy="184" rx="18" ry="9" fill="#F4EDE2" transform="rotate(-12 78 184)"/>
-            <circle cx="91" cy="179" r="4" fill="#F4EDE2"/>
-            <circle cx="84" cy="184" r="3.5" fill="#4C9A63"/>
-          </g>
-          <g class="hotspot ${state.foundItemsDay1.has('ticket')?'found':''}" id="hs-ticket" onclick="findDay1('ticket')">
-            <rect x="268" y="180" width="26" height="16" rx="2" fill="#2A628F" stroke="#FCF8F0" stroke-width="1.2" transform="rotate(-8 281 188)"/>
-            <line x1="272" y1="186" x2="290" y2="186" stroke="#fff" stroke-width="1"/>
-            <line x1="272" y1="191" x2="285" y2="191" stroke="#fff" stroke-width="1"/>
-          </g>
-        </svg>
+      <p id="d1-task" ${count === 3 ? 'hidden' : ''}>Из рамы исчезла картина. <strong>Нажми на перчатку, записку и обрывок чертежа.</strong></p>
+      <div class="scene-status" aria-live="polite"><span id="d1-counter">${count === 3 ? 'Все 3 улики найдены' : `Найдено: ${count} из 3`}</span></div>
+      <div class="scene-box" role="group" aria-label="Зал с пустой рамой">
+        <img src="exhibit-01.webp" alt="В галерее пустая рама, слева скамейка, справа мольберт" width="1080" height="720" draggable="false">
+        <span class="empty-frame" aria-hidden="true">ПУСТО</span>
+        ${[
+          ['note','Записка за рамой'],
+          ['glove','Перчатка у скамейки'],
+          ['ticket','Обрывок чертежа под мольбертом']
+        ].map(([key,title]) => {
+          const found = count === 3 || state.foundItemsDay1.has(key);
+          return `<button type="button" class="hotspot${found?' found':''}" id="hs-${key}" onclick="findDay1('${key}')" aria-label="${title}" aria-pressed="${found}"></button>`;
+        }).join('')}
       </div>
-      <div id="d1-result">${count === 3 ? clueBoxHTML(day) + '<button class="btn-green" onclick="closeModal()">Круто, идём дальше</button>' : '<p style="font-size:12.5px;opacity:.72;text-align:center">Подсказка: проверь край рамы, пол у скамейки (перчатка с зелёным пятном от матчи) и синий обрывок чертежа под мольбертом.</p>'}</div>
+      <div id="d1-result" aria-live="polite">${count === 3 ? resultHTML(1) : '<p class="task-hint">Проверь угол рамы, пол у скамейки и под мольбертом.</p>'}</div>
     `);
     return;
   }
@@ -1228,14 +1599,15 @@ function openDay(id) {
   // DAY 2: Genius or Cringe
   if (id === 2) {
     showModal(`
-      <div class="modal-kicker">Окно 2 · ${day.date}</div>
+      <div class="modal-kicker window-date">Окно 2 · ${day.date}</div>
       <h2>Гениально или кринж?</h2>
-      <p>Художник продал на аукционе <strong>«невидимую скульптуру»</strong> (пустой квадрат на полу) за <strong>$18 300</strong>. Оцени ход:</p>
+      <img class="exhibit gallery" width="800" height="400" src="exhibit-02.webp" alt="Пустой квадрат на полу галереи">
+      <p>На аукционе за <strong>«Невидимую скульптуру»</strong> отдали $18 300. Это пустой квадрат на полу. Как тебе идея?</p>
       <div class="dual-btns">
-        <button class="dual-btn" onclick="voteCringe('genius')">🔥 Гениально</button>
-        <button class="dual-btn" onclick="voteCringe('cringe')">💀 Ну это кринж</button>
+        <button class="dual-btn" aria-pressed="false" onclick="voteCringe('genius')">${voteIcon('fire')}Гениально</button>
+        <button class="dual-btn" aria-pressed="false" onclick="voteCringe('cringe')">${voteIcon('skull')}Ну это кринж</button>
       </div>
-      <div id="d2-result">${state.opened.has(2) ? clueBoxHTML(day) : ''}</div>
+      <div id="d2-result" aria-live="polite">${state.opened.has(2) ? resultHTML(2) : ''}</div>
     `);
     return;
   }
@@ -1243,41 +1615,42 @@ function openDay(id) {
   // DAY 4: AI or Human
   if (id === 4) {
     showModal(`
-      <div class="modal-kicker">Окно 4 · ${day.date}</div>
+      <div class="modal-kicker window-date">Окно 4 · ${day.date}</div>
       <h2>Нейросеть или человек?</h2>
-      <p>Эта картина взяла 1-е место на арт-конкурсе в США и вызвала скандал. <strong>Как думаешь, кто автор?</strong></p>
+      <img class="exhibit painting" width="960" height="640" src="exhibit-04.webp" alt="Картина «Théâtre D’opéra Spatial»">
+      <p>«Театр пространственной оперы» занял первое место на конкурсе в США. <strong>Как создали картину?</strong></p>
       <div class="dual-btns">
-        <button class="dual-btn" onclick="answerAI(true)">🤖 Midjourney (ИИ)</button>
-        <button class="dual-btn" onclick="answerAI(false)">🎨 Художник руками</button>
+        <button class="dual-btn" onclick="answerAI(true)">В Midjourney</button>
+        <button class="dual-btn" onclick="answerAI(false)">Нарисовали вручную</button>
       </div>
-      <div id="d4-result">${state.opened.has(4) ? clueBoxHTML(day) : ''}</div>
+      <div id="d4-result" aria-live="polite">${state.opened.has(4) ? resultHTML(4) : ''}</div>
     `);
     return;
   }
 
   // DAY 3: Interactive Poster Clues
   if (id === 3) {
-    const c3 = state.foundItemsDay3.size;
+    const c3 = state.opened.has(3) ? 2 : state.foundItemsDay3.size;
     showModal(`
-      <div class="modal-kicker">Окно 3 · ${day.date}</div>
-      <h2>Глаз-алмаз: афиша с уликой</h2>
-      <p>Кто-то правил афишу ночью. <strong>Тапни на 2 странные детали</strong> на макете:</p>
-      <div class="scene-status"><span>Осмотри афишу</span><span id="d3-counter">Найдено: ${c3} из 2</span></div>
+      <div class="modal-kicker window-date">Окно 3 · ${day.date}</div>
+      <h2>Глаз-алмаз</h2>
+      <p id="d3-task" ${c3 === 2 ? 'hidden' : ''}>Кто-то изменил афишу. <strong>Нажми на две странные детали.</strong></p>
+      <div class="scene-status" aria-live="polite"><span id="d3-counter">${c3 === 2 ? 'Обе зацепки найдены' : `Найдено: ${c3} из 2`}</span></div>
       <div class="poster-card">
         <div style="font-size:10px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin-bottom:6px">Арт-дом · Зимняя выставка</div>
         <div style="font-family:Georgia,serif;font-size:24px;font-style:italic;margin-bottom:8px">Тайный шедевр 2027</div>
-        <div style="font-size:12px;opacity:.85;margin-bottom:10px">Открытие для всех студентов факультета:</div>
+        <div style="font-size:12px;opacity:.85;margin-bottom:10px">Открытие выставки</div>
         <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;align-items:center">
-          <span class="poster-hotspot ${state.foundItemsDay3.has('date')?'found':''}" id="p3-date" onclick="findDay3('date')" style="font-family:ui-monospace,monospace;font-size:14px;font-weight:800;color:#FFE082">
+          <button type="button" class="poster-hotspot ${c3 === 2 || state.foundItemsDay3.has('date')?'found':''}" id="p3-date" onclick="findDay3('date')" style="font-family:ui-monospace,monospace;font-size:14px;font-weight:800">
             ✏️ 16.12 · 21:00
-          </span>
-          <span class="poster-hotspot ${state.foundItemsDay3.has('tag')?'found':''}" id="p3-tag" onclick="findDay3('tag')" style="font-family:Comic Sans MS,cursive;font-size:11px;color:#F8BBD0">
+          </button>
+          <button type="button" class="poster-hotspot ${c3 === 2 || state.foundItemsDay3.has('tag')?'found':''}" id="p3-tag" onclick="findDay3('tag')" style="font-family:Comic Sans MS,cursive;font-size:12px">
             🏷 Лот #14-А
-          </span>
+          </button>
         </div>
-        <div style="font-size:10.5px;opacity:.6;margin-top:10px">Главный зал · вход по приглашениям</div>
+        <div style="font-size:11px;opacity:.91;margin-top:10px">Главный зал · вход по приглашениям</div>
       </div>
-      <div id="d3-result">${c3 === 2 ? '<p style="font-size:12.5px"><strong>Обе зацепки найдены!</strong> Кто-то вручную вписал дату 16.12 (за день до старта) и налепил архивную бирку #14-А чужим шрифтом. Запомни правило чистого дизайна: 1–2 шрифта и воздух.</p>' + clueBoxHTML(day) + '<button class="btn-green" onclick="closeModal()">Забрать макет в чемодан</button>' : '<p style="font-size:12.5px;opacity:.72;text-align:center">Подсказка: проверь переправленную дату и странный тег чужим шрифтом на афише 👆</p>'}</div>
+      <div id="d3-result" aria-live="polite">${c3 === 2 ? resultHTML(3) : '<p class="task-hint">Присмотрись к дате и шрифту на бирке.</p>'}</div>
     `);
     return;
   }
@@ -1285,13 +1658,14 @@ function openDay(id) {
   // DAY 5: Auction + Motive Check
   if (id === 5) {
     showModal(`
-      <div class="modal-kicker">Окно 5 · ${day.date}</div>
-      <h2>Зачем украли шедевр?</h2>
-      <p>На торгах Sotheby's нашей картины нет — значит, украли не ради денег. Кстати, угадай: <strong>за сколько там продали банан на скотче?</strong></p>
+      <div class="modal-kicker window-date">Окно 5 · ${day.date}</div>
+      <h2>Сколько это стоит?</h2>
+      <img class="exhibit" width="800" height="400" src="exhibit-05.webp" alt="Банан, приклеенный к стене полосой скотча">
+      <p>В каталоге Sotheby's нашей картины нет. Зато есть банан на скотче. <strong>За сколько его продали?</strong></p>
       <button class="opt-btn" onclick="answerAuction(this, false)">А) $180 000</button>
       <button class="opt-btn" onclick="answerAuction(this, false)">Б) $1 400 000</button>
       <button class="opt-btn" onclick="answerAuction(this, true)">В) $6 200 000</button>
-      <div id="d5-result">${state.opened.has(5) ? clueBoxHTML(day) : ''}</div>
+      <div id="d5-result" aria-live="polite">${state.opened.has(5) ? resultHTML(5) : ''}</div>
     `);
     return;
   }
@@ -1300,34 +1674,34 @@ function openDay(id) {
   if (id === 6) {
     const logOk = state.logSolvedDay6;
     showModal(`
-      <div class="modal-kicker">Окно 6 · ${day.date}</div>
-      <h2>Журнал охраны: кто был в 21:15?</h2>
+      <div class="modal-kicker window-date">Окно 6 · ${day.date}</div>
+      <h2>Журнал охраны</h2>
       ${!logOk ? `
-        <p><strong>Шаг 1 из 2.</strong> Тапни на подозрительную запись в логе турникета за 16 декабря:</p>
+        <p><strong>Шаг 1 из 2.</strong> Найди в журнале за 16 декабря запись о входе на чердак.</p>
         <div class="log-table">
           <button class="log-row" onclick="pickLogRow(this, false)">
-            <span><strong>20:00</strong> · Лев (Архитектура)</span><span>Сдал ключ охране</span>
+            <span><strong>20:00</strong> · Лев</span><span>Сдал ключ охране</span>
           </button>
           <button class="log-row" onclick="pickLogRow(this, false)">
-            <span><strong>20:42</strong> · Макс (Реклама)</span><span>Вышел в кофейню</span>
+            <span><strong>20:42</strong> · Макс</span><span>Ушел в кофейню</span>
           </button>
           <button class="log-row" onclick="pickLogRow(this, false)">
-            <span><strong>21:00</strong> · Соня (Дизайн)</span><span>Закрыла кабинет</span>
+            <span><strong>21:00</strong> · Соня</span><span>Закрыла кабинет</span>
           </button>
           <button class="log-row" onclick="pickLogRow(this, true)">
-            <span><strong>21:15</strong> · Гостевой чип → Чердак</span><span>🍵 Зелёный след!</span>
+            <span><strong>21:15</strong> · Гостевой чип</span><span>Вход на чердак</span>
           </button>
         </div>
       ` : `
-        <p style="color:var(--green-dark);font-weight:700">✅ Улика найдена: на чердак зашли в 21:15 со следом матчи!</p>
-        <p><strong>Шаг 2 из 2.</strong> Выбери своё направление для финальной карточки 9:16:</p>
-        <button class="opt-btn" onclick="pickRole('Арт-куратор')">🖼 Арт: выставки и таланты</button>
-        <button class="opt-btn" onclick="pickRole('Дизайнер')">🎨 Дизайн: визуал и стиль</button>
-        <button class="opt-btn" onclick="pickRole('Креатор рекламы')">⚡ Реклама: вирусные кампании</button>
-        <button class="opt-btn" onclick="pickRole('Медиа-продюсер')">🎬 Медиа: шоу и рилсы</button>
-        <button class="opt-btn" onclick="pickRole('Архитектор пространств')">📐 Архитектура: крутые пространства</button>
+        <p>В <strong>21:15</strong> на чердак вошли по гостевому чипу.</p>
+        <p><strong>Шаг 2 из 2.</strong> Выбери роль для финальной карточки.</p>
+        <button class="opt-btn" onclick="pickRole('Арт-куратор')">Собрать выставку</button>
+        <button class="opt-btn" onclick="pickRole('Дизайнер')">Создать фирменный стиль</button>
+        <button class="opt-btn" onclick="pickRole('Креатор рекламы')">Придумать рекламу</button>
+        <button class="opt-btn" onclick="pickRole('Медиа-продюсер')">Снять шоу</button>
+        <button class="opt-btn" onclick="pickRole('Архитектор пространств')">Спроектировать пространство</button>
       `}
-      <div id="d6-result">${state.opened.has(6) ? `<p><strong>Твоя роль:</strong> ${state.role}</p>` + clueBoxHTML(day) : ''}</div>
+      <div id="d6-result" aria-live="polite">${state.opened.has(6) ? resultHTML(6) : ''}</div>
     `);
     return;
   }
@@ -1335,18 +1709,18 @@ function openDay(id) {
   // DAY 7: X-Ray
   if (id === 7) {
     showModal(`
-      <div class="modal-kicker">Окно 7 · ${day.date}</div>
+      <div class="modal-kicker window-date">Окно 7 · ${day.date}</div>
       <h2>Рентген картины</h2>
-      <p><strong>Потри пальцем по тёмному холсту</strong> — под краской спрятана улика!</p>
+      <p id="d7-task" ${state.xrayDone ? 'hidden' : ''}>Под слоем краски спрятана подсказка.</p>
       <div class="xray-wrap">
         <div class="xray-under">
           <div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-bottom:6px">Скрытый слой · Рентген</div>
           <div class="xray-code">21:15 · ЧЕРДАК · Д.</div>
-          <div style="font-size:12.5px;margin-top:6px;opacity:.92">«Не паникуйте, всё под контролем»</div>
+          <div style="font-size:12.5px;margin-top:6px;opacity:.92">«Не паникуйте, все под контролем»</div>
         </div>
         <canvas class="xray-canvas" id="xrayCanvas"></canvas>
       </div>
-      <div id="d7-result">${state.xrayDone ? clueBoxHTML(day) + '<button class="btn-green" onclick="closeModal()">Забрать снимок</button>' : '<p style="font-size:12.5px;opacity:.72;text-align:center">Проведи по тёмному холсту выше 👆</p>'}</div>
+      <div id="d7-result" aria-live="polite">${state.xrayDone ? resultHTML(7) : ''}</div>
     `);
     setTimeout(() => initXray(day), 40);
     return;
@@ -1361,9 +1735,9 @@ function openDay(id) {
       { name:'Тихая классика', sub:'музеи, свет, эстетика' }
     ];
     showModal(`
-      <div class="modal-kicker">Окно 8 · ${day.date}</div>
+      <div class="modal-kicker window-date">Окно 8 · ${day.date}</div>
       <h2>Твой креативный вайб</h2>
-      <p><strong>1. Выбери стиль</strong> и <strong>2. Впиши название проекта</strong> — для финальной карточки 9:16:</p>
+      <p>Выбери стиль и впиши название проекта для финальной карточки.</p>
       <div class="vibe-grid">
         ${vibes.map(v => `
           <button class="vibe-tile ${state.vibe===v.name?'picked':''}" onclick="pickVibe('${v.name}', this)">
@@ -1372,9 +1746,9 @@ function openDay(id) {
           </button>
         `).join('')}
       </div>
-      <input class="text-input" id="exhInput" placeholder="Название твоего проекта…" value="${state.exhibitionName}">
-      <button class="btn-primary" onclick="saveVibe()">Сохранить для постера</button>
-      <div id="d8-result">${state.opened.has(8) ? clueBoxHTML(day) : ''}</div>
+      <input class="text-input" id="exhInput" aria-label="Название твоего проекта" placeholder="Название твоего проекта…" value="${htmlText(state.exhibitionName)}">
+      <button class="btn-primary" onclick="saveVibe()">Сохранить</button>
+      <div id="d8-result" aria-live="polite">${state.opened.has(8) ? resultHTML(8) : ''}</div>
     `);
     return;
   }
@@ -1383,57 +1757,56 @@ function openDay(id) {
   if (id === 10) {
     markDayDone(10);
     showModal(`
-      <div class="modal-kicker">Окно 10 · ${day.date}</div>
+      <div class="modal-kicker window-date">Окно 10 · ${day.date}</div>
       <h2>Креатив без рисования</h2>
-      <p>4 профессии на факультете, где не нужен мольберт:</p>
+      <p>В этих четырех профессиях можно обойтись без мольберта.</p>
       <div class="career-card">
-        <div class="career-top"><strong>🖼 Арт-менеджер</strong><span class="career-pay">120–240 тыс. ₽</span></div>
+        <div class="career-top"><strong>🖼 Арт-менеджер</strong><span class="career-pay">от 120 до 240 тыс. ₽</span></div>
         <p>Делает выставки и продвигает художников.</p>
       </div>
       <div class="career-card">
-        <div class="career-top"><strong>🎬 Арт-директор</strong><span class="career-pay">150–300 тыс. ₽</span></div>
-        <p>Придумывает визуал клипов и съёмок.</p>
+        <div class="career-top"><strong>🎬 Арт-директор</strong><span class="career-pay">от 150 до 300 тыс. ₽</span></div>
+        <p>Придумывает визуал клипов и съемок.</p>
       </div>
       <div class="career-card">
-        <div class="career-top"><strong>⚡ Креативный продюсер</strong><span class="career-pay">130–250 тыс. ₽</span></div>
+        <div class="career-top"><strong>⚡ Креативный продюсер</strong><span class="career-pay">от 130 до 250 тыс. ₽</span></div>
         <p>Запускает вирусные спецпроекты в медиа.</p>
       </div>
       <div class="career-card">
-        <div class="career-top"><strong>🎨 UX/UI и ИИ-дизайнер</strong><span class="career-pay">110–220 тыс. ₽</span></div>
+        <div class="career-top"><strong>🎨 UX/UI и ИИ-дизайнер</strong><span class="career-pay">от 110 до 220 тыс. ₽</span></div>
         <p>Делает интерфейсы и постеры в Figma и ИИ.</p>
       </div>
-      ${clueBoxHTML(day)}
-      <button class="btn-green" onclick="closeModal()">Забрать в чемодан</button>
+      ${backHome()}
     `);
     return;
   }
 
-  // DAY 9: Max's Alibi + Viral Launch
+  // Day 9: use the post's time and location, then select an event headline.
   if (id === 9) {
     const alibiOk = state.alibiCheckedDay9;
     showModal(`
-      <div class="modal-kicker">Окно 9 · ${day.date}</div>
+      <div class="modal-kicker window-date">Окно 9 · ${day.date}</div>
       <h2>Алиби Макса</h2>
-      <p>Посмотри на время и геометку черновика Макса:</p>
-      <div class="chat-box" style="background:#232026">
-        <div class="chat-head">📱 Черновик поста · Автор: @max_reklama</div>
-        <div style="font-size:13px;line-height:1.45;margin-bottom:8px">«Ребята, завтра взорвём охваты! Готовлю пранк к открытию…»</div>
-        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--gold)">
-          <span>🕒 Сохранено: 16.12 в 20:30</span>
-          <span>📍 Гео: Кофейня, 1 этаж</span>
+      <p>На чердак вошли в 21:15. Сверь время и геометку в посте Макса.</p>
+      <div class="chat-box max-post">
+        <div class="chat-head">@max_reklama</div>
+        <div class="post-text">Монтирую рилс к завтрашней выставке. Кто со мной за кофе?</div>
+        <div class="post-footer">
+          <span>16.12 в 21:15</span>
+          <span>Кофейня, 1 этаж</span>
         </div>
       </div>
       ${!alibiOk ? `
-        <p style="font-weight:800;margin-bottom:6px">Шаг 1 · Какой вывод из этой улики?</p>
-        <button class="opt-btn" onclick="checkAlibiDay9(true)">✅ У Макса алиби — он был на 1 этаже, на чердаке его опередили</button>
-        <button class="opt-btn" onclick="checkAlibiDay9(false)">🚨 Это точно Макс унёс картину</button>
-        <div id="d9-alibi-msg"></div>
+        <p><strong>Шаг 1 из 2.</strong> Что это значит?</p>
+        <button class="opt-btn" onclick="checkAlibiDay9(true)">У Макса алиби. Он был в кофейне</button>
+        <button class="opt-btn" onclick="checkAlibiDay9(false)">Это Макс унес картину</button>
+        <div id="d9-alibi-msg" aria-live="polite"></div>
       ` : `
-        <p style="font-size:12.5px;color:var(--green-dark);font-weight:700">✅ Алиби подтверждено! В 21:15 Макс сидел с кофе на 1 этаже.</p>
-        <p style="font-weight:800;margin-bottom:6px">Шаг 2 · Помоги Максу выбрать заголовок с лучшим охватом:</p>
-        <button class="opt-btn" onclick="answerSimple(9, this, true)">«С чердака пропал главный экспонат года, помоги найти» 🔥</button>
+        <p><strong>Алиби подтверждено.</strong> В 21:15 Макс был на первом этаже.</p>
+        <p><strong>Шаг 2 из 2.</strong> Какой заголовок для афиши соберет больше кликов?</p>
+        <button class="opt-btn" onclick="answerSimple(9, this, true)">«Выставка, где можно потрогать экспонаты»</button>
         <button class="opt-btn" onclick="answerSimple(9, this, false)">«Приглашаем посетить ежегодное культурное мероприятие»</button>
-        <div id="simple-res-9">${state.opened.has(9) ? clueBoxHTML(day) : ''}</div>
+        <div id="d9-result" aria-live="polite">${state.opened.has(9) ? resultHTML(9) : ''}</div>
       `}
     `);
     return;
@@ -1443,9 +1816,9 @@ function openDay(id) {
   if (id === 11) {
     const bpOk = state.bpFoundDay11;
     showModal(`
-      <div class="modal-kicker">Окно 11 · ${day.date}</div>
+      <div class="modal-kicker window-date">Окно 11 · ${day.date}</div>
       <h2>Секрет на чертеже</h2>
-      <p>На плане чердака не хватает 4 м². <strong>Тапни по потайной зоне на чертеже:</strong></p>
+      <p id="d11-task" ${bpOk ? 'hidden' : ''}>На плане чердака не хватает 4 м². <strong>Нажми на тайник.</strong></p>
       <div class="blueprint-box">
         <svg viewBox="0 0 360 200" width="100%" style="display:block">
           <defs>
@@ -1474,7 +1847,7 @@ function openDay(id) {
           </g>
         </svg>
       </div>
-      <div id="d11-result">${bpOk ? '<p style="font-size:12.5px"><strong>Бинго!</strong> За фальш-стеной справа пустуют ровно 4 м² — именно туда спрятали картину до 30 декабря!</p>' + clueBoxHTML(day) + '<button class="btn-green" onclick="closeModal()">Забрать чертёж в чемодан</button>' : '<p style="font-size:12.5px;opacity:.72;text-align:center">Тапни по подозрительной зоне на синем чертеже 👆</p>'}</div>
+      <div id="d11-result" aria-live="polite">${bpOk ? resultHTML(11) : ''}</div>
     `);
     return;
   }
@@ -1482,104 +1855,92 @@ function openDay(id) {
   // DAY 12: Leaked Chat with 4 faculty suspects
   if (id === 12) {
     showModal(`
-      <div class="modal-kicker">Окно 12 · ${day.date}</div>
-      <h2>Слитый чат факультета</h2>
-      <p>Прочти переписку за 16 декабря и <strong>нажми кнопку внизу, чтобы поймать вруна:</strong></p>
+      <div class="modal-kicker window-date">Окно 12 · ${day.date}</div>
+      <h2>Чат перед выставкой</h2>
+      ${!state.chatAsked ? '<p>Кто из четверых что-то скрывает?</p>' : ''}
       <div class="chat-box">
-        <div class="chat-head">🔒 Чат коллабы · Дизайн × Реклама × Арт (4)</div>
+        <div class="chat-head">Арт-дом · 16 декабря</div>
         <div class="msg">
-          <div class="msg-name">⚡ Макс (Реклама)</div>
-          Клянусь, это не мой пранк! Хотя охваты уже огненные 🔥
-          <div class="msg-time">20:42</div>
+          <div class="msg-name">Макс</div>
+          Я в 21:15 в кофейне рилс монтировал. У меня пост с геометкой есть!
+          <div class="msg-time">21:19</div>
         </div>
         <div class="msg">
-          <div class="msg-name">🎨 Соня (Дизайн)</div>
-          Я до 21:00 правила шрифты в макете, на чердак даже не поднималась.
-          <div class="msg-time">20:48</div>
-        </div>
-        <div class="msg">
-          <div class="msg-name">📐 Лев (Архитектура)</div>
-          Ключи от чердака сдал охране в 20:00, но чертёж перегородки кто-то брал со стола…
-          <div class="msg-time">20:55</div>
-        </div>
-        <div class="msg">
-          <div class="msg-name">🍵 Диана (Арт-факультет)</div>
-          Ребят, я вообще внизу подписывала приглашения, на чердаке меня не было!
+          <div class="msg-name">Соня</div>
+          Я до девяти правила афишу, потом закрыла кабинет и ушла.
           <div class="msg-time">21:20</div>
         </div>
+        <div class="msg">
+          <div class="msg-name">Лев</div>
+          Я сдал ключ в 20:00. А вот чертеж перегородки с моего стола пропал…
+          <div class="msg-time">21:22</div>
+        </div>
+        <div class="msg">
+          <div class="msg-name">Диана</div>
+          Я внизу подписывала приглашения. На чердак не ходила!
+          <div class="msg-time">21:23</div>
+        </div>
         ${state.chatAsked ? `
+          <div class="chat-head chat-now">28 декабря</div>
           <div class="msg me">
-            А чей тогда след от зелёной матчи у рамы и подпись «21:15 · Д.» на рентгене? 👀
+            Диана, а золотые блестки на перчатке? И подпись «21:15 · ЧЕРДАК · Д.» под краской?
             <div class="msg-time">только что</div>
           </div>
           <div class="msg">
-            <div class="msg-name">🍵 Диана (Арт-факультет)</div>
-            …ладно, не пали меня до 30 декабря!! Поднимайся на чердак, всё объясню 😅
+            <div class="msg-name">Диана</div>
+            Ладно, не пали меня до 30 декабря! На чердаке все объясню 😅
             <div class="msg-time">только что</div>
           </div>
         ` : ''}
       </div>
-      ${!state.chatAsked ? `<button class="btn-primary" onclick="askChat()">💬 Спросить про 21:15 и след от матчи</button>` : clueBoxHTML(day) + '<button class="btn-green" onclick="closeModal()">Попалась! Идём дальше</button>'}
+      ${!state.chatAsked ? `<button class="btn-primary" onclick="askChat()">Спросить про 21:15 и блестки</button>` : backHome()}
     `);
     return;
   }
 
-  // DAY 13: Dean Tatiana Vyacheslavovna + Students New Year video circles!
+  // Day 13. The clue is printed below the greeting, never part of the recording.
   if (id === 13) {
-    const deanDone = state.circleDeanPlayed;
-    const studDone = state.circleStudentsPlayed;
-    const anyDone = deanDone || studDone;
     showModal(`
-      <div class="modal-kicker">Окно 13 · 29 декабря</div>
-      <h2>Новогодние кружочки</h2>
-      <p><strong>Нажми на оба кружочка</strong> — там поздравления от декана и студентов и подсказка, где ключ:</p>
-      <div class="circles-row">
-        <div class="circle-tile ${deanDone?'played':''}" onclick="playCircleDay13('dean')">
-          <div class="dean-circle">
-            <div class="dean-play">${deanDone ? '✓' : '▶'}</div>
-            <strong style="font-size:12.5px">Декан</strong>
-            <span style="font-size:10.5px;opacity:.88;margin-top:2px">Татьяна Вячеславовна</span>
-          </div>
-        </div>
-        <div class="circle-tile ${studDone?'played':''}" onclick="playCircleDay13('students')">
-          <div class="dean-circle" style="background:linear-gradient(145deg, #9C1F24 0%, #265947 100%)">
-            <div class="dean-play">${studDone ? '✓' : '▶'}</div>
-            <strong style="font-size:12.5px">Студенты</strong>
-            <span style="font-size:10.5px;opacity:.88;margin-top:2px">Дизайн, реклама, арт</span>
-          </div>
-        </div>
+      <div class="modal-kicker window-date">Окно 13 · 29 декабря</div>
+      <h2>${day.title}</h2>
+      <div class="greeting">
+        <video id="studentGreeting" playsinline preload="none" aria-label="Поздравление от студентов" poster="students-13.webp"></video>
+        <button type="button" class="greeting-control" aria-label="Смотреть поздравление" hidden>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path class="start-mark" d="M7 4.5a1 1 0 0 1 1.53-.85l12 7.5a1 1 0 0 1 0 1.7l-12 7.5A1 1 0 0 1 7 19.5z"/>
+            <path class="pause-mark" d="M6 4h4v16H6zM14 4h4v16h-4z"/>
+          </svg>
+        </button>
       </div>
-      <div id="d13-preview">
-        ${deanDone ? `<div class="circle-msg-box"><strong>🎓 Татьяна Вячеславовна (превью кружочка):</strong><br>«Ребята, с наступающим! Пусть 2027-й принесёт смелые проекты, горящие глаза и ни одного творческого кризиса. Завтра открываем чердак!» <span style="font-size:11px;opacity:.65">(перед запуском здесь будет реальное видео)</span></div>` : ''}
-        ${studDone ? `<div class="circle-msg-box"><strong>🎉 Студенты факультета (превью кружочка):</strong><br>«С Новым годом! Желаем крутых кейсов и лёгких дедлайнов! P.S. Кстати, мы видели, как ключ от чердака положили под ёлку на 3-м этаже… тсс!» <span style="font-size:11px;opacity:.65">(перед запуском здесь будет реальное видео)</span></div>` : ''}
-      </div>
-      ${anyDone ? clueBoxHTML(day) + '<button class="btn-green" onclick="closeModal()">Забрать ключ от чердака 🗝</button>' : '<p style="font-size:12.5px;opacity:.72;text-align:center">Нажми на любой кружочек выше, чтобы посмотреть поздравление и найти ключ 👆</p>'}
+      <p class="postscript">${day.clueNote}</p>
+      <button class="btn-green" onclick="collectAtticKey()">Забрать ключ от чердака</button>
     `);
+    setupGreeting();
     return;
   }
 
-  // DAY 14: Final Vote + 9:16 Card + 2 FREE COURSES!
+  // DAY 14: Final Vote + Card + 2 FREE COURSES!
   if (id === 14) {
     if (!state.votedSuspect) {
       showModal(`
-        <div class="modal-kicker">Чердак · Окно 14 · 30 декабря</div>
+        <div class="modal-kicker window-date">Чердак · Окно 14 · 30 декабря</div>
         <h2>Кто спрятал шедевр?</h2>
-        <p>Финальное голосование! Выбери, кто из четверых устроил пропажу на чердаке:</p>
+        <p>Вспомни улики и выбери одного из четверых.</p>
         <button class="suspect-card" onclick="castVote('Диана')">
-          <div class="suspect-ava" style="background:#E6F2EC">🍵</div>
-          <div class="suspect-info"><strong>Диана · Арт-факультет</strong><span>Вечно с матчей, знает все тайники дома</span></div>
+          <div class="suspect-ava">✨</div>
+          <div class="suspect-info"><strong>Диана</strong><span>Украшает приглашения золотыми блестками</span></div>
         </button>
         <button class="suspect-card" onclick="castVote('Макс')">
-          <div class="suspect-ava" style="background:#FFF1E0">⚡</div>
-          <div class="suspect-info"><strong>Макс · Реклама</strong><span>Охотится за хайпом и вирусными пранками</span></div>
+          <div class="suspect-ava">⚡</div>
+          <div class="suspect-info"><strong>Макс</strong><span>Снимает рилсы к выставке</span></div>
         </button>
         <button class="suspect-card" onclick="castVote('Соня')">
-          <div class="suspect-ava" style="background:#FBE8EE">🎨</div>
-          <div class="suspect-info"><strong>Соня · Дизайн</strong><span>Перфекционистка, правит всё до ночи</span></div>
+          <div class="suspect-ava">🎨</div>
+          <div class="suspect-info"><strong>Соня</strong><span>Правила афишу до девяти</span></div>
         </button>
         <button class="suspect-card" onclick="castVote('Лев')">
-          <div class="suspect-ava" style="background:#E8F0F8">📐</div>
-          <div class="suspect-info"><strong>Лев · Архитектура</strong><span>У него чертёж потайных комнат чердака</span></div>
+          <div class="suspect-ava">📐</div>
+          <div class="suspect-info"><strong>Лев</strong><span>Чертил план чердака</span></div>
         </button>
       `);
       return;
@@ -1587,26 +1948,24 @@ function openDay(id) {
 
     markDayDone(14);
     showModal(`
-      <div class="modal-kicker">Чердак · Дело раскрыто!</div>
+      <div class="modal-kicker window-date">Чердак · Дело раскрыто!</div>
       <h2>Это была Диана!</h2>
-      <p>${state.votedSuspect === 'Диана' ? 'В яблочко, настоящий детектив!' : 'Почти! На самом деле это была Диана с Арт-факультета.'} Она спрятала экспонат за перегородкой на чердаке, чтобы к Новому году собрать тех, кто реально умеет <strong>видеть детали</strong>.</p>
+      <p>${state.votedSuspect === 'Диана' ? 'Верно! ' : ''}Ее выдали золотые блестки и подпись «Д.». Диана спрятала картину за перегородкой ради новогоднего квеста.</p>
 
       <div class="story-card">
-        <div class="sc-tag">Дизайн · Реклама · Арт · 2026</div>
+        <div class="sc-tag">Арт-дом · Декабрь 2026</div>
         <h3>Дело Арт-дома раскрыто</h3>
         <div class="story-meta">
-          ${tgUserName ? `<div>👤 <strong>Детектив:</strong> ${tgUserName}</div>` : ''}
-          <div>🪪 <strong>Направление:</strong> ${state.role}</div>
-          <div>✨ <strong>Вайб 2027:</strong> ${state.vibe}</div>
-          <div>📖 <strong>Проект:</strong> «${state.exhibitionName}»</div>
+          ${tgUserName ? `<div>👤 <strong>Детектив:</strong> ${htmlText(tgUserName)}</div>` : ''}
+          <div>🪪 <strong>Направление:</strong> ${htmlText(state.role)}</div>
+          <div>✨ <strong>Вайб 2027:</strong> ${htmlText(state.vibe)}</div>
+          <div>📖 <strong>Проект:</strong> «${htmlText(state.exhibitionName)}»</div>
           <div>💼 <strong>Улик собрано:</strong> ${state.opened.size} из 14</div>
         </div>
         <div style="font-size:11px;opacity:.85">@synergy_design · @synergyartfaculty</div>
       </div>
 
-      <button class="btn-gold" onclick="downloadStoryCard()">⬇️ Скачать карточку 9:16 для сторис</button>
-
-      <div class="clue-reward" style="background:linear-gradient(135deg,#9C1F24,#6F1218);border:1.5px solid #ECC676">
+      <div class="clue-reward gift-card">
         <div class="clue-reward-icon">🖼</div>
         <div>
           <h4>Подарок №1 · Арт-факультет</h4>
@@ -1615,7 +1974,7 @@ function openDay(id) {
       </div>
       <button class="btn-green" onclick="openExternal('https://t.me/synergyartfaculty')">🎁 Забрать «Как понимать искусство»</button>
 
-      <div class="clue-reward" style="background:linear-gradient(135deg,#265947,#1A4032);border:1.5px solid #ECC676">
+      <div class="clue-reward gift-card">
         <div class="clue-reward-icon">✨</div>
         <div>
           <h4>Подарок №2 · Дизайн и реклама</h4>
@@ -1631,47 +1990,38 @@ function openDay(id) {
 }
 
 function findDay1(item) {
+  if (state.opened.has(1) || state.foundItemsDay1.has(item)) return;
   haptic('light');
   state.foundItemsDay1.add(item);
   saveState();
   const el = document.getElementById('hs-'+item);
+  if (el) el.setAttribute('aria-pressed','true');
   if (el) el.classList.add('found');
   const count = state.foundItemsDay1.size;
   const counter = document.getElementById('d1-counter');
-  if (counter) counter.textContent = `Найдено: ${count} из 3`;
+  if (counter) counter.textContent = count === 3 ? 'Все 3 улики найдены' : `Найдено: ${count} из 3`;
   if (count === 3) {
     markDayDone(1);
-    const notifyOffer = !state.notifyEnabled
-      ? '<button class="btn-gold" onclick="toggleNotifications(); closeModal()">🔔 Напоминать о новых окошках</button>'
-      : '';
-    document.getElementById('d1-result').innerHTML = clueBoxHTML(DAYS[0]) + notifyOffer + '<button class="btn-green" onclick="closeModal()">Круто, идём дальше</button>';
+    document.getElementById('d1-task').hidden = true;
+    showResult(1);
   }
 }
 
 function voteCringe(choice) {
   markDayDone(2);
-  document.getElementById('d2-result').innerHTML = `
-    <p style="margin-top:8px">Вот как проголосовали другие участники:</p>
-    <div class="poll-bar-wrap">
-      <div class="poll-a" style="width:64%">🔥 64%</div>
-      <div class="poll-b" style="width:36%">💀 36%</div>
-    </div>
-    <p style="font-size:12.5px">Спойлер: в современном арте и рекламе часто покупают не вещь, а историю, которую потом обсуждает весь интернет.</p>
-    ${clueBoxHTML(DAYS[1])}
-    <button class="btn-green" onclick="closeModal()">Забрать улику</button>
-  `;
+  document.querySelectorAll('#modalBody .dual-btn').forEach((el,i) => {
+    el.setAttribute('aria-pressed',String((choice === 'genius') === (i === 0)));
+  });
+  showResult(2);
 }
 
 function answerAI(isRight) {
   markDayDone(4);
-  document.getElementById('d4-result').innerHTML = `
-    <p style="margin-top:10px">${isRight ? '<strong>Точно!</strong>' : '<strong>Неожиданно, но это был ИИ!</strong>'} Джейсон Аллен сгенерил её в Midjourney, потратил ~80 часов на промпты и доработку в Photoshop и выиграл 1-е место.</p>
-    ${clueBoxHTML(DAYS[3])}
-    <button class="btn-green" onclick="closeModal()">Дальше</button>
-  `;
+  showResult(4, isRight ? '<strong>Верно!</strong> ' : '<strong>С помощью ИИ.</strong> ');
 }
 
 function findDay3(item) {
+  if (state.opened.has(3) || state.foundItemsDay3.has(item)) return;
   haptic('light');
   state.foundItemsDay3.add(item);
   saveState();
@@ -1679,14 +2029,11 @@ function findDay3(item) {
   if (el) el.classList.add('found');
   const count = state.foundItemsDay3.size;
   const counter = document.getElementById('d3-counter');
-  if (counter) counter.textContent = `Найдено: ${count} из 2`;
+  if (counter) counter.textContent = count === 2 ? 'Обе зацепки найдены' : `Найдено: ${count} из 2`;
   if (count === 2) {
     markDayDone(3);
-    const day = DAYS.find(d => d.id === 3);
-    document.getElementById('d3-result').innerHTML =
-      '<p style="font-size:12.5px"><strong>Обе зацепки найдены!</strong> Кто-то вручную вписал дату 16.12 (за день до старта) и налепил архивную бирку #14-А чужим шрифтом. Запомни правило чистого дизайна: 1–2 шрифта и воздух.</p>' +
-      clueBoxHTML(day) +
-      '<button class="btn-green" onclick="closeModal()">Забрать макет в чемодан</button>';
+    document.getElementById('d3-task').hidden = true;
+    showResult(3);
   }
 }
 
@@ -1706,7 +2053,10 @@ function checkAlibiDay9(isRight) {
   haptic(isRight ? 'medium' : 'light');
   if (!isRight) {
     const msg = document.getElementById('d9-alibi-msg');
-    if (msg) msg.innerHTML = '<p style="font-size:12.5px;color:#9C1F24;margin-top:6px">Не сходится: в 20:30 он был в кофейне на 1 этаже, а на чердак зашли в 21:15 со следом матчи. Попробуй другой вариант!</p>';
+    if (msg) {
+      msg.innerHTML = '<p class="retry">Не сходится. В 21:15 Макс был в кофейне, а на чердак вошли по гостевому чипу. Попробуй еще раз.</p>';
+      msg.scrollIntoView({block: 'nearest'});
+    }
     return;
   }
   state.alibiCheckedDay9 = true;
@@ -1720,42 +2070,64 @@ function pickBlueprintZone(el, isSecret) {
   el.classList.add('found');
   state.bpFoundDay11 = true;
   markDayDone(11);
-  const day = DAYS.find(d => d.id === 11);
-  const res = document.getElementById('d11-result');
-  if (res) {
-    res.innerHTML =
-      '<p style="font-size:12.5px"><strong>Бинго!</strong> За фальш-стеной справа пустуют ровно 4 м² — именно туда спрятали картину до 30 декабря!</p>' +
-      clueBoxHTML(day) +
-      '<button class="btn-green" onclick="closeModal()">Забрать чертёж в чемодан</button>';
-  }
+  document.getElementById('d11-task').hidden = true;
+  showResult(11);
 }
 
-function playCircleDay13(who) {
-  haptic('medium');
-  if (who === 'dean') state.circleDeanPlayed = true;
-  if (who === 'students') state.circleStudentsPlayed = true;
-  markDayDone(13);
-  openDay(13);
+// Set this to the approved video file when the students supply it.
+// The poster and the written clue work without a recording.
+const STUDENT_GREETING_SRC = '';
+
+function setupGreeting(source = STUDENT_GREETING_SRC) {
+  const film = document.getElementById('studentGreeting');
+  if (!film || !source) return;
+  const control = film.nextElementSibling;
+  const cover = film.parentElement;
+  const setPlaying = (playing) => {
+    cover.classList.toggle('playing', playing);
+    control.setAttribute('aria-label', playing ? 'Приостановить поздравление' : film.ended ? 'Посмотреть еще раз' : 'Смотреть поздравление');
+  };
+  film.addEventListener('playing', () => {
+    setPlaying(true);
+    if (!state.circleStudentsPlayed) {
+      state.circleStudentsPlayed = true;
+      if (!state.opened.has(13)) markDayDone(13);
+      else saveState();
+    }
+  });
+  film.addEventListener('pause', () => setPlaying(false));
+  film.addEventListener('ended', () => setPlaying(false));
+  film.addEventListener('error', () => {
+    control.hidden = true;
+    setPlaying(false);
+    film.removeAttribute('src');
+    film.load();
+  }, {once:true});
+  film.src = source;
+  control.hidden = false;
+  control.onclick = () => {
+    if (!film.paused) { film.pause(); return; }
+    if (film.ended) film.currentTime = 0;
+    film.play().catch(() => setPlaying(false));
+  };
+}
+
+function collectAtticKey() {
+  if (!state.opened.has(13)) markDayDone(13);
+  closeModal();
 }
 
 function answerAuction(btn, isRight) {
+  document.querySelectorAll('#modalBody .opt-btn').forEach(el => el.classList.remove('correct','wrong'));
   btn.classList.add(isRight ? 'correct' : 'wrong');
   markDayDone(5);
-  document.getElementById('d5-result').innerHTML = `
-    <p style="margin-top:10px"><strong>Правильный ответ: $6 200 000!</strong> Его купил Джастин Сан и съел банан прямо на пресс-конференции. А наш экспонат на торгах не появлялся — значит, его спрятали внутри Арт-дома, а не украли ради денег!</p>
-    ${clueBoxHTML(DAYS[4])}
-    <button class="btn-green" onclick="closeModal()">Забрать вывод в чемодан</button>
-  `;
+  showResult(5, isRight ? '<strong>Верно!</strong> ' : '<strong>Еще дороже!</strong> ');
 }
 
 function pickRole(role) {
   state.role = role;
   markDayDone(6);
-  document.getElementById('d6-result').innerHTML = `
-    <p style="margin-top:10px">Записали! Твоё направление: <strong>${role}</strong>. Оно появится на твоей карточке 9:16!</p>
-    ${clueBoxHTML(DAYS[5])}
-    <button class="btn-green" onclick="closeModal()">Класс, идём дальше</button>
-  `;
+  showResult(6);
 }
 
 function pickVibe(name, btn) {
@@ -1769,17 +2141,15 @@ function saveVibe() {
   const val = document.getElementById('exhInput').value.trim();
   if (val) state.exhibitionName = val;
   markDayDone(8);
-  document.getElementById('d8-result').innerHTML = `
-    <p style="margin-top:8px">Готово! Вайб <strong>«${state.vibe}»</strong> и проект <strong>«${state.exhibitionName}»</strong> сохранены для финала.</p>
-    ${clueBoxHTML(DAYS[7])}
-    <button class="btn-green" onclick="closeModal()">Супер</button>
-  `;
+  showResult(8);
 }
 
 function askChat() {
   state.chatAsked = true;
   markDayDone(12);
   openDay(12);
+  const thread = document.querySelector('#modalBody .window-content');
+  if (thread) thread.scrollTop = thread.scrollHeight;
 }
 
 function castVote(name) {
@@ -1790,97 +2160,59 @@ function castVote(name) {
 }
 
 function answerSimple(dayId, btn, isOk) {
-  btn.classList.add(isOk ? 'correct' : 'selected');
+  document.querySelectorAll('#modalBody .opt-btn').forEach(el => el.classList.remove('correct','wrong'));
+  btn.classList.add(isOk ? 'correct' : 'wrong');
   markDayDone(dayId);
-  const day = DAYS.find(d => d.id === dayId);
-  document.getElementById('simple-res-'+dayId).innerHTML = clueBoxHTML(day) + '<button class="btn-green" onclick="closeModal()">Забрать улику</button>';
+  showResult(dayId, isOk ? '<strong>Верно!</strong> ' : '<strong>Во втором мало деталей.</strong> ');
 }
 
 function shareWithFriend() {
   haptic('light');
-  const shareText = encodeURIComponent('Залетай в Арт-дом! Расследуем пропажу шедевра за 14 дней, а в финале 30 декабря ждут секретные подарки от факультетов 🎄');
+  const shareText = encodeURIComponent('Из Арт-дома пропала картина. Поможешь ее найти? Каждый день до 30 декабря открываем новое окно с уликой.');
   const shareUrl = encodeURIComponent(state.refLink || 'https://t.me/advent_design_art_bot?startapp');
   openExternal(`https://t.me/share/url?url=${shareUrl}&text=${shareText}`);
-}
-
-function downloadStoryCard() {
-  haptic('medium');
-  const c = document.createElement('canvas');
-  c.width = 1080; c.height = 1920;
-  const ctx = c.getContext('2d');
-
-  const g = ctx.createLinearGradient(0, 0, 1080, 1920);
-  g.addColorStop(0, '#9C1F24'); g.addColorStop(0.55, '#6E1217'); g.addColorStop(1, '#1E4D3B');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920);
-
-  ctx.strokeStyle = '#ECC676'; ctx.lineWidth = 6;
-  ctx.strokeRect(72, 160, 936, 1580);
-
-  ctx.fillStyle = 'rgba(255,255,255,0.45)';
-  for (let i = 0; i < 40; i++) {
-    ctx.beginPath();
-    ctx.arc(100 + Math.random()*880, 200 + Math.random()*1500, 3 + Math.random()*5, 0, Math.PI*2);
-    ctx.fill();
-  }
-
-  ctx.textAlign = 'center';
-  ctx.fillStyle = '#ECC676'; ctx.font = '700 32px Nunito, sans-serif';
-  ctx.fillText('ДИЗАЙН · РЕКЛАМА · АРТ · 2026', 540, 300);
-
-  ctx.fillStyle = '#FFFFFF'; ctx.font = 'italic 700 120px Georgia, serif';
-  ctx.fillText('Арт-дом', 540, 460);
-
-  ctx.font = '700 44px Nunito, sans-serif'; ctx.fillStyle = '#FCF8F0';
-  ctx.fillText('ДЕЛО РАСКРЫТО', 540, 560);
-
-  ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fillRect(140, 680, 800, 540);
-  ctx.strokeStyle = 'rgba(236,198,118,0.6)'; ctx.lineWidth = 3; ctx.strokeRect(140, 680, 800, 540);
-
-  ctx.textAlign = 'left';
-  ctx.fillStyle = '#ECC676'; ctx.font = '700 32px Nunito, sans-serif';
-  ctx.fillText('ТВОЁ НАПРАВЛЕНИЕ', 200, 770);
-  ctx.fillStyle = '#FFFFFF'; ctx.font = '800 44px Nunito, sans-serif';
-  ctx.fillText(state.role, 200, 830);
-
-  ctx.fillStyle = '#ECC676'; ctx.font = '700 32px Nunito, sans-serif';
-  ctx.fillText('КРЕАТИВНЫЙ ВАЙБ 2027', 200, 935);
-  ctx.fillStyle = '#FFFFFF'; ctx.font = '800 44px Nunito, sans-serif';
-  ctx.fillText(state.vibe, 200, 995);
-
-  ctx.fillStyle = '#ECC676'; ctx.font = '700 32px Nunito, sans-serif';
-  ctx.fillText('ТВОЙ ПРОЕКТ', 200, 1100);
-  ctx.fillStyle = '#FFFFFF'; ctx.font = '800 42px Nunito, sans-serif';
-  ctx.fillText(`«${state.exhibitionName}»`, 200, 1160);
-
-  ctx.textAlign = 'center';
-  ctx.fillStyle = '#FCF8F0'; ctx.font = '700 36px Nunito, sans-serif';
-  ctx.fillText(`Собрано улик: ${state.opened.size} из 14`, 540, 1360);
-
-  ctx.fillStyle = '#ECC676'; ctx.font = '700 30px Nunito, sans-serif';
-  ctx.fillText('@synergy_design · @synergyartfaculty', 540, 1620);
-
-  const link = document.createElement('a');
-  link.download = 'art-dom-2026-story.png';
-  link.href = c.toDataURL('image/png');
-  link.click();
 }
 
 function initXray(day) {
   const canvas = document.getElementById('xrayCanvas');
   if (!canvas) return;
-  const rect = canvas.parentElement.getBoundingClientRect();
-  canvas.width = rect.width; canvas.height = rect.height;
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const scale = Math.min(window.devicePixelRatio || 1, 3);
+  canvas.width = Math.round(w * scale);
+  canvas.height = Math.round(h * scale);
   const ctx = canvas.getContext('2d');
+  ctx.scale(scale, scale);
 
-  const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-  grad.addColorStop(0, '#4C2427'); grad.addColorStop(0.5, '#2E1618'); grad.addColorStop(1, '#1E4135');
-  ctx.fillStyle = grad; ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.strokeStyle = 'rgba(236,198,118,0.55)'; ctx.lineWidth = 3;
-  ctx.strokeRect(14, 14, canvas.width - 28, canvas.height - 28);
-  ctx.fillStyle = 'rgba(252,248,240,0.9)'; ctx.font = '700 14px Nunito, sans-serif'; ctx.textAlign = 'center';
-  ctx.fillText('ПОТРИ ХОЛСТ ПАЛЬЦЕМ', canvas.width/2, canvas.height/2 - 6);
-  ctx.font = '600 12px Nunito, sans-serif'; ctx.fillStyle = 'rgba(236,198,118,0.9)';
-  ctx.fillText('чтобы включить рентген', canvas.width/2, canvas.height/2 + 16);
+  // The dark paint is scratchable over the entire surface, including the lettering.
+  ctx.fillStyle = '#204738';
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = '#d7aa69';
+  ctx.lineWidth = 1.3;
+  ctx.strokeRect(10, 10, w - 20, h - 20);
+  ctx.strokeStyle = '#d7aa695e';
+  ctx.strokeRect(14, 14, w - 28, h - 28);
+  const star = (x,y,r) => {
+    ctx.beginPath();
+    for(let i=0;i<16;i++){
+      const len = i%2 ? r*.18 : (i%4 ? r*.69 : r);
+      const a=i*Math.PI/8;
+      ctx.lineTo(x + Math.cos(a)*len, y + Math.sin(a)*len);
+    }
+    ctx.closePath();ctx.fill();
+  };
+  ctx.fillStyle='#ffdc96';
+  star(w/2,h*.243,14);
+  star(w*.29,h*.31,5);star(w*.74,h*.275,5);
+  star(w*.33,h*.77,4);star(w*.66,h*.72,6);
+  ctx.textAlign='center';
+  ctx.fillStyle = '#fffaee';
+  ctx.font = 'normal '+Math.min(22,w/14)+'px Georgia, serif';
+  ctx.fillText('Потри холст пальцем', w/2,h/2-3);
+  ctx.font = '500 13px "Golos Text", Arial, sans-serif';
+  ctx.fillStyle = '#d8eaf3';
+  ctx.fillText('чтобы включить рентген',w/2,h/2+21);
+  canvas.parentElement.classList.add('painted');
+  if (state.xrayDone) canvas.parentElement.classList.add('revealed');
 
   let drawing = false, strokes = 0;
   function scratch(e) {
@@ -1893,9 +2225,10 @@ function initXray(day) {
     strokes++;
     if (strokes > 18 && !state.xrayDone) {
       state.xrayDone = true;
+      canvas.parentElement.classList.add('revealed');
       markDayDone(7);
-      const res = document.getElementById('d7-result');
-      if (res) res.innerHTML = clueBoxHTML(day) + '<button class="btn-green" onclick="closeModal()">Забрать снимок</button>';
+      document.getElementById('d7-task').hidden = true;
+      showResult(7);
     }
   }
   canvas.addEventListener('mousedown', e => { drawing = true; scratch(e); });
@@ -1909,37 +2242,39 @@ function initXray(day) {
 function openRulesModal() {
   haptic('light');
   showModal(`
-    <div class="modal-kicker">Арт-дом · 17–30 декабря</div>
+    <div class="modal-kicker">С 17 по 30 декабря</div>
     <h2>Правила игры</h2>
-    <p>1. Каждый день в <strong>00:00 МСК</strong> открывается 1 новое окошко сверху вниз (доступ к предыдущим сохраняется), а 30 декабря откроется главная дверь №14.</p>
-    <p>2. Для входа нужна подписка на два канала: <strong>@synergy_design</strong> и <strong>@synergyartfaculty</strong>.</p>
-    <p>3. Чтобы открыть главную дверь 30 декабря и забрать <strong>секретные новогодние подарки</strong> от двух факультетов, можно пропустить не больше <strong>1 дня</strong>.</p>
-    <p>4. Пропустил(а) 2 дня или больше? Позови друга по своей ссылке, и 1 пропуск спишется (количество друзей не ограничено!).</p>
-    <button class="btn-primary" onclick="closeModal()">Понятно, погнали!</button>
+    <ol class="case-rules">
+      <li>В <strong>00:00 МСК</strong> открывается новое окно. К прошлым можно вернуться.</li>
+      <li>Со второго окна нужна подписка на <strong>@synergy_design</strong> и <strong>@synergyartfaculty</strong>.</li>
+      <li>Для финала <strong>30 декабря</strong> можно пропустить один день.</li>
+      <li>Пропусков больше? Каждый новый друг по твоей ссылке списывает один пропуск.</li>
+    </ol>
+    <button class="btn-primary" onclick="closeModal()">К дому</button>
   `);
 }
 
 function openSuspectsBio() {
   haptic('light');
   showModal(`
-    <div class="modal-kicker">Подозреваемые · 4 направления</div>
+    <div class="modal-kicker">Подозреваемые</div>
     <h2>Кто был в доме?</h2>
-    <p>Перед Новым годом с чердака пропал главный экспонат коллаборации. Ключи были только у четверых:</p>
+    <p>Накануне выставки в Арт-доме остались четверо.</p>
     <div class="suspect-card" style="cursor:default">
-      <div class="suspect-ava" style="background:#E6F2EC">🍵</div>
-      <div class="suspect-info"><strong>Диана · Арт-факультет</strong><span>Вечно с зелёной матчей, знает все сплетни арт-тусовки и каждый угол в доме.</span></div>
+      <div class="suspect-ava">✨</div>
+          <div class="suspect-info"><strong>Диана</strong><span>Украшает приглашения золотыми блестками</span></div>
     </div>
     <div class="suspect-card" style="cursor:default">
-      <div class="suspect-ava" style="background:#FFF1E0">⚡</div>
-      <div class="suspect-info"><strong>Макс · Реклама</strong><span>Генератор хайпа и пранков, вечно придумывает вирусные поводы.</span></div>
+      <div class="suspect-ava">⚡</div>
+          <div class="suspect-info"><strong>Макс</strong><span>Снимает рилсы к выставке</span></div>
     </div>
     <div class="suspect-card" style="cursor:default">
-      <div class="suspect-ava" style="background:#FBE8EE">🎨</div>
-      <div class="suspect-info"><strong>Соня · Дизайн</strong><span>Перфекционистка, замечает кривой пиксель за километр.</span></div>
+      <div class="suspect-ava">🎨</div>
+          <div class="suspect-info"><strong>Соня</strong><span>Правила афишу до девяти</span></div>
     </div>
     <div class="suspect-card" style="cursor:default">
-      <div class="suspect-ava" style="background:#E8F0F8">📐</div>
-      <div class="suspect-info"><strong>Лев · Архитектура</strong><span>Единственный, у кого есть чертёж потайных комнат на чердаке.</span></div>
+      <div class="suspect-ava">📐</div>
+          <div class="suspect-info"><strong>Лев</strong><span>Чертил план чердака</span></div>
     </div>
     <button class="btn-green" onclick="closeModal()">Закрыть досье</button>
   `);
@@ -1954,44 +2289,43 @@ function openCluesModal() {
   const has12 = state.opened.has(12);
 
   const dianaFacts = [
-    has1 ? '🍵 След матчи у рамы' : null,
-    has7 ? '🩻 Метка «21:15 · Д.»' : null,
-    has12 ? '💬 Призналась в чате' : null
+    has1 ? 'Блестки на перчатке' : null,
+    has7 ? 'Подпись «Д.»' : null,
+    has12 ? 'Проговорилась в чате' : null
   ].filter(Boolean);
 
   showModal(`
-    <div class="modal-kicker">Чемодан детектива</div>
-    <h2>Доска расследования (${state.opened.size}/14)</h2>
-    <p>По мере открытия окон собираются зацепки по четырём подозреваемым:</p>
+    <div class="modal-kicker">Чемодан детектива · ${state.opened.size} из 14</div>
+    <h2>Доска расследования</h2>
     <div class="board-grid">
       <div class="board-card ${dianaFacts.length ? 'suspect-hot' : ''}">
-        <div class="board-top"><span>🍵</span><span>Диана · Арт</span></div>
-        <div>${dianaFacts.length ? dianaFacts.join('<br>') : 'Пока без прямых улик'}</div>
+        <div class="board-top">✨ Диана</div>
+        <div>${dianaFacts.length ? dianaFacts.join('<br>') : 'Украшала приглашения'}</div>
         <span class="board-badge ${dianaFacts.length ? 'warn' : 'wait'}">${dianaFacts.length ? 'Улик: ' + dianaFacts.length : 'Под вопросом'}</span>
       </div>
       <div class="board-card ${has9 ? 'alibi' : ''}">
-        <div class="board-top"><span>⚡</span><span>Макс · Реклама</span></div>
-        <div>${has9 ? 'В 20:30 был в кофейне на 1 этаже' : 'Любит вирусные пранки'}</div>
-        <span class="board-badge ${has9 ? 'ok' : 'wait'}">${has9 ? '✅ Алиби' : 'Под вопросом'}</span>
+        <div class="board-top">⚡ Макс</div>
+        <div>${has9 ? 'В 21:15 был в кофейне на 1-м этаже' : 'Снимал рилс к выставке'}</div>
+        <span class="board-badge ${has9 ? 'ok' : 'wait'}">${has9 ? 'Есть алиби' : 'Под вопросом'}</span>
       </div>
       <div class="board-card ${has6 ? 'alibi' : ''}">
-        <div class="board-top"><span>🎨</span><span>Соня · Дизайн</span></div>
-        <div>${has6 ? 'Закрыла кабинет в 21:00' : 'Правила макеты допоздна'}</div>
-        <span class="board-badge ${has6 ? 'ok' : 'wait'}">${has6 ? '✅ Ушла в 21:00' : 'Под вопросом'}</span>
+        <div class="board-top">🎨 Соня</div>
+        <div>${has6 ? 'В 21:00 закрыла кабинет' : 'Правила афишу'}</div>
+        <span class="board-badge ${has6 ? 'ok' : 'wait'}">${has6 ? 'Ушла' : 'Под вопросом'}</span>
       </div>
       <div class="board-card ${has6 ? 'alibi' : ''}">
-        <div class="board-top"><span>📐</span><span>Лев · Архитектура</span></div>
-        <div>${has6 ? 'Сдал ключи охране в 20:00' : 'Знает план чердака'}</div>
-        <span class="board-badge ${has6 ? 'ok' : 'wait'}">${has6 ? '✅ Ключ сдал в 20:00' : 'Под вопросом'}</span>
+        <div class="board-top">📐 Лев</div>
+        <div>${has6 ? 'В 20:00 сдал ключ охране' : 'Знает план чердака'}</div>
+        <span class="board-badge ${has6 ? 'ok' : 'wait'}">${has6 ? 'Ключ сдан' : 'Под вопросом'}</span>
       </div>
     </div>
-    <p style="font-weight:800;margin-bottom:4px">Улики в чемодане:</p>
+    <h3 class="case-list-title">Улики</h3>
     <div class="clues-grid">
       ${DAYS.map(d => {
         const has = state.opened.has(d.id);
         return `<div class="clue-item ${has?'':'locked'}">
-          <span class="ci-ic">${has ? d.clueIcon : '🔒'}</span>
-          <div><strong>#${d.id} ${has ? d.clueName : 'Скрыто'}</strong>${has ? `<div class="clue-note-sm">${d.clueNote}</div>` : ''}</div>
+          ${has ? evidenceStamp(d.id) : ''}
+          <div><strong>${d.id} · ${has ? d.clueName : 'Скрыто'}</strong>${has ? `<div class="clue-note-sm">${d.clueNote}</div>` : ''}</div>
         </div>`;
       }).join('')}
     </div>
@@ -2005,14 +2339,13 @@ function openFriendModal() {
   showModal(`
     <div class="modal-kicker">Спасательный круг</div>
     <h2>Спиши пропуски за друзей</h2>
-    <p>1 пропуск прощается просто так. Если пропустил(а) 2 дня или больше, зови друзей по своей ссылке: <strong>1 новый друг = минус 1 пропуск</strong> (без ограничений).</p>
-    <p style="font-size:12.5px;color:#5E494B">Засчитывается каждый новый друг, который впервые открыл Арт-дом по твоей ссылке.</p>
+    <p>Один пропуск можно оставить. За каждого нового друга, который впервые откроет Арт-дом по твоей ссылке, спишется еще один.</p>
     <div style="background:#fff;border:1.5px solid #E5D7C3;border-radius:10px;padding:11px 12px;margin:10px 0;font-size:13px;display:flex;justify-content:space-between;align-items:center">
       <span>Приглашено друзей:</span>
       <strong style="color:#265947;font-size:16px">${invited}</strong>
     </div>
     <div style="background:#fff;border:1.5px dashed #C7B299;border-radius:10px;padding:10px;text-align:center;font-size:11.5px;margin:8px 0;color:#85181D;font-weight:700;word-break:break-all">
-      ${link}
+      ${htmlText(link)}
     </div>
     <button class="btn-primary" onclick="shareWithFriend()">✉️ Позвать друга в Telegram</button>
   `);
@@ -2020,18 +2353,17 @@ function openFriendModal() {
 
 function openIntroStory() {
   showModal(`
-    <div class="modal-kicker">Новогоднее расследование · 17–30 декабря</div>
+    <div class="modal-kicker">С 17 по 30 декабря</div>
     <h2>В Арт-доме пропал шедевр!</h2>
-    <p>Перед Новым годом на Факультете дизайна, рекламы и арта готовили главный арт-объект 2027 года, но ночью он бесследно исчез из рамы.</p>
-    <p>Ключи от дома были только у четверых:</p>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0 12px;font-size:12.5px">
-      <div style="background:#fff;border:1.5px solid #E5D7C3;border-radius:10px;padding:8px 10px">🍵 <strong>Диана</strong><br><span style="color:#6B5255;font-size:11.5px">Арт-факультет</span></div>
-      <div style="background:#fff;border:1.5px solid #E5D7C3;border-radius:10px;padding:8px 10px">⚡ <strong>Макс</strong><br><span style="color:#6B5255;font-size:11.5px">Реклама</span></div>
-      <div style="background:#fff;border:1.5px solid #E5D7C3;border-radius:10px;padding:8px 10px">🎨 <strong>Соня</strong><br><span style="color:#6B5255;font-size:11.5px">Дизайн</span></div>
-      <div style="background:#fff;border:1.5px solid #E5D7C3;border-radius:10px;padding:8px 10px">📐 <strong>Лев</strong><br><span style="color:#6B5255;font-size:11.5px">Архитектура</span></div>
+    <p>Утром перед выставкой в зале нашли пустую раму. Вечером в доме оставались четверо.</p>
+    <div class="case-cast">
+      <div><strong>✨ Диана</strong><span>Украшала приглашения блестками</span></div>
+      <div><strong>⚡ Макс</strong><span>Монтировал рилс к выставке</span></div>
+      <div><strong>🎨 Соня</strong><span>Правила афишу</span></div>
+      <div><strong>📐 Лев</strong><span>Чертил план чердака</span></div>
     </div>
-    <p style="margin-bottom:6px">Каждый день в <strong>00:00 МСК</strong> открывай одно окошко и собирай улики. А <strong>30 декабря</strong> открой главную дверь №14, вычисли виновного и забери <strong>секретные новогодние подарки</strong> сразу от двух факультетов!</p>
-    <button class="btn-primary" onclick="finishIntro()">🔍 Начать расследование</button>
+    <p>Открывай по окну в день и собирай улики. <strong>30 декабря</strong> реши, кто спрятал картину.</p>
+    <button class="btn-primary" onclick="finishIntro()">Начать расследование</button>
   `);
 }
 
