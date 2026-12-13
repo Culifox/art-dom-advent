@@ -202,150 +202,18 @@
   .sky-decor { position: relative; height: 54px; z-index: 7; }
 
   /* House Stage */
-  .house-stage { position: relative; z-index: 8; }
-  .snow-top-band { display: none; }
-  .red-mid-band { display: none; }
-  .snow-bottom-band { position: absolute; left: 0; right: 0; bottom: 0; height: 28px; background: var(--cream); z-index: 0; }
-
-  .house-wrap { position: relative; z-index: 2; padding: 0 8px; }
-  .roof-container { position: relative; width: 100%; margin-bottom: -3px; }
-  .roof-svg { display: block; width: 100%; height: auto; }
-
-  /* Attic decorative round window (2027 / Christmas tree) */
-  .attic-decor {
-    position: absolute; left: 50%; top: 57%;
-    transform: translate(-50%, -50%);
-    width: 92px; height: 92px;
-    border-radius: 50%;
-    border: 3px solid var(--white);
-    background: radial-gradient(circle at 50% 45%, #376E59 0%, #1D4738 100%);
-    cursor: pointer; overflow: hidden;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
-    padding: 0;
+  .house-stage {position:relative; isolation:isolate}
+  .house-stage::after {content:"";position:absolute;inset:0 0 auto;height:2%;pointer-events:none;background:linear-gradient(#bad9ec,transparent)}
+  .house-stage img {display:block;width:100%;height:auto}
+  .arch,.entrance {position:absolute;border:0;padding:0;cursor:pointer;background:transparent}
+  .entrance {left:42%;top:78%;width:16%;height:15%}
+  .arch {border-radius:50% 50% 0 0 / var(--curve) var(--curve) 0 0}
+  .arch:not(.revealed) {
+    background: #294836 url(shutters.png) var(--offset) / var(--size) no-repeat;
   }
-  .attic-decor-year {
-    font-family: 'IBM Plex Mono', monospace;
-    font-weight: 600;
-    font-size: 10.5px;
-    letter-spacing: 0.08em;
-    color: var(--gold);
-    line-height: 1;
-    margin-top: 4px;
-  }
-
-  .facade {
-    background: var(--red-facade);
-    margin: 0 12px;
-    padding: 16px 12px 0;
-    position: relative;
-  }
-  .facade::before {
-    content: ''; position: absolute; inset: 0;
-    background-image: linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
-    background-size: 100% 34px; pointer-events: none;
-  }
-
-  .floor { position: relative; padding: 8px 2px 18px; }
-  .ledge { width: calc(100% + 12px); margin-left: -6px; margin-top: 10px; display: block; }
-  .windows-row { display: grid; gap: 9px; }
-  .windows-row.cols-4 { grid-template-columns: repeat(4, 1fr); }
-  .windows-row.cols-5 { grid-template-columns: repeat(5, 1fr); }
-
-  .win {
-    aspect-ratio: 0.64 / 1;
-    background: var(--green);
-    border: 2.6px solid var(--white);
-    border-radius: 2px;
-    position: relative;
-    cursor: pointer;
-    overflow: hidden;
-    padding: 0;
-    transition: transform .15s, box-shadow .18s;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .win::before {
-    content: ''; position: absolute; top: 0; bottom: 0; left: 50%;
-    width: 2.2px; background: var(--white); transform: translateX(-50%); z-index: 2;
-  }
-  .win:active { transform: scale(0.95); }
-  .win.locked-date { opacity: 0.72; }
-  .win.current {
-    box-shadow: 0 0 0 3px var(--gold), 0 0 0 6px rgba(236, 198, 118, 0.35), 0 0 22px rgba(236, 198, 118, 0.72);
-    z-index: 4;
-    opacity: 1;
-  }
-  .win.opened {
-    background: radial-gradient(circle at 50% 42%, #FFF9DC 0%, #F1CA75 66%, #CE923A 100%);
-    border-color: #FFF4D2;
-    opacity: 1;
-  }
-  .win.opened::before { display: none; }
-  .win.opened::after {
-    content: ''; position: absolute; inset: 0;
-    border-left: 5px solid var(--green-dark); border-right: 5px solid var(--green-dark);
-    opacity: 0.75; pointer-events: none;
-  }
-  .win-pattern { position: absolute; inset: 0; pointer-events: none; }
-  .win.opened .win-pattern { display: none; }
-  .win-num {
-    position: absolute; top: 4px; left: 5px;
-    font-size: 13.5px; font-weight: 800; color: var(--white); z-index: 4; line-height: 1;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.35);
-  }
-  .win.opened .win-num { color: var(--ink); text-shadow: none; font-size: 10.5px; opacity: 0.55; left: 8px; }
-  .win-badge {
-    position: absolute; top: 4px; right: 4px; z-index: 4;
-    width: 17px; height: 14px; border-radius: 2.5px;
-    background: var(--gold); border: 1.2px solid #FFF7DF;
-    color: var(--red-deep); font-size: 9px; font-weight: 800;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .win.opened .win-badge { display: none; }
-  .win-lock {
-    position: absolute; bottom: 4px; right: 4px; z-index: 4;
-    font-size: 10px; opacity: 0.85;
-  }
-  .win-clue { display: none; position: relative; z-index: 4; font-size: 25px; margin-top: 6px; filter: drop-shadow(0 2px 5px rgba(80,42,10,0.25)); }
-  .win.opened .win-clue { display: block; }
-
-  .entrance { padding: 32px 0 0; display: flex; align-items: flex-end; justify-content: center; gap: 32px; position: relative; }
-  .lantern-wrap { margin-bottom: 58px; display: flex; flex-direction: column; align-items: center; }
-  .lantern-stem { width: 2.5px; height: 8px; background: var(--white); }
-  .lantern { width: 24px; height: 30px; border: 2.4px solid var(--white); border-radius: 2px; display: flex; align-items: center; justify-content: center; }
-  .lantern-glow { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px 3px rgba(236,198,118,0.8); }
-  .door {
-    width: 118px; height: 152px; background: var(--green);
-    border: 3px solid var(--white); border-bottom: none;
-    border-radius: 59px 59px 0 0; position: relative;
-    display: flex; flex-direction: column; align-items: center; padding-top: 18px;
-    cursor: pointer; font-family: inherit; transition: transform .15s, box-shadow .18s;
-  }
-  .door:active { transform: scale(0.97); }
-  .door.locked-date { opacity: 0.85; }
-  .door.current {
-    box-shadow: 0 0 0 3px var(--gold), 0 0 24px rgba(236, 198, 118, 0.75);
-  }
-  .door.opened {
-    background: radial-gradient(circle at 50% 45%, #FFF8D8 0%, #F1C974 72%, #D49C42 100%);
-    border-color: #FFF3CC;
-  }
-  .door-num-pill {
-    position: relative; z-index: 3;
-    margin-top: 6px;
-    background: var(--gold);
-    color: var(--red-deep);
-    font-size: 13px;
-    font-weight: 800;
-    padding: 3px 10px;
-    border-radius: 999px;
-    border: 1.5px solid #FFF7DD;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.22);
-  }
-  .door-plank { position: absolute; top: 6px; bottom: 0; width: 1.2px; background: rgba(255,255,255,0.16); }
-  .door-knob { position: absolute; right: 15px; top: 58%; width: 8px; height: 8px; border-radius: 50%; background: var(--white); }
-  .house-snow-base { display: block; width: calc(100% + 2px); margin-left: -1px; margin-top: -2px; }
-
+  .arch.today {box-shadow:0 0 0 2px #fff3cc,0 0 12px 3px #ffd36c}
+  .arch:focus-visible,.entrance:focus-visible {outline:3px solid #ffc35b}
+  .arch:active {filter:brightness(1.2)}
   .bottom-section { background: var(--cream); padding: 26px 20px 26px; position: relative; z-index: 9; }
   .gift-frame {
     border: 1.5px solid rgba(156, 31, 36, 0.34);
@@ -546,6 +414,26 @@
   .clue-item { background: #fff; border: 1.5px solid #E8DBC9; border-radius: 10px; padding: 10px; display: flex; align-items: center; gap: 8px; font-size: 12px; }
   .clue-item.locked { opacity: 0.45; }
   .ci-ic { font-size: 20px; }
+  html,body,.app {background:#bad9ec}
+  .header {padding:14px 14px 4px;color:#213e37;background:radial-gradient(circle,#fff9 1px,transparent 2px) 0 0/69px 61px}
+  .header .sky-sparkle {display:none}
+  .header .top-bar {margin-bottom:13px}
+  .header .hand-btn,.header .round-help-btn,.header .counter-frame,.header .skips-row {
+    background:#fff6e6;color:#204636;border:0;border-radius:22px;box-shadow:none;text-shadow:none;
+    font:600 13px/1.35 -apple-system,sans-serif;padding:9px 12px;transform:none;letter-spacing:normal}
+  .header .round-help-btn {padding:7px}
+  .header .user-hello,.header .subtitle {color:#213e37;text-shadow:none}
+  .header .title-script {font:normal 46px/1.1 Georgia,serif;color:#9d2d1f;text-shadow:none;margin:4px 0 6px}
+  .header .subtitle {font-size:14px;font-weight:400;margin-bottom:12px;text-wrap:balance}
+  .header .counter-frame,.header .skips-row {display:inline-flex;align-items:center;gap:4px;margin:2px auto;vertical-align:middle}
+  .header .notify-pill-btn {background:transparent;border:none;color:#214436;margin:4px 0}
+  .header .mode-pill {background:#234d40;color:#fff6e6}
+  .bottom-section {background:#fff8ee}
+  @media(max-width:390px){
+    .header .counter-frame,.header .skips-row {font-size:12px;padding:8px}
+    .header .hand-btn {padding:8px;font-size:12px}
+  }
+  .sticky-cta {background:#21493d;color:#fff5e3;box-shadow:0 4px 15px #132f3430}
 </style>
 </head>
 <body>
@@ -613,101 +501,10 @@
     <div id="modeBadge"></div>
   </div>
 
-  <div class="sky-decor">
-    <svg style="position:absolute;left:34px;top:6px;width:38px;height:38px" viewBox="0 0 42 42" fill="none">
-      <path d="M29 27C22 31.5 12.5 29 8.5 21.5C14 23 20 20.5 23 15C25 11.4 25.3 7.5 24 4C31.2 6.8 35 15 32 22.5C31.2 24.4 30.2 25.8 29 27Z" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
-    </svg>
-  </div>
-
   <div class="house-stage">
-    <div class="snow-top-band"></div>
-    <div class="red-mid-band"></div>
-    <div class="snow-bottom-band"></div>
-
-    <div class="house-wrap">
-      <div class="roof-container">
-        <svg class="roof-svg" viewBox="0 0 414 210" fill="none">
-          <circle cx="323" cy="54" r="5.5" stroke="#FFFFFF" stroke-width="1.8"/>
-          <circle cx="330" cy="39" r="7" stroke="#FFFFFF" stroke-width="1.8" opacity="0.9"/>
-          <circle cx="341" cy="24" r="8.5" stroke="#FFFFFF" stroke-width="1.8" opacity="0.78"/>
-          <circle cx="354" cy="10" r="9.5" stroke="#FFFFFF" stroke-width="1.6" opacity="0.58"/>
-          <path d="M298 118 V66 H334 V142" fill="#921B21" stroke="#FFFFFF" stroke-width="2.8" stroke-linejoin="round"/>
-          <rect x="293" y="59" width="46" height="9" rx="2" fill="#921B21" stroke="#FFFFFF" stroke-width="2.6"/>
-          <defs>
-            <pattern id="roofTiles" width="36" height="22" patternUnits="userSpaceOnUse">
-              <path d="M0 11 Q9 22 18 11 Q27 22 36 11" stroke="rgba(255,255,255,0.34)" stroke-width="1.8" fill="none"/>
-              <path d="M-18 0 Q-9 11 0 0 M18 0 Q27 11 36 0" stroke="rgba(255,255,255,0.22)" stroke-width="1.6" fill="none"/>
-            </pattern>
-            <clipPath id="roofTriangle"><polygon points="207,26 12,202 402,202"/></clipPath>
-          </defs>
-          <polygon points="207,26 12,202 402,202" fill="#265947"/>
-          <rect x="0" y="0" width="414" height="210" fill="url(#roofTiles)" clip-path="url(#roofTriangle)"/>
-          <path d="M10 202 Q108 112 207 24 Q306 112 404 202" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M10 203 Q207 201 404 203" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-        </svg>
-
-        <button class="attic-decor" onclick="openIntroStory()" aria-label="Сюжет Арт-дома">
-          <svg width="32" height="34" viewBox="0 0 36 38" fill="none">
-            <path d="M18 3 L26 14 H21 L28 24 H22 L30 33 H6 L14 24 H8 L15 14 H10 Z" fill="#ECC676" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"/>
-            <circle cx="18" cy="3" r="2.2" fill="#FFFFFF"/>
-          </svg>
-          <span class="attic-decor-year">СЮЖЕТ</span>
-        </button>
-      </div>
-
-      <div class="facade">
-        <div class="floor">
-          <div class="windows-row cols-4" id="floor-1"></div>
-          <svg class="ledge" viewBox="0 0 380 12" fill="none">
-            <path d="M2 5 Q190 3 378 5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
-            <path d="M12 10 Q190 9 368 10" stroke="rgba(255,255,255,0.4)" stroke-width="1.4" stroke-linecap="round"/>
-          </svg>
-        </div>
-
-        <div class="floor">
-          <div class="windows-row cols-5" id="floor-2"></div>
-          <svg class="ledge" viewBox="0 0 380 12" fill="none">
-            <path d="M2 5 Q190 7 378 5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
-            <path d="M12 10 Q190 11 368 10" stroke="rgba(255,255,255,0.4)" stroke-width="1.4" stroke-linecap="round"/>
-          </svg>
-        </div>
-
-        <div class="floor">
-          <div class="windows-row cols-4" id="floor-3"></div>
-          <svg class="ledge" viewBox="0 0 380 12" fill="none">
-            <path d="M2 5 Q190 4 378 5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
-            <path d="M12 10 Q190 9 368 10" stroke="rgba(255,255,255,0.4)" stroke-width="1.4" stroke-linecap="round"/>
-          </svg>
-        </div>
-
-        <div class="entrance">
-          <div class="lantern-wrap">
-            <div class="lantern-stem"></div>
-            <div class="lantern"><div class="lantern-glow"></div></div>
-          </div>
-          <button class="door" id="win-14" onclick="tryOpenDay(14)" aria-label="Дверь 14 — Финал 30 декабря">
-            <div class="door-plank" style="left:28%"></div>
-            <div class="door-plank" style="left:50%"></div>
-            <div class="door-plank" style="left:72%"></div>
-            <svg width="64" height="64" viewBox="0 0 70 70" fill="none" style="position:relative;z-index:2">
-              <circle cx="35" cy="30" r="20" stroke="#FFFFFF" stroke-width="4.5" stroke-dasharray="6 3"/>
-              <circle cx="35" cy="30" r="15" stroke="rgba(255,255,255,0.65)" stroke-width="1.8" stroke-dasharray="3 4"/>
-              <path d="M25 48 L35 42 L45 48 L41 58 L35 50 L29 58 Z" fill="#C9332B" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
-            </svg>
-            <span class="door-num-pill" id="door-14-label">14 ★</span>
-            <div class="door-knob"></div>
-          </button>
-          <div class="lantern-wrap">
-            <div class="lantern-stem"></div>
-            <div class="lantern"><div class="lantern-glow"></div></div>
-          </div>
-        </div>
-
-        <svg class="house-snow-base" viewBox="0 0 390 22" fill="none">
-          <path d="M0 10 Q48 2 98 11 Q148 18 195 10 Q245 2 295 11 Q342 18 390 10 L390 22 L0 22 Z" fill="#FCF8F0"/>
-        </svg>
-      </div>
-    </div>
+    <img src="art-dom-open.png" width="1024" height="1536" alt="Арт-дом под звездным небом">
+    <div id="arches"></div>
+    <button class="entrance" onclick="tryOpenDay(14)" aria-label="Главная дверь, финал 30 декабря"></button>
   </div>
 
   <div class="bottom-section">
@@ -764,8 +561,8 @@ function initTelegramApp() {
   try {
     tg.ready();
     tg.expand();
-    tg.setHeaderColor('#9C1F24');
-    tg.setBackgroundColor('#9C1F24');
+    tg.setHeaderColor('#bad9ec');
+    tg.setBackgroundColor('#bad9ec');
     if (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) {
       tgUserName = tg.initDataUnsafe.user.first_name;
       const el = document.getElementById('userHello');
@@ -934,20 +731,6 @@ const DAYS = [
   { id:14, date:'30 дек · ср', openStr:'30 декабря в 00:00 МСК', floor:4, dept:'Финал · Сюрприз', title:'Кто это сделал?', clueIcon:'🎁', clueName:'Секретные подарки', clueNote:'Ты раскрыл(а) дело и открыл(а) подарки!', badge:true, pattern:'attic' }
 ];
 
-function patternSVG(type) {
-  if (type === 'lines') return `<svg class="win-pattern" viewBox="0 0 64 96"><g stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity="0.72"><line x1="8" y1="24" x2="25" y2="24"/><line x1="39" y1="24" x2="56" y2="24"/><line x1="8" y1="36" x2="25" y2="36"/><line x1="39" y1="36" x2="56" y2="36"/><line x1="8" y1="48" x2="25" y2="48"/><line x1="39" y1="48" x2="56" y2="48"/><line x1="8" y1="60" x2="25" y2="60"/><line x1="39" y1="60" x2="56" y2="60"/><line x1="8" y1="72" x2="25" y2="72"/><line x1="39" y1="72" x2="56" y2="72"/><line x1="8" y1="84" x2="25" y2="84"/><line x1="39" y1="84" x2="56" y2="84"/></g></svg>`;
-  if (type === 'waves') return `<svg class="win-pattern" viewBox="0 0 64 96"><g stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.72"><path d="M7 26 Q16 20 25 26 M39 26 Q48 20 57 26"/><path d="M7 40 Q16 34 25 40 M39 40 Q48 34 57 40"/><path d="M7 54 Q16 48 25 54 M39 54 Q48 48 57 54"/><path d="M7 68 Q16 62 25 68 M39 68 Q48 62 57 68"/><path d="M7 82 Q16 76 25 82 M39 82 Q48 76 57 82"/></g></svg>`;
-  if (type === 'curtain') return `<svg class="win-pattern" viewBox="0 0 64 96"><path d="M36 4 H58 V24 Q52 19 47 24 Q42 19 36 24 Z" fill="#fff" opacity="0.85"/><g fill="#fff" opacity="0.8"><circle cx="16" cy="40" r="2"/><circle cx="47" cy="40" r="2"/><circle cx="16" cy="54" r="2"/><circle cx="47" cy="54" r="2"/><circle cx="16" cy="68" r="2"/><circle cx="47" cy="68" r="2"/><circle cx="16" cy="82" r="2"/><circle cx="47" cy="82" r="2"/></g></svg>`;
-  if (type === 'pins') return `<svg class="win-pattern" viewBox="0 0 64 96"><g stroke="#fff" stroke-width="1.5" fill="none" opacity="0.78"><line x1="16" y1="24" x2="16" y2="86"/><line x1="48" y1="24" x2="48" y2="86"/><circle cx="16" cy="40" r="3.5" fill="#265947"/><circle cx="48" cy="56" r="3.5" fill="#265947"/><circle cx="16" cy="68" r="3.5" fill="#265947"/></g></svg>`;
-  if (type === 'zigzag') return `<svg class="win-pattern" viewBox="0 0 64 96"><g stroke="#fff" stroke-width="1.5" fill="none" stroke-linejoin="round" opacity="0.72"><polyline points="7,24 12,30 17,24 22,30 26,24"/><polyline points="38,24 43,30 48,24 53,30 57,24"/><polyline points="7,42 12,48 17,42 22,48 26,42"/><polyline points="38,42 43,48 48,42 53,48 57,42"/><polyline points="7,60 12,66 17,60 22,66 26,60"/><polyline points="38,60 43,66 48,60 53,66 57,60"/><polyline points="7,78 12,84 17,78 22,84 26,78"/><polyline points="38,78 43,84 48,78 53,84 57,78"/></g></svg>`;
-  if (type === 'dots') return `<svg class="win-pattern" viewBox="0 0 64 96"><g fill="#fff" opacity="0.78"><circle cx="11" cy="28" r="1.8"/><circle cx="21" cy="34" r="1.8"/><circle cx="11" cy="42" r="1.8"/><circle cx="21" cy="48" r="1.8"/><circle cx="11" cy="56" r="1.8"/><circle cx="21" cy="62" r="1.8"/><circle cx="11" cy="70" r="1.8"/><circle cx="21" cy="76" r="1.8"/><circle cx="43" cy="28" r="1.8"/><circle cx="53" cy="34" r="1.8"/><circle cx="43" cy="42" r="1.8"/><circle cx="53" cy="48" r="1.8"/><circle cx="43" cy="56" r="1.8"/><circle cx="53" cy="62" r="1.8"/><circle cx="43" cy="70" r="1.8"/><circle cx="53" cy="76" r="1.8"/></g></svg>`;
-  if (type === 'stars') return `<svg class="win-pattern" viewBox="0 0 64 96"><g fill="#fff" opacity="0.82" font-size="9"><text x="9" y="34">★</text><text x="41" y="34">★</text><text x="16" y="52">✦</text><text x="46" y="52">✦</text><text x="9" y="70">★</text><text x="41" y="70">★</text><text x="16" y="86">✦</text><text x="46" y="86">✦</text></g></svg>`;
-  if (type === 'hearts') return `<svg class="win-pattern" viewBox="0 0 64 96"><g fill="#fff" opacity="0.78" font-size="9"><text x="10" y="34">♥</text><text x="42" y="34">♥</text><text x="15" y="52">♥</text><text x="47" y="52">♥</text><text x="10" y="70">♥</text><text x="42" y="70">♥</text><text x="15" y="86">♥</text><text x="47" y="86">♥</text></g></svg>`;
-  if (type === 'check') return `<svg class="win-pattern" viewBox="0 0 64 96"><g fill="#fff" opacity="0.22"><rect x="6" y="20" width="12" height="12"/><rect x="18" y="32" width="12" height="12"/><rect x="6" y="44" width="12" height="12"/><rect x="18" y="56" width="12" height="12"/><rect x="6" y="68" width="12" height="12"/><rect x="34" y="20" width="12" height="12"/><rect x="46" y="32" width="12" height="12"/><rect x="34" y="44" width="12" height="12"/><rect x="46" y="56" width="12" height="12"/><rect x="34" y="68" width="12" height="12"/></g></svg>`;
-  if (type === 'vertical') return `<svg class="win-pattern" viewBox="0 0 64 96"><g stroke="#fff" stroke-width="1.5" opacity="0.68"><line x1="11" y1="22" x2="11" y2="88"/><line x1="18" y1="22" x2="18" y2="88"/><line x1="25" y1="22" x2="25" y2="88"/><line x1="39" y1="22" x2="39" y2="88"/><line x1="46" y1="22" x2="46" y2="88"/><line x1="53" y1="22" x2="53" y2="88"/></g></svg>`;
-  return `<svg class="win-pattern" viewBox="0 0 64 96"><g fill="#fff" opacity="0.8" font-size="10"><text x="10" y="36">❄</text><text x="42" y="36">❄</text><text x="15" y="58">❄</text><text x="46" y="58">❄</text><text x="10" y="80">❄</text><text x="42" y="80">❄</text></g></svg>`;
-}
-
 function getEffectiveSkips() {
   if (demoUnlockAll) return 0;
   const msk = getMoscowNow();
@@ -1030,34 +813,28 @@ async function toggleNotifications() {
 }
 
 function renderHouse() {
-  const floors = { 1: document.getElementById('floor-1'), 2: document.getElementById('floor-2'), 3: document.getElementById('floor-3') };
-  Object.values(floors).forEach(el => el.innerHTML = '');
-
   const nextAvailable = DAYS.find(d => isWindowUnlockedByDate(d.id) && !state.opened.has(d.id))?.id
     || DAYS.find(d => !state.opened.has(d.id))?.id
     || 14;
 
-  DAYS.filter(d => d.floor <= 3).forEach(day => {
+  // Coordinates use the original 1024 × 1536 painting. Only shutter interiors cover it.
+  const arches = document.getElementById('arches');
+  arches.replaceChildren();
+  DAYS.forEach(({id,title}) => {
+    const row = Math.floor((id-1)/3);
+    const x = id===13 ? 182 : id===14 ? 637 : [186,413,640][(id-1)%3];
+    const y = [228,434,643,850,1126][row];
+    const w = 195, h = [176,178,177,176,227][row];
+    const opened = state.opened.has(id);
+    const available = isWindowUnlockedByDate(id);
     const btn = document.createElement('button');
-    const isOpened = state.opened.has(day.id);
-    const unlocked = isWindowUnlockedByDate(day.id);
-    btn.className = 'win' + (isOpened ? ' opened' : '') + (!unlocked ? ' locked-date' : '') + (unlocked && day.id === nextAvailable ? ' current' : '');
-    btn.onclick = () => tryOpenDay(day.id);
-    btn.innerHTML = `
-      ${patternSVG(day.pattern)}
-      <span class="win-num">${day.id}</span>
-      ${day.badge ? '<span class="win-badge">★</span>' : ''}
-      ${!unlocked ? '<span class="win-lock">🔒</span>' : ''}
-      <span class="win-clue">${day.clueIcon}</span>
-    `;
-    floors[day.floor].appendChild(btn);
+    btn.className = 'arch' + (opened ? ' revealed' : available && id===nextAvailable ? ' today' : '');
+    btn.setAttribute('aria-label', 'Окно '+id+', '+(opened ? title : available ? 'доступно' : 'пока закрыто'));
+    btn.style.cssText = `left:${100*x/1024}%;top:${100*y/1536}%;width:${100*w/1024}%;height:${100*h/1536}%;
+      --curve:${5400/h}%;--size:${102400/w}% ${153600/h}%;--offset:${100*x/(1024-w)}% ${100*y/(1536-h)}%`;
+    btn.onclick = () => tryOpenDay(id);
+    arches.append(btn);
   });
-
-  const door14 = document.getElementById('win-14');
-  const doorOpened = state.opened.has(14);
-  const doorUnlocked = isWindowUnlockedByDate(14);
-  door14.className = 'door' + (doorOpened ? ' opened' : '') + (!doorUnlocked ? ' locked-date' : '') + (doorUnlocked && nextAvailable === 14 ? ' current' : '');
-  document.getElementById('door-14-label').textContent = doorOpened ? '14 · 🖼' : (doorUnlocked ? '14 ★' : '14 🔒');
 
   document.getElementById('openedCount').textContent = state.opened.size;
   document.getElementById('cluesCountTop').textContent = state.opened.size;
