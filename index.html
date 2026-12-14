@@ -1080,7 +1080,7 @@ const DAYS = [
   { id:5, date:'21 декабря', openStr:'21 декабря в 00:00 МСК', floor:2, title:'Сколько это стоит?', clueIcon:'🔨', clueName:'Молоток аукциона', clueNote:'На торгах картины нет. Похоже, ее спрятали в доме.', badge:true, pattern:'zigzag' },
   { id:6, date:'22 декабря', openStr:'22 декабря в 00:00 МСК', floor:2, title:'Журнал охраны', clueIcon:'🪪', clueName:'Гостевой чип', clueNote:'В 21:15 на чердак вошли по гостевому чипу.', pattern:'dots' },
   { id:7, date:'23 декабря', openStr:'23 декабря в 00:00 МСК', floor:2, title:'Рентген картины', clueIcon:'🩻', clueName:'Рентген-снимок', clueNote:'Под краской надпись «21:15 · ЧЕРДАК · Д.»', badge:true, pattern:'stars' },
-  { id:8, date:'24 декабря', openStr:'24 декабря в 00:00 МСК', floor:2, title:'Твой креативный вайб', clueIcon:'✨', clueName:'Постер 2027', clueNote:'Стиль и название проекта появятся на итоговой карточке.', pattern:'hearts' },
+  { id:8, date:'24 декабря', openStr:'24 декабря в 00:00 МСК', floor:2, title:'Кому принадлежит деталь?', clueIcon:'🧾', clueName:'Чек из арт-магазина', clueNote:'У двери нашли чек на золотые блестки и плотный картон для приглашений.', pattern:'hearts' },
   { id:9, date:'25 декабря', openStr:'25 декабря в 00:00 МСК', floor:2, title:'Алиби Макса', clueIcon:'📣', clueName:'Пост Макса', clueNote:'16 декабря в 21:15 Макс монтировал рилс в кофейне на 1-м этаже.', pattern:'check' },
   { id:10, date:'26 декабря', openStr:'26 декабря в 00:00 МСК', floor:3, title:'Креатив без рисования', clueIcon:'💼', clueName:'Карта профессий', clueNote:'Четыре творческие профессии для тех, кто не рисует.', badge:true, pattern:'vertical' },
   { id:11, date:'27 декабря', openStr:'27 декабря в 00:00 МСК', floor:3, title:'Секрет на чертеже', clueIcon:'📐', clueName:'Чертеж чердака', clueNote:'За перегородкой справа скрыты 4 м².', pattern:'snow' },
@@ -1388,11 +1388,11 @@ function resultHTML(id, message = '') {
     case 5:
       return `<p>${message}Банан продали за <strong>$6 200 000</strong>. А картины из Арт-дома среди лотов нет.</p>` + backHome();
     case 6:
-      return `<p>В финальной карточке появится роль <strong>«${htmlText(state.role)}»</strong>.</p>` + backHome();
+      return `<p>Отличный выбор: <strong>«${htmlText(state.role)}»</strong>.</p>` + backHome();
     case 7:
       return backHome();
     case 8:
-      return `<p>В финале появится проект <strong>«${htmlText(state.exhibitionName)}»</strong> в стиле «${htmlText(state.vibe)}».</p>` + backHome();
+      return `<p>${message}Золотые блестки и плотный картон для приглашений покупала <strong>Диана</strong>.</p>` + backHome();
     case 9:
       return `<p>${message}В первом заголовке сразу понятно, зачем идти на выставку.</p>` + backHome();
     case 11:
@@ -1694,7 +1694,7 @@ function openDay(id) {
         </div>
       ` : `
         <p>В <strong>21:15</strong> на чердак вошли по гостевому чипу.</p>
-        <p><strong>Шаг 2 из 2.</strong> Выбери роль для финальной карточки.</p>
+        <p><strong>Шаг 2 из 2.</strong> Какое направление тебе ближе?</p>
         <button class="opt-btn" onclick="pickRole('Арт-куратор')">Собрать выставку</button>
         <button class="opt-btn" onclick="pickRole('Дизайнер')">Создать фирменный стиль</button>
         <button class="opt-btn" onclick="pickRole('Креатор рекламы')">Придумать рекламу</button>
@@ -1726,28 +1726,24 @@ function openDay(id) {
     return;
   }
 
-  // DAY 8: Creative Vibe
+  // DAY 8: Whose clue detail is it?
   if (id === 8) {
-    const vibes = [
-      { name:'Неоновый диджитал', sub:'ИИ, свет, саунд-арт' },
-      { name:'Сюрреализм и сны', sub:'Дали, странные образы' },
-      { name:'Уличный арт', sub:'Бэнкси, граффити, дерзость' },
-      { name:'Тихая классика', sub:'музеи, свет, эстетика' }
-    ];
     showModal(`
       <div class="modal-kicker window-date">Окно 8 · ${day.date}</div>
-      <h2>Твой креативный вайб</h2>
-      <p>Выбери стиль и впиши название проекта для финальной карточки.</p>
-      <div class="vibe-grid">
-        ${vibes.map(v => `
-          <button class="vibe-tile ${state.vibe===v.name?'picked':''}" onclick="pickVibe('${v.name}', this)">
-            <strong>${v.name}</strong>
-            <span>${v.sub}</span>
-          </button>
-        `).join('')}
+      <h2>Кому принадлежит деталь?</h2>
+      <p>У двери чердака нашли выпавший чек из арт-магазина. Кому он принадлежит?</p>
+      <div class="chat-box">
+        <div class="chat-head">🧾 Арт-лавка · 16.12 · 18:40</div>
+        <div style="font-size:13px;line-height:1.5">
+          • Золотые блестки (глиттер)<br>
+          • Плотный картон для приглашений<br>
+          • Белые перчатки, 1 пара
+        </div>
       </div>
-      <input class="text-input" id="exhInput" aria-label="Название твоего проекта" placeholder="Название твоего проекта…" value="${htmlText(state.exhibitionName)}">
-      <button class="btn-primary" onclick="saveVibe()">Сохранить</button>
+      <button class="opt-btn" onclick="answerDetailDay8(this, true)">✨ Диана (подписывает приглашения)</button>
+      <button class="opt-btn" onclick="answerDetailDay8(this, false)">⚡ Макс (снимает рилсы)</button>
+      <button class="opt-btn" onclick="answerDetailDay8(this, false)">🎨 Соня (делает афишу)</button>
+      <button class="opt-btn" onclick="answerDetailDay8(this, false)">📐 Лев (чертит план чердака)</button>
       <div id="d8-result" aria-live="polite">${state.opened.has(8) ? resultHTML(8) : ''}</div>
     `);
     return;
@@ -1950,20 +1946,7 @@ function openDay(id) {
     showModal(`
       <div class="modal-kicker window-date">Чердак · Дело раскрыто!</div>
       <h2>Это была Диана!</h2>
-      <p>${state.votedSuspect === 'Диана' ? 'Верно! ' : ''}Ее выдали золотые блестки и подпись «Д.». Диана спрятала картину за перегородкой ради новогоднего квеста.</p>
-
-      <div class="story-card">
-        <div class="sc-tag">Арт-дом · Декабрь 2026</div>
-        <h3>Дело Арт-дома раскрыто</h3>
-        <div class="story-meta">
-          ${tgUserName ? `<div>👤 <strong>Детектив:</strong> ${htmlText(tgUserName)}</div>` : ''}
-          <div>🪪 <strong>Направление:</strong> ${htmlText(state.role)}</div>
-          <div>✨ <strong>Вайб 2027:</strong> ${htmlText(state.vibe)}</div>
-          <div>📖 <strong>Проект:</strong> «${htmlText(state.exhibitionName)}»</div>
-          <div>💼 <strong>Улик собрано:</strong> ${state.opened.size} из 14</div>
-        </div>
-        <div style="font-size:11px;opacity:.85">@synergy_design · @synergyartfaculty</div>
-      </div>
+      <p>${state.votedSuspect === 'Диана' ? 'Верно! ' : ''}Ее выдали золотые блестки и подпись «Д.». Диана сняла картину и спрятала за перегородкой на чердаке, чтобы до Нового года устроить тайный квест только для тех, кто умеет замечать детали.</p>
 
       <div class="clue-reward gift-card">
         <div class="clue-reward-icon">🖼</div>
@@ -2157,6 +2140,13 @@ function castVote(name) {
   state.votedSuspect = name;
   saveState();
   openDay(14);
+}
+
+function answerDetailDay8(btn, isOk) {
+  document.querySelectorAll('#modalBody .opt-btn').forEach(el => el.classList.remove('correct','wrong'));
+  btn.classList.add(isOk ? 'correct' : 'wrong');
+  markDayDone(8);
+  showResult(8, isOk ? '<strong>Верно!</strong> ' : '<strong>Не совсем.</strong> ');
 }
 
 function answerSimple(dayId, btn, isOk) {
