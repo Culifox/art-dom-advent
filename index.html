@@ -1630,7 +1630,7 @@ function openDay(id) {
 
   // DAY 3: Interactive Poster Clues
   if (id === 3) {
-    const c3 = state.opened.has(3) ? 2 : state.foundItemsDay3.size;
+    const c3 = state.foundItemsDay3.size;
     showModal(`
       <div class="modal-kicker window-date">Окно 3 · ${day.date}</div>
       <h2>Глаз-алмаз</h2>
@@ -2021,7 +2021,7 @@ function answerAI(isRight) {
 }
 
 function findDay3(item) {
-  if (state.opened.has(3) || state.foundItemsDay3.has(item)) return;
+  if (state.foundItemsDay3.has(item)) return;
   haptic('light');
   state.foundItemsDay3.add(item);
   saveState();
@@ -2215,19 +2215,32 @@ function initXray(day) {
   if (state.xrayDone) canvas.parentElement.classList.add('revealed');
 
   let drawing = false, strokes = 0;
+  function getCentralClearedRatio() {
+    const x0 = Math.floor(canvas.width * 0.15);
+    const y0 = Math.floor(canvas.height * 0.18);
+    const cw = Math.max(1, Math.floor(canvas.width * 0.70));
+    const ch = Math.max(1, Math.floor(canvas.height * 0.64));
+    const data = ctx.getImageData(x0, y0, cw, ch).data;
+    let cleared = 0, total = 0;
+    for (let i = 3; i < data.length; i += 64) {
+      total++;
+      if (data[i] < 128) cleared++;
+    }
+    return total ? cleared / total : 0;
+  }
   function scratch(e) {
     if (!drawing) return;
     const r = canvas.getBoundingClientRect();
     const clientX = e.touches ? e.touches[0].clientX : e.clientX;
     const clientY = e.touches ? e.touches[0].clientY : e.clientY;
     ctx.globalCompositeOperation = 'destination-out';
-    ctx.beginPath(); ctx.arc(clientX - r.left, clientY - r.top, 24, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(clientX - r.left, clientY - r.top, 20, 0, Math.PI * 2); ctx.fill();
     strokes++;
-    if (strokes > 18 && !state.xrayDone) {
+    if (!state.xrayDone && strokes % 6 === 0 && getCentralClearedRatio() >= 0.75) {
       state.xrayDone = true;
-      canvas.parentElement.classList.add('revealed');
       markDayDone(7);
-      document.getElementById('d7-task').hidden = true;
+      const taskEl = document.getElementById('d7-task');
+      if (taskEl) taskEl.hidden = true;
       showResult(7);
     }
   }
