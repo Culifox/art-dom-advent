@@ -1231,11 +1231,18 @@ function resetDemo() {
   haptic('medium');
   state.opened.clear();
   state.foundItemsDay1.clear();
+  state.foundItemsDay3.clear();
+  state.logSolvedDay6 = false;
+  state.alibiCheckedDay9 = false;
+  state.bpFoundDay11 = false;
+  state.circleStudentsPlayed = false;
   state.introSeen = false;
   state.wasSubscribedOnce = false;
   state.xrayDone = false;
   state.chatAsked = false;
   state.votedSuspect = null;
+  state.rhinoPlace = null;
+  state.rhinoChecked = false;
   state.subDesign = false;
   state.subArt = false;
   state.subVerified = false;
@@ -1632,6 +1639,11 @@ function openDay(id) {
 
   // DAY 3: Interactive Poster Clues
   if (id === 3) {
+    // Self-heal stale state if user reset progress earlier when foundItemsDay3 wasn't cleared
+    if (!state.opened.has(3) && state.foundItemsDay3.size >= 2) {
+      state.foundItemsDay3.clear();
+      saveState();
+    }
     const c3 = state.foundItemsDay3.size;
     showModal(`
       <div class="modal-kicker window-date">Окно 3 · ${day.date}</div>
@@ -2008,7 +2020,15 @@ function answerAI(isRight) {
 }
 
 function findDay3(item) {
-  if (state.foundItemsDay3.has(item)) return;
+  if (state.foundItemsDay3.has(item)) {
+    if (state.foundItemsDay3.size >= 2 && !state.opened.has(3)) {
+      markDayDone(3);
+      const taskEl = document.getElementById('d3-task');
+      if (taskEl) taskEl.hidden = true;
+      showResult(3);
+    }
+    return;
+  }
   haptic('light');
   state.foundItemsDay3.add(item);
   saveState();
@@ -2016,10 +2036,11 @@ function findDay3(item) {
   if (el) el.classList.add('found');
   const count = state.foundItemsDay3.size;
   const counter = document.getElementById('d3-counter');
-  if (counter) counter.textContent = count === 2 ? 'Обе зацепки найдены' : `Найдено: ${count} из 2`;
-  if (count === 2) {
+  if (counter) counter.textContent = count >= 2 ? 'Обе зацепки найдены' : `Найдено: ${count} из 2`;
+  if (count >= 2) {
     markDayDone(3);
-    document.getElementById('d3-task').hidden = true;
+    const taskEl = document.getElementById('d3-task');
+    if (taskEl) taskEl.hidden = true;
     showResult(3);
   }
 }
