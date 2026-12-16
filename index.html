@@ -1000,7 +1000,9 @@ const defaultState = {
   bpFoundDay11: false,
   chatAsked: false,
   circleStudentsPlayed: false,
-  votedSuspect: null
+  votedSuspect: null,
+  rhinoPlace: null,
+  rhinoChecked: false
 };
 // Live per-session verification flag (re-checked on every new launch so unsubscribers are caught!)
 let sessionSubOk = false;
@@ -1915,24 +1917,24 @@ function openDay(id) {
     return;
   }
 
-  // DAY 14: Final Vote + Card + 2 FREE COURSES!
+  // DAY 14: Final Vote + Course + Top-5 3D Rhino
   if (id === 14) {
     if (!state.votedSuspect) {
       showModal(`
         <div class="modal-kicker window-date">Чердак · Окно 14 · 30 декабря</div>
         <h2>Кто спрятал шедевр?</h2>
-        <p>Вспомни улики и выбери одного из четверых.</p>
+        <p>Вспомни улики и&nbsp;выбери одного из&nbsp;четверых.</p>
         <button class="suspect-card" onclick="castVote('Диана')">
           <div class="suspect-ava">✨</div>
           <div class="suspect-info"><strong>Диана</strong><span>Украшает приглашения золотыми блестками</span></div>
         </button>
         <button class="suspect-card" onclick="castVote('Макс')">
           <div class="suspect-ava">⚡</div>
-          <div class="suspect-info"><strong>Макс</strong><span>Снимает рилсы к выставке</span></div>
+          <div class="suspect-info"><strong>Макс</strong><span>Снимает рилсы к&nbsp;выставке</span></div>
         </button>
         <button class="suspect-card" onclick="castVote('Соня')">
           <div class="suspect-ava">🎨</div>
-          <div class="suspect-info"><strong>Соня</strong><span>Правила афишу до девяти</span></div>
+          <div class="suspect-info"><strong>Соня</strong><span>Правила афишу до&nbsp;девяти</span></div>
         </button>
         <button class="suspect-card" onclick="castVote('Лев')">
           <div class="suspect-ava">📐</div>
@@ -1943,28 +1945,30 @@ function openDay(id) {
     }
 
     markDayDone(14);
+    const rhinoBlock = state.rhinoPlace ? `
+      <div class="clue-reward gift-card">
+        <div class="clue-reward-icon">🦏</div>
+        <div>
+          <h4>Спецприз · 3D-фигурка носорога</h4>
+          <p>Класс, ты в&nbsp;топ-5! Мы скоро свяжемся с&nbsp;тобой в&nbsp;Telegram</p>
+        </div>
+      </div>
+    ` : '';
     showModal(`
       <div class="modal-kicker window-date">Чердак · Дело раскрыто!</div>
       <h2>Это была Диана!</h2>
-      <p>${state.votedSuspect === 'Диана' ? 'Верно! ' : ''}Ее выдали золотые блестки и подпись «Д.». Диана сняла картину и спрятала за перегородкой на чердаке, чтобы до Нового года устроить тайный квест только для тех, кто умеет замечать детали.</p>
+      <p>${state.votedSuspect === 'Диана' ? 'Верно! ' : ''}Ее выдали золотые блестки и&nbsp;подпись «Д.». Диана сняла картину и&nbsp;спрятала за&nbsp;перегородкой на&nbsp;чердаке, чтобы до&nbsp;Нового года устроить тайный квест только для&nbsp;тех, кто умеет замечать детали.</p>
+
+      ${rhinoBlock}
 
       <div class="clue-reward gift-card">
         <div class="clue-reward-icon">🖼</div>
         <div>
-          <h4>Подарок №1 · Арт-факультет</h4>
-          <p>Бесплатный курс <strong>«Как понимать искусство»</strong> в закрытом Telegram-канале.</p>
+          <h4>Подарок · Арт-факультет</h4>
+          <p>Бесплатный курс <strong>«Как понимать искусство»</strong> в&nbsp;Telegram-боте.</p>
         </div>
       </div>
-      <button class="btn-green" onclick="openExternal('https://t.me/synergyartfaculty')">🎁 Забрать «Как понимать искусство»</button>
-
-      <div class="clue-reward gift-card">
-        <div class="clue-reward-icon">✨</div>
-        <div>
-          <h4>Подарок №2 · Дизайн и реклама</h4>
-          <p>Бесплатный <strong>«Курс по стикерам»</strong> в Telegram-канале факультета.</p>
-        </div>
-      </div>
-      <button class="btn-primary" onclick="openExternal('https://t.me/synergy_design')">🎁 Забрать «Курс по стикерам»</button>
+      <button class="btn-green" onclick="openExternal('https://t.me/Artkotik_synergybot')">🎁 Забрать «Как понимать искусство»</button>
     `);
     return;
   }
@@ -2059,7 +2063,7 @@ function pickBlueprintZone(el, isSecret) {
 
 // Set this to the approved video file when the students supply it.
 // The poster and the written clue work without a recording.
-const STUDENT_GREETING_SRC = '';
+const STUDENT_GREETING_SRC = 'students-greeting.mp4';
 
 function setupGreeting(source = STUDENT_GREETING_SRC) {
   const film = document.getElementById('studentGreeting');
@@ -2135,9 +2139,31 @@ function askChat() {
   if (thread) thread.scrollTop = thread.scrollHeight;
 }
 
-function castVote(name) {
+async function castVote(name) {
   haptic('medium');
   state.votedSuspect = name;
+  const guessedCorrectly = name === 'Диана';
+  try {
+    const r = await fetch(API_BASE + '/finish', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        initData: (tg && tg.initData) ? tg.initData : '',
+        guessedCorrectly,
+        demo: !!demoUnlockAll
+      })
+    });
+    const data = await r.json();
+    if (data && data.ok) {
+      state.rhinoPlace = data.wonRhino ? (data.place || 1) : null;
+      state.rhinoChecked = true;
+    }
+  } catch (e) {
+    if (demoUnlockAll && guessedCorrectly) {
+      state.rhinoPlace = 1;
+      state.rhinoChecked = true;
+    }
+  }
   saveState();
   openDay(14);
 }
