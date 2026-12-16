@@ -876,10 +876,7 @@
     </div>
 
     <div class="demo-footer-tools">
-      <button class="demo-chip" id="toggleDemoBtn" onclick="toggleDemoMode()">Режим проверки: вкл</button>
-      <button class="demo-chip" onclick="openSubModal(true)">Проверка 2 каналов</button>
       <button class="demo-chip" onclick="openSuspectsBio()">4 подозреваемых</button>
-      <button class="demo-chip" onclick="resetDemo()">Сбросить</button>
     </div>
   </div>
 </div>
@@ -957,10 +954,8 @@ function openExternal(url) {
   }
 })();
 
-// Date gating: 00:00 MSK (UTC+3), Dec 17..30 2026
-// Preview mode: on by default before Dec 17 so Alina & colleagues can test all 14 windows; can be toggled to "боевой режим по датам"
-const urlParams = new URLSearchParams(window.location.search);
-let demoUnlockAll = urlParams.get('live') === '1' ? false : true;
+// Date gating: 00:00 MSK (UTC+3), Dec 17..30 2026 — LIVE MODE
+let demoUnlockAll = false;
 
 function getMoscowNow() {
   const now = new Date();
@@ -976,8 +971,8 @@ function isWindowUnlockedByDate(dayId) {
   return msk >= unlockDate;
 }
 
-// Persistent state
-const STORAGE_KEY = 'art_dom_v3_design_art';
+// Persistent state (fresh key for live launch)
+const STORAGE_KEY = 'art_dom_live_2026';
 const defaultState = {
   opened: [],
   skips: 0,
@@ -1211,14 +1206,10 @@ function renderHouse() {
     btnText.textContent = nextAvailable === 14 ? 'Открыть дверь №14' : `Открыть окошко ${nextAvailable}`;
   }
 
-  const toggleBtn = document.getElementById('toggleDemoBtn');
-  if (toggleBtn) {
-    toggleBtn.textContent = demoUnlockAll ? 'Режим проверки: все окна' : 'Боевой режим: по датам 00:00';
-    toggleBtn.className = 'demo-chip' + (demoUnlockAll ? ' active' : '');
+  const modeBadge = document.getElementById('modeBadge');
+  if (modeBadge) {
+    modeBadge.innerHTML = '<span class="mode-pill">Новое окошко каждый день в 00:00 МСК</span>';
   }
-  document.getElementById('modeBadge').innerHTML = demoUnlockAll
-    ? '<span class="mode-pill">Режим проверки · все 14 окон открыты</span>'
-    : '<span class="mode-pill">Боевой режим · открытие в 00:00 МСК</span>';
 }
 
 function toggleDemoMode() {
