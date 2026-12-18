@@ -1385,7 +1385,7 @@ function resultHTML(id, message = '') {
       }
       const g = Number(s.geniusPct ?? 50);
       const c = Number(s.cringePct ?? (100 - g));
-      return `<p>А вот как проголосовали остальные (всего голосов: ${s.total})</p>
+      return `<p>А вот как проголосовали остальные</p>
         <div class="poll-bar-wrap">
           ${g > 0 ? `<div class="poll-a" style="width:${g}%" aria-label="Гениально, ${g}%">${voteIcon('fire')}${g}%</div>` : ''}
           ${c > 0 ? `<div class="poll-b" style="width:${c}%" aria-label="Ну это кринж, ${c}%">${voteIcon('skull')}${c}%</div>` : ''}
