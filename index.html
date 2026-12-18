@@ -997,7 +997,9 @@ const defaultState = {
   circleStudentsPlayed: false,
   votedSuspect: null,
   rhinoPlace: null,
-  rhinoChecked: false
+  rhinoChecked: false,
+  day2Choice: '',
+  day2Stats: null
 };
 // Live per-session verification flag (re-checked on every new launch so unsubscribers are caught!)
 let sessionSubOk = false;
@@ -1374,13 +1376,22 @@ function resultHTML(id, message = '') {
         ? '<button class="btn-gold" onclick="toggleNotifications(); closeModal()">Напоминать о новых окнах</button>' : '';
       return '<p>На перчатке золотые блестки. Чьи они?</p>' + notify + backHome();
     }
-    case 2:
-      return `<p>Пример голосования</p>
+    case 2: {
+      const s = state.day2Stats;
+      if (!s || !s.total) {
+        return `<p>А вот как проголосовали остальные</p>
+          <p class="poll-note">Считаем голоса…</p>
+          <p class="poll-note">Иногда история о том, как продали работу, становится известнее самой работы.</p>${backHome()}`;
+      }
+      const g = Number(s.geniusPct ?? 50);
+      const c = Number(s.cringePct ?? (100 - g));
+      return `<p>А вот как проголосовали остальные (всего голосов: ${s.total})</p>
         <div class="poll-bar-wrap">
-          <div class="poll-a" style="width:64%" aria-label="Гениально, 64%">${voteIcon('fire')}64%</div>
-          <div class="poll-b" style="width:36%" aria-label="Ну это кринж, 36%">${voteIcon('skull')}36%</div>
+          ${g > 0 ? `<div class="poll-a" style="width:${g}%" aria-label="Гениально, ${g}%">${voteIcon('fire')}${g}%</div>` : ''}
+          ${c > 0 ? `<div class="poll-b" style="width:${c}%" aria-label="Ну это кринж, ${c}%">${voteIcon('skull')}${c}%</div>` : ''}
         </div>
         <p class="poll-note">Иногда история о том, как продали работу, становится известнее самой работы.</p>${backHome()}`;
+    }
     case 3:
       return '<p>Дату 16.12 вписали от руки, а на бирке #14-А сменили шрифт.</p>' + backHome();
     case 4:
@@ -1604,11 +1615,12 @@ function openDay(id) {
       <img class="exhibit gallery" width="800" height="400" src="exhibit-02.webp" alt="Пустой квадрат на полу галереи">
       <p>На аукционе за <strong>«Невидимую скульптуру»</strong> отдали $18 300. Это пустой квадрат на полу. Как тебе идея?</p>
       <div class="dual-btns">
-        <button class="dual-btn" aria-pressed="false" onclick="voteCringe('genius')">${voteIcon('fire')}Гениально</button>
-        <button class="dual-btn" aria-pressed="false" onclick="voteCringe('cringe')">${voteIcon('skull')}Ну это кринж</button>
+        <button class="dual-btn" aria-pressed="${state.day2Choice === 'genius'}" onclick="voteCringe('genius')">${voteIcon('fire')}Гениально</button>
+        <button class="dual-btn" aria-pressed="${state.day2Choice === 'cringe'}" onclick="voteCringe('cringe')">${voteIcon('skull')}Ну это кринж</button>
       </div>
       <div id="d2-result" aria-live="polite">${state.opened.has(2) ? resultHTML(2) : ''}</div>
     `);
+    if (state.opened.has(2)) fetchDay2Poll();
     return;
   }
 
@@ -1997,12 +2009,56 @@ function findDay1(item) {
   }
 }
 
-function voteCringe(choice) {
+function getClientPollId() {
+  let cid = '';
+  try {
+    cid = localStorage.getItem('art_dom_client_id') || '';
+    if (!cid) {
+      cid = 'web_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+      localStorage.setItem('art_dom_client_id', cid);
+    }
+  } catch (e) {}
+  return cid;
+}
+
+async function fetchDay2Poll() {
+  try {
+    const r = await fetch(API_BASE + '/vote-day2');
+    const data = await r.json();
+    if (data && data.ok) {
+      state.day2Stats = data;
+      saveState();
+      if (document.getElementById('d2-result') && state.opened.has(2)) {
+        showResult(2);
+      }
+    }
+  } catch (e) {}
+}
+
+async function voteCringe(choice) {
+  state.day2Choice = choice;
   markDayDone(2);
   document.querySelectorAll('#modalBody .dual-btn').forEach((el,i) => {
     el.setAttribute('aria-pressed',String((choice === 'genius') === (i === 0)));
   });
   showResult(2);
+  try {
+    const r = await fetch(API_BASE + '/vote-day2', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        initData: tg && tg.initData ? tg.initData : '',
+        clientId: getClientPollId(),
+        choice
+      })
+    });
+    const data = await r.json();
+    if (data && data.ok) {
+      state.day2Stats = data;
+      saveState();
+      if (document.getElementById('d2-result')) showResult(2);
+    }
+  } catch (e) {}
 }
 
 function answerAI(isRight) {
