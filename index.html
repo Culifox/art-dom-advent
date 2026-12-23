@@ -786,6 +786,66 @@
 .window-content > .chat-box .msg:last-child {margin-bottom:0}
 .window-content > .chat-box .chat-now {margin-top:11px;margin-bottom:8px}
 
+/* Day 10: 2027 prediction tickets */
+.pred-tickets {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 6px 0 8px;
+}
+.pred-ticket {
+  aspect-ratio: 4/5;
+  border: 1.5px solid #d4ae76;
+  border-radius: 12px;
+  background: var(--ivory);
+  color: var(--brick);
+  font: 700 24px/1 Georgia, serif;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 0;
+  box-shadow: inset 0 0 0 3px var(--ivory), inset 0 0 0 4px rgba(212, 174, 118, 0.35);
+  transition: transform .14s, border-color .14s;
+}
+.pred-ticket .pred-dot {
+  font-size: 11px;
+  color: #c28433;
+  line-height: 1;
+}
+.pred-ticket:active { transform: scale(0.95); }
+.prediction-card {
+  background-color: var(--brick);
+  background-image: var(--snow-print);
+  color: var(--ivory);
+  border: 1px solid #b57937;
+  outline: 1px solid #e6bb76;
+  outline-offset: -6px;
+  border-radius: 14px;
+  padding: 18px 16px 17px;
+  margin: 6px 0 8px;
+  text-align: center;
+}
+.prediction-card .pred-tag {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+.prediction-card .pred-text {
+  font: 400 17px/1.4 Georgia, serif;
+  color: #fff9ed;
+  margin: 0;
+}
+@media (max-width: 359px) {
+  .pred-tickets { gap: 6px; }
+  .pred-ticket { font-size: 20px; border-radius: 10px; }
+}
+
 
 </style>
 </head>
@@ -993,6 +1053,7 @@ const defaultState = {
   xrayDone: false,
   alibiCheckedDay9: false,
   bpFoundDay11: false,
+  predictionDay10: null,
   chatAsked: false,
   circleStudentsPlayed: false,
   votedSuspect: null,
@@ -1081,7 +1142,7 @@ const DAYS = [
   { id:7, date:'23 декабря', openStr:'23 декабря в 00:00 МСК', floor:2, title:'Рентген картины', clueIcon:'🩻', clueName:'Рентген-снимок', clueNote:'Под краской надпись «21:15 · ЧЕРДАК · Д.»', badge:true, pattern:'stars' },
   { id:8, date:'24 декабря', openStr:'24 декабря в 00:00 МСК', floor:2, title:'Кому принадлежит деталь?', clueIcon:'🧾', clueName:'Чек из арт-магазина', clueNote:'У двери нашли чек на золотые блестки и плотный картон для приглашений.', pattern:'hearts' },
   { id:9, date:'25 декабря', openStr:'25 декабря в 00:00 МСК', floor:2, title:'Алиби Макса', clueIcon:'📣', clueName:'Пост Макса', clueNote:'16 декабря в 21:15 Макс монтировал рилс в кофейне на 1-м этаже.', pattern:'check' },
-  { id:10, date:'26 декабря', openStr:'26 декабря в 00:00 МСК', floor:3, title:'Креатив без рисования', clueIcon:'💼', clueName:'Карта профессий', clueNote:'Четыре творческие профессии для тех, кто не рисует.', badge:true, pattern:'vertical' },
+  { id:10, date:'26 декабря', openStr:'26 декабря в 00:00 МСК', floor:3, title:'Предсказание на 2027', clueIcon:'🔮', clueName:'Предсказание на 2027', clueNote:'Твое личное предсказание на новый год.', badge:true, pattern:'vertical' },
   { id:11, date:'27 декабря', openStr:'27 декабря в 00:00 МСК', floor:3, title:'Секрет на чертеже', clueIcon:'📐', clueName:'Чертеж чердака', clueNote:'За перегородкой справа скрыты 4 м².', pattern:'snow' },
   { id:12, date:'28 декабря', openStr:'28 декабря в 00:00 МСК', floor:3, title:'Чат перед выставкой', clueIcon:'💬', clueName:'Скрин переписки', clueNote:'Диана обещала все объяснить на чердаке 30 декабря.', badge:true, pattern:'waves' },
   { id:13, date:'29 декабря', openStr:'29 декабря в 00:00 МСК', floor:3, title:'Поздравление от студентов', clueIcon:'🗝', clueName:'Ключ от чердака', clueNote:'P.S. Кстати, мы видели, как ключ от чердака положили под елку на 3-м этаже… тсс!', badge:true, pattern:'lines' },
@@ -1228,6 +1289,7 @@ function resetDemo() {
   state.logSolvedDay6 = false;
   state.alibiCheckedDay9 = false;
   state.bpFoundDay11 = false;
+  state.predictionDay10 = null;
   state.circleStudentsPlayed = false;
   state.introSeen = false;
   state.wasSubscribedOnce = false;
@@ -1349,7 +1411,7 @@ const evidenceDrawings = {
   7: '<rect x="4" y="4" width="27" height="28" rx="2"/><path d="M8 25l6-8 6 5 5-8 3 4M9 11h5m5 17h8m-8-24-3 28"/>',
   8: '<path d="M6 3h17l7 7v23H6ZM23 3v8h7M11 27h14M11 30h8"/><path d="M17 10c1 5 2 6 7 7-5 1-6 2-7 7-1-5-2-6-7-7 5-1 6-2 7-7Z"/>',
   9: '<rect x="8" y="2" width="20" height="32" rx="4"/><path d="M15 6h6m-5 24h4M18 25c-2-3-6-6-6-10a6 6 0 1 1 12 0c0 4-4 7-6 10Z"/><circle cx="18" cy="15" r="2"/>',
-  10:'<rect x="3" y="10" width="30" height="21" rx="3"/><path d="M12 9V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2M3 16q15 9 30 0"/><rect x="15" y="18" width="6" height="6" rx="1" fill="#fff7e8"/>',
+  10:'<path d="M18 3l2.2 7.8L28 13l-7.8 2.2L18 23l-2.2-7.8L8 13l7.8-2.2Z"/><path d="M9 26l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/><path d="M27 24l.8 2.2L30 27l-2.2.8L27 30l-.8-2.2L24 27l2.2-.8Z"/>',
   11:'<path d="M4 4h27v27H4Zm11 0v13H4m11 0h8M15 22v9m9-14v14M8 8h3m-3 4h3m9-3h6m-6 4h4"/>',
   12:'<path d="M8 5h20a5 5 0 0 1 5 5v11a5 5 0 0 1-5 5H17l-9 6v-6a5 5 0 0 1-5-5V10a5 5 0 0 1 5-5Z"/><path d="M10 14h16m-16 5h10"/>',
   13:'<circle cx="24" cy="11" r="8"/><circle cx="26" cy="9" r="2"/><path d="M18 16 3 31l2 2 4-4 3 3 3-3-3-3 3-3 3 3 3-3-3-3 3-3"/>',
@@ -1766,30 +1828,29 @@ function openDay(id) {
     return;
   }
 
-  // DAY 10: Creative careers without drawing
+  // DAY 10: 2027 Prediction (pick 1 of 5)
   if (id === 10) {
-    markDayDone(10);
+    const picked = state.predictionDay10;
+    if (picked && PREDICTIONS_2027[picked]) {
+      showModal(`
+        <div class="modal-kicker window-date">Окно 10 · ${day.date}</div>
+        <h2>Предсказание на 2027</h2>
+        <div class="prediction-card">
+          <div class="pred-tag">Билет №${picked} · Твой 2027</div>
+          <p class="pred-text">${PREDICTIONS_2027[picked]}</p>
+        </div>
+        ${backHome()}
+      `);
+      return;
+    }
     showModal(`
       <div class="modal-kicker window-date">Окно 10 · ${day.date}</div>
-      <h2>Креатив без рисования</h2>
-      <p>В этих четырех профессиях можно обойтись без мольберта.</p>
-      <div class="career-card">
-        <div class="career-top"><strong>🖼 Арт-менеджер</strong><span class="career-pay">от 120 до 240 тыс. ₽</span></div>
-        <p>Делает выставки и продвигает художников.</p>
+      <h2>Предсказание на 2027</h2>
+      <p>Поставь расследование на паузу и доверься интуиции. <strong>Выбери один из пяти номеров.</strong></p>
+      <div class="pred-tickets">
+        ${[1,2,3,4,5].map(n => `<button type="button" class="pred-ticket" onclick="pickPredictionDay10(${n})"><span class="pred-dot">✦</span>${n}</button>`).join('')}
       </div>
-      <div class="career-card">
-        <div class="career-top"><strong>🎬 Арт-директор</strong><span class="career-pay">от 150 до 300 тыс. ₽</span></div>
-        <p>Придумывает визуал клипов и съемок.</p>
-      </div>
-      <div class="career-card">
-        <div class="career-top"><strong>⚡ Креативный продюсер</strong><span class="career-pay">от 130 до 250 тыс. ₽</span></div>
-        <p>Запускает вирусные спецпроекты в медиа.</p>
-      </div>
-      <div class="career-card">
-        <div class="career-top"><strong>🎨 UX/UI и ИИ-дизайнер</strong><span class="career-pay">от 110 до 220 тыс. ₽</span></div>
-        <p>Делает интерфейсы и постеры в Figma и ИИ.</p>
-      </div>
-      ${backHome()}
+      <div id="d10-result" aria-live="polite"><p class="task-hint">Выбор сохранится в чемодане детектива.</p></div>
     `);
     return;
   }
@@ -2243,6 +2304,22 @@ function answerDetailDay8(btn, isOk) {
   showResult(8, isOk ? '<strong>Верно!</strong> ' : '<strong>Не совсем.</strong> ');
 }
 
+const PREDICTIONS_2027 = {
+  1: 'В 2027-м ты наконец-то решишься на ту самую идею, которую давно откладываешь. И удивишься, как легко она пойдет, когда просто начнешь.',
+  2: 'Тебя ждет год неожиданных знакомств и людей «на одной волне». Один случайный разговор откроет дверь, о которой ты даже не думал(а).',
+  3: 'Твои старания наконец-то окупятся — и деньгами, и ощущением «у меня правда получается». В 2027-м поводов гордиться собой будет сильно больше.',
+  4: 'Год легких решений и приятных перемен. То, что раньше казалось сложным и пугающим, внезапно сложится само — в самый подходящий момент.',
+  5: 'В 2027-м у тебя появится больше времени на то, что по-настоящему зажигает. И меньше — на чужие ожидания. Самый теплый год за долгое время.'
+};
+
+function pickPredictionDay10(num) {
+  if (state.predictionDay10) return;
+  haptic('medium');
+  state.predictionDay10 = num;
+  markDayDone(10);
+  openDay(10);
+}
+
 function answerSimple(dayId, btn, isOk) {
   document.querySelectorAll('#modalBody .opt-btn').forEach(el => el.classList.remove('correct','wrong'));
   btn.classList.add(isOk ? 'correct' : 'wrong');
@@ -2420,9 +2497,12 @@ function openCluesModal() {
     <div class="clues-grid">
       ${DAYS.map(d => {
         const has = state.opened.has(d.id);
+        const note = (d.id === 10 && state.predictionDay10 && PREDICTIONS_2027[state.predictionDay10])
+          ? `Билет №${state.predictionDay10}: ${PREDICTIONS_2027[state.predictionDay10]}`
+          : d.clueNote;
         return `<div class="clue-item ${has?'':'locked'}">
           ${has ? evidenceStamp(d.id) : ''}
-          <div><strong>${d.id} · ${has ? d.clueName : 'Скрыто'}</strong>${has ? `<div class="clue-note-sm">${d.clueNote}</div>` : ''}</div>
+          <div><strong>${d.id} · ${has ? d.clueName : 'Скрыто'}</strong>${has ? `<div class="clue-note-sm">${note}</div>` : ''}</div>
         </div>`;
       }).join('')}
     </div>
